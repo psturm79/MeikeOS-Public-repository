@@ -71,6 +71,8 @@ jobs:
           sudo chown "$USER:$USER" "${GITHUB_WORKSPACE}/dist/$NAME"
           cd "${GITHUB_WORKSPACE}/dist"
           sha256sum "$NAME" > "$NAME.sha256"
+          xorriso -indev "$NAME" -report_el_torito plain > "$NAME.boot-report.txt"
+          grep -qi "El Torito" "$NAME.boot-report.txt"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
@@ -78,4 +80,4 @@ jobs:
           name: MeikeOS-${{ matrix.profile }}-amd64
           path: dist/*
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 90
