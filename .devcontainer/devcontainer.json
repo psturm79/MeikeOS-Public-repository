@@ -1,0 +1,14 @@
+{
+  "name": "MeikeOS Cloud Desktop",
+  "build": { "dockerfile": "Dockerfile" },
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "MeikeOS desktop (noVNC)",
+      "onAutoForward": "notify",
+      "visibility": "private"
+    }
+  },
+  "postCreateCommand": "echo 'MeikeOS cloud desktop is ready. Run: ./scripts/start-cloud-desktop.sh'",
+  "remoteUser": "vscode"
+}
