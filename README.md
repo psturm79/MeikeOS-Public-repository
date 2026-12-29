@@ -6,7 +6,19 @@
 
 A Debian-based learning desktop for children, built with care for Meike and designed to be useful to families and schools.
 
-> **Status: early development preview.** GitHub Actions now builds two amd64 live/install media profiles. A successful CI build proves the image was assembled; it does not certify every PC or complete parental controls. Review the security notes before installing.
+## Repository information
+
+| Field | Details |
+|---|---|
+| Project | MeikeOS |
+| Repository owner | [@psturm79](https://github.com/psturm79) |
+| Visibility | Public |
+| License | MIT |
+| Primary architecture | x86-64 (Intel / AMD) |
+| Lightweight architecture | x86-64 (Intel / AMD) |
+| ARM targets | ARM64, Raspberry Pi 4 and Raspberry Pi 5 |
+
+> **Development status: early preview.** GitHub Actions is configured to build two amd64 live/install media profiles. A successful CI build proves the image was assembled; it does not certify every PC or complete parental controls. ARM64 and Raspberry Pi targets are planned and are not currently buildable release images. Review the security notes before installing.
 
 ## Download the latest CI images
 
@@ -20,9 +32,9 @@ Artifacts are temporary CI builds (14-day retention), not stable releases. Do no
 
 | Profile | Hardware | Status |
 |---|---|---|
-| `amd64-kde` | Intel/AMD 64-bit PCs and laptops | CI build enabled; hardware testing pending |
-| `amd64-light` | Lower-memory Intel/AMD 64-bit PCs | CI build enabled; hardware testing pending |
-| `arm64-desktop` | ARM64 UEFI computers | Planned; device-specific validation required |
+| `amd64-kde` | Intel/AMD 64-bit PCs and laptops | CI build configured; hardware testing pending |
+| `amd64-light` | Lower-memory Intel/AMD 64-bit PCs | CI build configured; hardware testing pending |
+| `arm64-desktop` | Generic ARM64 UEFI computers | Planned; device-specific validation required |
 | `rpi4` | Raspberry Pi 4 | Planned; dedicated image workflow required |
 | `rpi5` | Raspberry Pi 5 | Planned; dedicated image workflow required |
 
@@ -61,7 +73,8 @@ Dutch, English and Spanish locale and keyboard choices are configured. This does
 - `profiles/amd64-kde`: KDE Plasma x86-64.
 - `profiles/amd64-light`: lightweight XFCE x86-64.
 - `profiles/arm64-desktop`: planned generic ARM64 UEFI target.
-- `profiles/rpi4`, `profiles/rpi5`: planned board-specific targets.
+- `profiles/rpi4`: planned Raspberry Pi 4 target.
+- `profiles/rpi5`: planned Raspberry Pi 5 target.
 - `docs/`: build matrix, security model and roadmap.
 
 ## Child safety — read before use
