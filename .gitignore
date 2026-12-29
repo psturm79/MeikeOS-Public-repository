@@ -1,0 +1,9 @@
+*.iso
+*.img
+*.img.xz
+*.log
+.chroot/
+.binary/
+.build/
+.cache/
+.tmp/
