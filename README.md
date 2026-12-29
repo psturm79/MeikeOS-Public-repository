@@ -22,11 +22,11 @@ A Debian-based learning desktop for children, built with care for Meike and desi
 
 ## Download the latest CI images
 
-Open the repository's **Actions** tab, select the latest successful **MeikeOS CI** run, and download the artifacts:
-- `MeikeOS-amd64-kde-amd64`
-- `MeikeOS-amd64-light-amd64`
+The first successful amd64 build is available in [MeikeOS CI run #28](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52628110900):
+- [Download KDE artifact (ZIP, about 4.17 GB)](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52628110900/artifacts/18189893766)
+- [Download Lightweight artifact (ZIP, about 2.79 GB)](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52628110900/artifacts/18191105987)
 
-Artifacts are temporary CI builds (14-day retention), not stable releases. Do not install on a computer containing important data without a verified backup.
+Open an artifact link while signed in to GitHub; GitHub downloads a ZIP containing the ISO and its SHA-256 checksum. These first artifacts expire on 12 January 2027. Future CI builds are configured for 90-day retention and will additionally inspect the ISO El Torito boot catalog. These are development builds, not stable releases. Do not install on a computer containing important data without a verified backup.
 
 ## Hardware targets
 
