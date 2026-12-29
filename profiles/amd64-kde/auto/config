@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+lb config noauto \
+  --mode debian \
+  --distribution bookworm \
+  --architectures amd64 \
+  --archive-areas "main contrib non-free-firmware" \
+  --binary-images iso-hybrid \
+  --bootloaders "syslinux grub-efi" \
+  --debian-installer live \
+  --iso-application "MeikeOS" \
+  --iso-publisher "MeikeOS Community Build" \
+  --iso-volume "MEIKEOS_1_0" \
+  --bootappend-live "boot=live components hostname=meikeos locales=nl_NL.UTF-8,en_US.UTF-8,es_ES.UTF-8 keyboard-layouts=nl,us,es" \
+  --apt-recommends true \
+  --firmware-binary true \
+  --firmware-chroot true \
+  "${@}"
