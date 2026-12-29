@@ -5,10 +5,11 @@
   "portsAttributes": {
     "6080": {
       "label": "MeikeOS desktop (noVNC)",
-      "onAutoForward": "notify",
+      "onAutoForward": "openBrowser",
       "visibility": "private"
     }
   },
-  "postCreateCommand": "echo 'MeikeOS cloud desktop is ready. Run: ./scripts/start-cloud-desktop.sh'",
+  "postCreateCommand": "echo 'MeikeOS cloud desktop environment created.'",
+  "postStartCommand": "bash scripts/start-cloud-desktop.sh",
   "remoteUser": "vscode"
 }
