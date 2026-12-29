@@ -1,0 +1,19 @@
+name: Validate MeikeOS scaffold
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate profile scripts
+        run: |
+          bash -n profiles/amd64-kde/auto/config
+          bash -n profiles/amd64-light/auto/config
+      - name: Check documentation
+        run: |
+          test -f README.md
+          test -f docs/BUILD-MATRIX.md
+          test -f docs/SECURITY.md
+          test -f docs/ROADMAP.md
