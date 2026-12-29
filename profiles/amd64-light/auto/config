@@ -3,7 +3,7 @@ set -eu
 
 lb config noauto \
   --mode debian \
-  --distribution bookworm \
+  --distribution trixie \
   --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --binary-images iso-hybrid \
