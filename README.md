@@ -1,5 +1,9 @@
 # MeikeOS 🐧
 
+<p align="center">
+  <img src="assets/meikeos-logo.svg" alt="MeikeOS — Learn, Create, Explore" width="900">
+</p>
+
 A Debian-based learning desktop for children, built with care for Meike and designed to be useful to families and schools.
 
 > **Status: early development preview.** GitHub Actions now builds two amd64 live/install media profiles. A successful CI build proves the image was assembled; it does not certify every PC or complete parental controls. Review the security notes before installing.
