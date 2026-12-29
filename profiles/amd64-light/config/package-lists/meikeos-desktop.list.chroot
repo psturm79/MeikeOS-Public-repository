@@ -1,6 +1,7 @@
 live-boot
 live-config
 live-config-systemd
+debian-installer-launcher
 sudo
 network-manager
 firefox-esr
@@ -10,6 +11,11 @@ lightdm
 mousepad
 ristretto
 xfce4-terminal
+locales
+keyboard-configuration
+console-setup
+fonts-noto-core
+fonts-noto-color-emoji
 gcompris-qt
 tuxpaint
 tuxtype
@@ -20,4 +26,5 @@ python3-tk
 libreoffice-writer
 libreoffice-calc
 libreoffice-impress
-calamares
+supertux
+os-prober
