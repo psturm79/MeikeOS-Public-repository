@@ -74,6 +74,34 @@ jobs:
           xorriso -indev "$NAME" -report_el_torito plain > "$NAME.boot-report.txt"
           grep -qi "El Torito" "$NAME.boot-report.txt"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - name: Install QEMU firmware test tools
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y qemu-system-x86 ovmf
+      - name: QEMU BIOS and UEFI launch smoke tests
+        run: |
+          ISO="${GITHUB_WORKSPACE}/dist/${{ steps.iso.outputs.name }}"
+          test -s "$ISO"
+          run_qemu_smoke() {
+            label="$1"
+            shift
+            echo "Starting $label ISO boot smoke test"
+            set +e
+            timeout --signal=TERM 45s qemu-system-x86_64 \
+              -machine accel=tcg -m 2048 -cdrom "$ISO" -boot d \
+              -display none -serial none -monitor none -no-reboot "$@"
+            status=$?
+            set -e
+            if [ "$status" -ne 124 ]; then
+              echo "$label QEMU exited before the smoke-test window (status $status)" >&2
+              exit 1
+            fi
+            echo "$label QEMU remained running for 45 seconds"
+          }
+          run_qemu_smoke BIOS
+          OVMF_CODE="$(find /usr/share/OVMF -type f -name 'OVMF_CODE*.fd' ! -name '*ms*' | head -n 1)"
+          test -n "$OVMF_CODE"
+          run_qemu_smoke UEFI -bios "$OVMF_CODE"
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
