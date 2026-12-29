@@ -99,8 +99,16 @@ jobs:
             echo "$label QEMU remained running for 45 seconds"
           }
           run_qemu_smoke BIOS
-          OVMF_CODE="$(find /usr/share/OVMF -type f -name 'OVMF_CODE*.fd' ! -name '*ms*' | head -n 1)"
-          test -n "$OVMF_CODE"
+          OVMF_CODE="/usr/share/OVMF/OVMF_CODE_4M.fd"
+          if [ ! -s "$OVMF_CODE" ]; then
+            OVMF_CODE="/usr/share/OVMF/OVMF_CODE.fd"
+          fi
+          if [ ! -s "$OVMF_CODE" ]; then
+            echo "No non-secure-boot OVMF firmware image found" >&2
+            find /usr/share/OVMF -maxdepth 1 -type f -name '*.fd' -print >&2
+            exit 1
+          fi
+          echo "Using UEFI firmware: $OVMF_CODE"
           run_qemu_smoke UEFI -bios "$OVMF_CODE"
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
