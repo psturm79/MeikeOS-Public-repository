@@ -1,9 +1,16 @@
-name: Validate MeikeOS scaffold
+name: MeikeOS CI
+
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  checks:
+  validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,9 +18,57 @@ jobs:
         run: |
           bash -n profiles/amd64-kde/auto/config
           bash -n profiles/amd64-light/auto/config
-      - name: Check documentation
+      - name: Validate required build inputs
         run: |
-          test -f README.md
+          test -s profiles/amd64-kde/config/package-lists/meikeos-desktop.list.chroot
+          test -s profiles/amd64-light/config/package-lists/meikeos-desktop.list.chroot
+          grep -q '^debian-installer-launcher$' profiles/amd64-kde/config/package-lists/meikeos-desktop.list.chroot
+          grep -q '^debian-installer-launcher$' profiles/amd64-light/config/package-lists/meikeos-desktop.list.chroot
           test -f docs/BUILD-MATRIX.md
           test -f docs/SECURITY.md
           test -f docs/ROADMAP.md
+
+  build-amd64:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [amd64-kde, amd64-light]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Debian Live build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso \
+            isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
+            dosfstools mtools rsync
+      - name: Configure MeikeOS
+        working-directory: profiles/${{ matrix.profile }}
+        run: sudo lb config
+      - name: Build bootable ISO
+        working-directory: profiles/${{ matrix.profile }}
+        run: sudo lb build
+      - name: Locate and checksum ISO
+        id: iso
+        working-directory: profiles/${{ matrix.profile }}
+        run: |
+          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          if [ -z "$ISO" ]; then
+            echo "No ISO produced by live-build" >&2
+            exit 1
+          fi
+          mkdir -p "${GITHUB_WORKSPACE}/dist"
+          NAME="MeikeOS-${{ matrix.profile }}-amd64.iso"
+          cp "$ISO" "${GITHUB_WORKSPACE}/dist/$NAME"
+          cd "${GITHUB_WORKSPACE}/dist"
+          sha256sum "$NAME" > "$NAME.sha256"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+      - name: Upload ISO build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeikeOS-${{ matrix.profile }}-amd64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
