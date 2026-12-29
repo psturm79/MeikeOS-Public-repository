@@ -8,8 +8,8 @@
 ## Phase 1 — amd64 development images
 - [x] KDE and XFCE profile definitions.
 - [x] CI validation and matrix builds configured.
-- [ ] First successful CI ISO build.
-- [ ] Boot-test UEFI and legacy BIOS in QEMU.
+- [x] First successful CI ISO build (KDE and XFCE artifacts generated in CI run #28).
+- [ ] Boot-test UEFI and legacy BIOS in QEMU (ISO El Torito catalog check added to CI run #29; virtual boot still pending).
 - [ ] Install-test on at least two Intel/AMD reference machines.
 - [ ] Validate firmware, Wi-Fi, graphics, audio and installer.
 
