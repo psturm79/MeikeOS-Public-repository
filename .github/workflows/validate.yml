@@ -49,7 +49,7 @@ jobs:
             dosfstools mtools rsync ca-certificates
       - name: Configure MeikeOS
         working-directory: profiles/${{ matrix.profile }}
-        run: sudo lb config
+        run: sudo sh auto/config
       - name: Build bootable ISO
         working-directory: profiles/${{ matrix.profile }}
         run: sudo lb build
