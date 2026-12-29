@@ -2,6 +2,7 @@
 live-boot
 live-config
 live-config-systemd
+debian-installer-launcher
 sudo
 network-manager
 firefox-esr
@@ -11,6 +12,12 @@ konsole
 ark
 kate
 kcalc
+# Languages and fonts
+locales
+keyboard-configuration
+console-setup
+fonts-noto-core
+fonts-noto-color-emoji
 # Education and creativity
 gcompris-qt
 tuxpaint
@@ -27,9 +34,7 @@ python3-tk
 krita
 inkscape
 audacity
-kdenlive
 # Games and logic
-supertuxkart
 supertux
-# Installer
-calamares
+# Installer support
+os-prober
