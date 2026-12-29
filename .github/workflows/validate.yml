@@ -33,8 +33,6 @@ jobs:
   build-amd64:
     needs: validate
     runs-on: ubuntu-latest
-    container:
-      image: debian:trixie
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -44,29 +42,30 @@ jobs:
       - uses: actions/checkout@v4
       - name: Install Debian Live build tools
         run: |
-          apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y \
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
             live-build debootstrap squashfs-tools xorriso \
             isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
             dosfstools mtools rsync ca-certificates
       - name: Configure MeikeOS
         working-directory: profiles/${{ matrix.profile }}
-        run: lb config
+        run: sudo lb config
       - name: Build bootable ISO
         working-directory: profiles/${{ matrix.profile }}
-        run: lb build
+        run: sudo lb build
       - name: Locate and checksum ISO
         id: iso
         working-directory: profiles/${{ matrix.profile }}
         run: |
-          ISO="$(find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
+          ISO="$(sudo find . -maxdepth 1 -type f -name '*.iso' -print -quit)"
           if [ -z "$ISO" ]; then
             echo "No ISO produced by live-build" >&2
             exit 1
           fi
           mkdir -p "${GITHUB_WORKSPACE}/dist"
           NAME="MeikeOS-${{ matrix.profile }}-amd64.iso"
-          cp "$ISO" "${GITHUB_WORKSPACE}/dist/$NAME"
+          sudo cp "$ISO" "${GITHUB_WORKSPACE}/dist/$NAME"
+          sudo chown "$USER:$USER" "${GITHUB_WORKSPACE}/dist/$NAME"
           cd "${GITHUB_WORKSPACE}/dist"
           sha256sum "$NAME" > "$NAME.sha256"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
