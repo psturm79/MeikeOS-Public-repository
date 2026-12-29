@@ -5,15 +5,17 @@
 - [x] Hardware target matrix and compatibility caveats.
 - [x] Security limitations documented.
 
-## Phase 1 — Reliable x86-64 prototype
-- [ ] Build amd64 KDE ISO in clean Debian CI.
+## Phase 1 — amd64 development images
+- [x] KDE and XFCE profile definitions.
+- [x] CI validation and matrix builds configured.
+- [ ] First successful CI ISO build.
 - [ ] Boot-test UEFI and legacy BIOS in QEMU.
 - [ ] Install-test on at least two Intel/AMD reference machines.
 - [ ] Validate firmware, Wi-Fi, graphics, audio and installer.
 
 ## Phase 2 — Family-ready experience
 - [ ] Parent administrator setup during installation.
-- [ ] Standard child account by default.
+- [ ] Standard child account by default, without sudo privileges.
 - [ ] MeikeOS welcome/dashboard application.
 - [ ] Visual identity, artwork, translations and accessibility review.
 - [ ] Implement and test documented parental-control options.
