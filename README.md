@@ -2,59 +2,69 @@
 
 A Debian-based learning desktop for children, built with care for Meike and designed to be useful to families and schools.
 
-> **Status: early prototype.** This repository contains build profiles and engineering scaffolding. It is not yet a tested, installable release. Parental controls and device compatibility must be validated before public release.
+> **Status: early development preview.** GitHub Actions now builds two amd64 live/install media profiles. A successful CI build proves the image was assembled; it does not certify every PC or complete parental controls. Review the security notes before installing.
+
+## Download the latest CI images
+
+Open the repository's **Actions** tab, select the latest successful **MeikeOS CI** run, and download the artifacts:
+- `MeikeOS-amd64-kde-amd64`
+- `MeikeOS-amd64-light-amd64`
+
+Artifacts are temporary CI builds (14-day retention), not stable releases. Do not install on a computer containing important data without a verified backup.
 
 ## Hardware targets
 
 | Profile | Hardware | Status |
 |---|---|---|
-| `amd64-kde` | Intel/AMD 64-bit PCs and laptops | Initial prototype; untested |
-| `amd64-light` | Lower-memory Intel/AMD 64-bit PCs | Experimental; untested |
+| `amd64-kde` | Intel/AMD 64-bit PCs and laptops | CI build enabled; hardware testing pending |
+| `amd64-light` | Lower-memory Intel/AMD 64-bit PCs | CI build enabled; hardware testing pending |
 | `arm64-desktop` | ARM64 UEFI computers | Planned; device-specific validation required |
 | `rpi4` | Raspberry Pi 4 | Planned; dedicated image workflow required |
 | `rpi5` | Raspberry Pi 5 | Planned; dedicated image workflow required |
 
 There is no single image that supports every computer. Firmware, bootloaders, graphics, Wi-Fi and audio vary by device. A profile is not considered supported until it boots and passes hardware tests on named reference devices.
 
-## Languages
+## Editions
 
-Dutch, English and Spanish are project goals. Locale configuration does not guarantee every installer screen or application is translated.
+- **KDE:** full-featured desktop for modern PCs.
+- **Light:** XFCE desktop for lower-resource PCs.
 
-## Design principles
+Both are based on Debian 13 Trixie amd64 and include the Debian Installer live launcher. The installer flow and resulting installed system still require VM and physical hardware testing.
 
-- Friendly, accessible and calm desktop experience.
-- Separate parent administrator and standard child account.
-- Privacy-first defaults; no advertising or unnecessary tracking.
-- Curated educational and creative applications.
-- Reproducible builds and transparent compatibility claims.
-- Clear documentation of safety limitations.
-
-## Build the amd64 KDE prototype
+## Build locally
 
 On a clean Debian 13 (Trixie) amd64 build host:
 
 ```bash
 sudo apt update
 sudo apt install -y live-build debootstrap squashfs-tools xorriso \
-  isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin
-cd profiles/amd64-kde
+  isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
+  dosfstools mtools rsync
+
+cd profiles/amd64-kde   # or profiles/amd64-light
 sudo lb config
 sudo lb build
 ```
 
-The ISO output has not yet been built or boot-tested by this project. Build artifacts should be retained by CI/release workflows, not committed to Git.
+The generated ISO is placed in the profile directory. Run this in a disposable build VM with sufficient disk space.
+
+## Languages
+
+Dutch, English and Spanish locale and keyboard choices are configured. This does not guarantee every installer screen and application is translated.
 
 ## Project structure
 
-- `profiles/amd64-kde`: KDE Plasma x86-64 prototype.
-- `profiles/amd64-light`: lightweight XFCE x86-64 prototype.
+- `profiles/amd64-kde`: KDE Plasma x86-64.
+- `profiles/amd64-light`: lightweight XFCE x86-64.
 - `profiles/arm64-desktop`: planned generic ARM64 UEFI target.
 - `profiles/rpi4`, `profiles/rpi5`: planned board-specific targets.
 - `docs/`: build matrix, security model and roadmap.
 
-## Child safety
+## Child safety — read before use
 
-This prototype is **not a complete parental-control solution**. DNS filtering, browser SafeSearch and ordinary desktop restrictions can be bypassed and do not replace adult supervision. Do not store sensitive child data in the system. Keep administrator credentials private, apply updates and test controls on actual hardware before use.
+This is **not yet a finished child-safe operating system**. The current images are development previews. A complete parent administrator / standard child account setup, robust application restrictions, screen-time enforcement and tested web filtering are not implemented. DNS filtering, browser SafeSearch and ordinary desktop restrictions can be bypassed and do not replace adult supervision.
+
+Do not use the preview as a child's unsupervised daily computer. Do not store sensitive child data in the system. Keep administrator credentials private, apply updates and test controls on actual hardware before use.
 
 ## Contributing
 
