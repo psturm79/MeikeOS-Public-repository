@@ -31,7 +31,7 @@ Dutch, English and Spanish are project goals. Locale configuration does not guar
 
 ## Build the amd64 KDE prototype
 
-On a clean Debian 12 (Bookworm) amd64 build host:
+On a clean Debian 13 (Trixie) amd64 build host:
 
 ```bash
 sudo apt update
