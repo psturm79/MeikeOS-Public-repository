@@ -7,7 +7,7 @@ lb config noauto \
   --architectures amd64 \
   --archive-areas "main contrib non-free-firmware" \
   --binary-images iso-hybrid \
-  --bootloaders "syslinux grub-efi" \
+  --bootloader syslinux \
   --debian-installer live \
   --iso-application "MeikeOS" \
   --iso-publisher "MeikeOS Community Build" \
