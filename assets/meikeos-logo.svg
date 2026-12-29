@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">MeikeOS logo</title>
+  <desc id="desc">A friendly penguin mascot wearing pink headphones beside the MeikeOS wordmark.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111b49"/>
+      <stop offset="1" stop-color="#34205f"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".52" stop-color="#d8c5ff"/>
+      <stop offset="1" stop-color="#65dcff"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff91c8"/>
+      <stop offset="1" stop-color="#e94c9d"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8efff"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+  <rect x="12" y="12" width="1176" height="336" rx="48" fill="url(#bg)"/>
+  <circle cx="165" cy="180" r="115" fill="#9a72ff" opacity=".17" filter="url(#shadow)"/>
+  <!-- penguin mascot -->
+  <g transform="translate(52 48)">
+    <ellipse cx="112" cy="260" rx="83" ry="15" fill="#080d2c" opacity=".42"/>
+    <path d="M47 132 C47 54 86 16 132 16 C180 16 215 61 215 132 L215 216 C215 264 180 294 132 294 C83 294 47 263 47 216Z" fill="#182344" stroke="#90a5ff" stroke-width="5"/>
+    <path d="M78 144 C80 91 101 62 133 62 C166 62 188 96 188 145 L188 217 C188 244 164 263 133 263 C101 263 78 244 78 217Z" fill="url(#belly)"/>
+    <path d="M58 190 C28 185 13 209 23 231 C34 250 57 246 75 228Z" fill="#182344" stroke="#90a5ff" stroke-width="4"/>
+    <path d="M205 190 C234 185 249 209 239 231 C228 250 205 246 187 228Z" fill="#182344" stroke="#90a5ff" stroke-width="4"/>
+    <ellipse cx="108" cy="145" rx="7" ry="10" fill="#17203e"/>
+    <ellipse cx="158" cy="145" rx="7" ry="10" fill="#17203e"/>
+    <path d="M120 163 Q133 151 146 163 Q133 181 120 163Z" fill="#ffad45" stroke="#df7a27" stroke-width="3"/>
+    <path d="M87 116 Q104 99 119 111" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    <path d="M68 90 C44 83 39 113 48 137" fill="none" stroke="url(#pink)" stroke-width="18" stroke-linecap="round"/>
+    <path d="M196 90 C220 83 225 113 216 137" fill="none" stroke="url(#pink)" stroke-width="18" stroke-linecap="round"/>
+    <rect x="35" y="104" width="31" height="53" rx="14" fill="url(#pink)" stroke="#ffd0e8" stroke-width="3"/>
+    <rect x="199" y="104" width="31" height="53" rx="14" fill="url(#pink)" stroke="#ffd0e8" stroke-width="3"/>
+    <path d="M84 282 L72 302 Q90 315 111 302 L111 284Z" fill="#ffad45"/>
+    <path d="M151 282 L151 302 Q173 315 191 302 L179 282Z" fill="#ffad45"/>
+    <path d="M112 202 C103 188 81 198 88 215 C93 227 112 239 112 239 C112 239 132 227 137 215 C144 198 122 188 112 202Z" fill="url(#pink)"/>
+    <path d="M78 29 Q89 2 110 17 Q123 31 106 48 Q89 50 78 29Z" fill="#ff8fbe"/>
+    <circle cx="93" cy="29" r="7" fill="#fff1a8"/>
+  </g>
+  <!-- wordmark -->
+  <text x="330" y="176" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="112" font-weight="800" letter-spacing="-5" fill="url(#word)">MeikeOS</text>
+  <path d="M340 204 Q590 238 850 205" fill="none" stroke="url(#pink)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M875 191 C862 176 838 188 846 206 C852 218 875 231 875 231 C875 231 898 218 904 206 C912 188 888 176 875 191Z" fill="url(#pink)"/>
+  <text x="345" y="278" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="500" letter-spacing=".5" fill="#e8eaff">Learn · Create · Explore</text>
+  <text x="347" y="316" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#a9b5ed">A DEBIAN-BASED LEARNING DESKTOP</text>
+</svg>
