@@ -1,36 +1,53 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 
-DISPLAY_NUMBER="${DISPLAY_NUMBER:-:0}"
-export DISPLAY="$DISPLAY_NUMBER"
+REPO="psturm79/MeikeOS-Public-repository"
+RUN_ID="52640715585"
+ARTIFACT="MeikeOS-amd64-light-amd64"
+WORKDIR="${HOME}/meikeos-cloud"
+ISO="${WORKDIR}/MeikeOS-amd64-light-amd64.iso"
+mkdir -p "$WORKDIR"
 
-if pgrep -x Xvfb >/dev/null; then
-  echo "Xvfb is already running."
-else
-  Xvfb "$DISPLAY_NUMBER" -screen 0 1440x900x24 -ac +extension GLX +render -noreset >/tmp/meikeos-xvfb.log 2>&1 &
-  sleep 2
+echo "Checking GitHub CLI authentication..."
+if ! command -v gh >/dev/null 2>&1; then
+  echo "GitHub CLI is not installed in this Codespace."
+  exit 1
+fi
+if ! gh auth status >/dev/null 2>&1; then
+  echo "GitHub CLI is not authenticated. Run: gh auth login"
+  exit 1
 fi
 
-if pgrep -f "xfce4-session" >/dev/null; then
-  echo "XFCE session is already running."
-else
-  dbus-launch --exit-with-session startxfce4 >/tmp/meikeos-xfce.log 2>&1 &
-  sleep 4
+if [ ! -s "$ISO" ]; then
+  echo "Downloading the verified MeikeOS XFCE ISO artifact (about 2.8 GB)..."
+  TMP="$WORKDIR/artifact"
+  rm -rf "$TMP"
+  mkdir -p "$TMP"
+  gh run download "$RUN_ID" --repo "$REPO" --name "$ARTIFACT" --dir "$TMP"
+  FOUND="$(find "$TMP" -type f -name '*.iso' -print -quit)"
+  if [ -z "$FOUND" ]; then
+    echo "The workflow artifact did not contain an ISO."
+    exit 1
+  fi
+  cp "$FOUND" "$ISO"
 fi
 
-if pgrep -f "x11vnc.*5900" >/dev/null; then
-  echo "VNC server is already running."
-else
-  x11vnc -display "$DISPLAY_NUMBER" -forever -shared -nopw -localhost -rfbport 5900 >/tmp/meikeos-vnc.log 2>&1 &
+if ! pgrep -f 'qemu-system-x86_64.*meikeos-cloud/MeikeOS-amd64-light-amd64.iso' >/dev/null 2>&1; then
+  echo "Launching MeikeOS XFCE Live in QEMU..."
+  qemu-system-x86_64 \
+    -machine accel=tcg -m 4096 -smp 2 \
+    -cdrom "$ISO" -boot d \
+    -display none -serial none -monitor none \
+    -vnc 127.0.0.1:0 -no-reboot \
+    -daemonize -pidfile "$WORKDIR/qemu.pid"
 fi
 
-if pgrep -f "websockify.*6080" >/dev/null; then
-  echo "noVNC web server is already running."
-else
-  websockify --web=/usr/share/novnc 6080 localhost:5900 >/tmp/meikeos-novnc.log 2>&1 &
+if ! pgrep -f 'websockify.*6080' >/dev/null 2>&1; then
+  echo "Starting noVNC web gateway..."
+  websockify --web=/usr/share/novnc 6080 127.0.0.1:5900 >"$WORKDIR/novnc.log" 2>&1 &
 fi
 
 echo
-echo "MeikeOS cloud desktop is starting."
-echo "Open the forwarded port 6080 in the Codespaces PORTS tab, then choose Open in Browser."
-echo "Keep port 6080 PRIVATE. Stop the Codespace when you finish."
+echo "MeikeOS Live is launching."
+echo "Open the forwarded Codespaces port 6080 in your browser."
+echo "Port 6080 should remain PRIVATE. Stop the Codespace when finished."
