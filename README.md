@@ -36,24 +36,23 @@ MeikeOS is an open-source Debian-based learning desktop project built with care 
 
 ## Desktop previews
 
-The CI workflow is being updated to boot the Debian Live environment into the graphical session before taking these screenshots. The previous captures showed the boot menu, not the desktop, and are not presented as desktop screenshots. New images will appear here only after the workflow verifies desktop UI text with OCR.
+The latest CI run captured the XFCE graphical desktop successfully. The KDE capture is currently invalid (a nearly blank 295-byte image), so it is deliberately not linked as a usable preview. It must be recaptured and visually checked before being advertised.
 
-| MeikeOS KDE | MeikeOS Light (XFCE) |
-|---|---|
-| ![MeikeOS KDE QEMU boot preview](docs/previews/MeikeOS-amd64-kde-desktop.png) | ![MeikeOS Light QEMU boot preview](docs/previews/MeikeOS-amd64-light-desktop.png) |
+| MeikeOS Light (XFCE) |
+|---|
+| [Open full-size XFCE desktop screenshot](https://raw.githubusercontent.com/psturm79/MeikeOS-Public-repository/main/docs/previews/MeikeOS-amd64-light-desktop.png) |
 
 ## Download the latest AMD64 builds
 
-Latest successful ISO build: [MeikeOS CI run #41](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52652027771), completed on 30 December 2026. A new CI run is testing the corrected desktop-capture process.
+Latest successful ISO build: [MeikeOS CI run #47](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52659771439), completed on 30 December 2026.
 
-- **KDE:** [Download build artifact ZIP — approximately 4.17 GB](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52652027771/artifacts/18200504763)
-- **Light (XFCE):** [Download build artifact ZIP — approximately 2.79 GB](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52652027771/artifacts/18201131131)
+- **KDE:** [Download ISO artifact ZIP — approximately 4.17 GB](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52659771439/artifacts/18204402261)
+- **Light (XFCE):** [Download ISO artifact ZIP — approximately 2.79 GB](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52659771439/artifacts/18203634843)
 
-Each ZIP contains the ISO image and its SHA-256 checksum. GitHub may require you to sign in to download workflow artifacts. These artifacts are scheduled to expire on 30 March 2027.
+Each ZIP contains the ISO image and its SHA-256 checksum. GitHub requires you to sign in to download workflow artifacts; if you open an artifact link while signed out, GitHub may show a 404 page. These artifacts expire on 30 March 2027.
 
-Separate QEMU preview-image artifacts are also published by the workflow:
-- [KDE desktop preview PNG](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52652027771/artifacts/18200453304)
-- [Light desktop preview PNG](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52652027771/artifacts/18201195890)
+The XFCE screenshot is also available directly without downloading a workflow artifact:
+[Open MeikeOS Light desktop PNG](https://raw.githubusercontent.com/psturm79/MeikeOS-Public-repository/main/docs/previews/MeikeOS-amd64-light-desktop.png)
 
 After extracting an ISO ZIP, verify the image using the supplied checksum file, for example:
 
