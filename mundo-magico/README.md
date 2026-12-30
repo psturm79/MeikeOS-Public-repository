@@ -4,7 +4,7 @@ App para aprender español con Pipo: 12 juegos, 3 niveles cada uno, sin cuentas,
 
 ## Comandos (Node 24 LTS; mínimo 22.18)
 ```sh
-npm ci            # la primera vez, sin lockfile: npm install
+npm ci
 npm run dev
 npm run lint
 npm run typecheck

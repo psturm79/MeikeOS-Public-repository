@@ -26,11 +26,7 @@ jobs:
         with:
           node-version: 24
       - name: Install dependencies
-        run: if [ -f package-lock.json ]; then npm ci; else echo "::warning::No package-lock.json yet; commit the uploaded one."; npm install; fi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: package-lock
-          path: mundo-magico/package-lock.json
+        run: npm ci
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
