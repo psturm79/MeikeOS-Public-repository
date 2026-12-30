@@ -26,7 +26,8 @@ const server = http.createServer((req, res) => {
   try {
     for (const viewport of [
       { name:"laptop", width:1440, height:900 },
-      { name:"tablet", width:820, height:1180 },
+      { name:"tablet-portrait", width:820, height:1180 },
+      { name:"tablet-landscape", width:1024, height:768 },
       { name:"phone", width:390, height:844 }
     ]) {
       const page = await browser.newPage({ viewport: { width:viewport.width, height:viewport.height }, isMobile: viewport.name === "phone", hasTouch: viewport.name !== "laptop" });
@@ -48,6 +49,41 @@ const server = http.createServer((req, res) => {
         await page.goto("http://127.0.0.1:4173/#" + route, { waitUntil:"domcontentloaded" });
         await page.waitForSelector(selector, { timeout:5000 });
         if (!(await page.locator(selector).isVisible())) throw new Error(viewport.name + ": " + route + " not visible");
+        if (route === "abecedario") {
+          await page.getByRole("button", { name:"Ñ", exact:true }).click();
+          if ((await page.locator("#bigLetter").textContent()).trim() !== "Ñ") throw new Error("alphabet letter selection failed");
+        }
+        if (route === "palabras") {
+          await page.locator(".bank-letter").first().click();
+          if ((await page.locator(".word-slot").first().textContent()).trim() === "·") throw new Error("word letter selection failed");
+          await page.locator("#wordReset").click();
+        }
+        if (route === "ahorcado") {
+          await page.locator(".key-button").first().click();
+          if (!(await page.locator(".key-button").first().isDisabled())) throw new Error("hangman keyboard did not register a guess");
+        }
+        if (route === "pintar") {
+          const canvas = page.locator("#paintCanvas");
+          const rect = await canvas.boundingBox();
+          await page.mouse.move(rect.x + 30, rect.y + 30);
+          await page.mouse.down();
+          await page.mouse.move(rect.x + 120, rect.y + 90, { steps:5 });
+          await page.mouse.up();
+          const painted = await canvas.evaluate(el => {
+            const c = el.getContext("2d");
+            const data = c.getImageData(70, 60, 1, 1).data;
+            return !(data[0] === 255 && data[1] === 255 && data[2] === 255);
+          });
+          if (!painted) throw new Error("canvas drawing interaction failed");
+        }
+        if (route === "memoria") {
+          await page.locator(".memory-card").first().click();
+          if ((await page.locator(".memory-card").first().textContent()).trim() === "❔") throw new Error("memory card did not flip");
+        }
+        if (route === "aventuras") {
+          await page.locator(".quiz-option").first().click();
+          if (!(await page.locator("#quizFeedback").textContent()).trim()) throw new Error("quiz answer did not produce feedback");
+        }
       }
       await page.close();
       console.log("PASS " + browserName + " / " + viewport.name + " / home + six learning worlds + no horizontal overflow");
