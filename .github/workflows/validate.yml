@@ -110,6 +110,24 @@ jobs:
           fi
           echo "Using UEFI firmware: $OVMF_CODE"
           run_qemu_smoke UEFI -drive "if=pflash,format=raw,unit=0,readonly=on,file=$OVMF_CODE"
+      - name: Capture graphical boot preview
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb imagemagick
+          ISO="${GITHUB_WORKSPACE}/dist/${{ steps.iso.outputs.name }}"
+          mkdir -p "${GITHUB_WORKSPACE}/dist/preview"
+          export ISO
+          export SCREENSHOT="${GITHUB_WORKSPACE}/dist/preview/MeikeOS-${{ matrix.profile }}-boot.png"
+          xvfb-run -a sh -c '
+            qemu-system-x86_64 -machine accel=tcg -m 3072 -cdrom "$ISO" -boot d -display sdl -serial none -monitor none -no-reboot &
+            VM_PID=$!
+            sleep 120
+            import -window root "$SCREENSHOT"
+            kill "$VM_PID" 2>/dev/null || true
+            wait "$VM_PID" 2>/dev/null || true
+          '
+          test -s "$SCREENSHOT"
+          identify "$SCREENSHOT"
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
