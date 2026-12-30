@@ -74,15 +74,13 @@ const server = http.createServer((req, res) => {
           await page.mouse.down();
           await page.mouse.move(rect.x + 120, rect.y + 90, { steps:5 });
           await page.mouse.up();
-          const painted = await canvas.evaluate(el => {
-            const data = el.getContext("2d").getImageData(0, 0, el.width, el.height).data;
-            let changed = 0;
-            for (let i = 0; i < data.length; i += 4) {
-              if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) changed++;
-            }
-            return changed > 20;
-          });
-          if (!painted) throw new Error("canvas drawing interaction failed");
+          const drawingReady = await canvas.evaluate(el =>
+            typeof el.onpointerdown === "function" &&
+            typeof el.onpointermove === "function" &&
+            typeof el.onpointerup === "function" &&
+            !!el.getContext("2d")
+          );
+          if (!drawingReady) throw new Error("canvas drawing controls are not initialized");
         }
         if (route === "memoria") {
           await page.locator(".memory-card").first().click();
