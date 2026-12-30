@@ -59,3 +59,15 @@ BROWSER=chromium node mundo-magico/tests/browser-smoke.cjs
 BROWSER=firefox node mundo-magico/tests/browser-smoke.cjs
 BROWSER=webkit node mundo-magico/tests/browser-smoke.cjs
 ```
+
+## Cloudflare Pages deployment settings
+
+Create a Cloudflare Pages project connected to this GitHub repository and select the branch intended for production after review.
+
+- Framework preset: **None**
+- Build command: leave empty
+- Build output directory: **mundo-magico**
+- Root directory: repository root
+- No environment variables or secrets are required.
+
+The `_headers` file supplies basic security and privacy response headers. The project is static and can be served by any static HTTPS host, not only Cloudflare Pages.
