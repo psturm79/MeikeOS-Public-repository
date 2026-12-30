@@ -16,3 +16,15 @@
 .memory-card.matched{background:linear-gradient(145deg,#d5fff1,#b9f1e4);border-color:#fff;box-shadow:0 6px 0 #77cfb8,0 10px 18px #21a98218}
 .memory-card.matched .memory-word{color:#176b59}
 @media(max-width:760px){.memory-card{min-height:112px}.memory-picture{font-size:42px}.memory-word{font-size:14px}}
+
+/* Pipo: mascota original de Mundo Mágico */
+.mascot{font-size:0;width:220px;height:250px;display:grid;place-items:center;filter:drop-shadow(0 16px 10px #9d216a42);animation:bob 3s ease-in-out infinite;transform:none}
+.pipo-character{display:block;width:100%;height:100%;overflow:visible}
+.memory-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:120px;padding:10px;background:linear-gradient(145deg,#fff0f8,#f0e2ff);border:3px solid #ff9dcc;box-shadow:0 6px 0 #e88ab9,0 10px 18px #d72a8b18;transition:transform .18s,background .18s}
+.memory-card:not(:disabled):hover{transform:translateY(-3px) rotate(-1deg)}
+.memory-picture{display:block;font-family:system-ui,sans-serif;font-size:clamp(36px,7vw,54px);line-height:1.15;filter:drop-shadow(0 3px 2px #8b376622)}
+.memory-word{display:block;font:900 15px 'Baloo 2','Nunito',sans-serif;color:#8e145d;text-transform:capitalize}
+.memory-hidden{font-size:38px;line-height:1.2;filter:drop-shadow(0 3px 2px #8b376622)}
+.memory-card.matched{background:linear-gradient(145deg,#d5fff1,#b9f1e4);border-color:#fff;box-shadow:0 6px 0 #77cfb8,0 10px 18px #21a98218}
+.memory-card.matched .memory-word{color:#176b59}
+@media(max-width:760px){.mascot{width:190px;height:220px}.memory-card{min-height:112px}.memory-picture{font-size:42px}.memory-word{font-size:14px}}
