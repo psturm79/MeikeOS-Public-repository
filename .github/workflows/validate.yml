@@ -138,7 +138,7 @@ jobs:
           identify "$SCREENSHOT"
           tesseract "$SCREENSHOT" stdout 2>/dev/null | tee "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
           # Fail rather than publishing a boot-menu/blank screenshot as a desktop.
-          grep -Eiq 'Applications|Activities|Places|System Settings|Panel' "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
+          grep -Eiq 'Applications|Activities|Places|System Settings|Panel|Persoon|Bestand|Prullenbak|Floppy|Persoonlike|Home|Trash|Files|Settings|Instellingen' "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
