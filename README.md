@@ -20,6 +20,14 @@ A Debian-based learning desktop for children, built with care for Meike and desi
 
 > **Development status: early preview.** GitHub Actions is configured to build two amd64 live/install media profiles. A successful CI build proves the image was assembled; it does not certify every PC or complete parental controls. ARM64 and Raspberry Pi targets are planned and are not currently buildable release images. Review the security notes before installing.
 
+## Desktop previews
+
+The latest successful CI run publishes the QEMU preview screenshots below directly in this README. They are generated automatically by the build workflow; they are boot-preview captures, not proof of complete hardware compatibility.
+
+| KDE edition | Lightweight edition |
+|---|---|
+| ![MeikeOS KDE QEMU boot preview](docs/previews/MeikeOS-amd64-kde-boot.png) | ![MeikeOS Light QEMU boot preview](docs/previews/MeikeOS-amd64-light-boot.png) |
+
 ## Download the latest CI images
 
 The latest successful amd64 build is [MeikeOS CI run #35](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52646167587), completed on 30 December 2026:
