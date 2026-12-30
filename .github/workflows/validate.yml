@@ -154,7 +154,13 @@ jobs:
             exit 1
           fi
           tesseract "$SCREENSHOT" stdout 2>/dev/null | tee "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
-          echo "Usable graphical screenshot captured (${BYTES} bytes)."
+          # A large screenshot can still be a text-mode boot console. Require
+          # recognizable desktop-shell labels before allowing publication.
+          if ! grep -Eiq 'Activities|Applications|Places|Dolphin|Thunar|Whisker|KDE Plasma|Xfce|XFCE|Panel Preferences' "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"; then
+            echo "Capture is not verified as a graphical desktop; refusing to publish it."
+            exit 1
+          fi
+          echo "Graphical desktop labels verified in screenshot (${BYTES} bytes)."
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
