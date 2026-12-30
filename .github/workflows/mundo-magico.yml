@@ -1,5 +1,9 @@
 name: Mundo Magico validation
 
+concurrency:
+  group: mundo-magico-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   pull_request:
     paths:
