@@ -5,7 +5,9 @@
   "lang": "es",
   "start_url": "./#inicio",
   "scope": "./",
-  "display": "standalone",\n  "orientation": "any",\n  "prefer_related_applications": false,
+  "display": "standalone",
+  "orientation": "any",
+  "prefer_related_applications": false,
   "background_color": "#faf9ff",
   "theme_color": "#6558d3",
   "icons": [
