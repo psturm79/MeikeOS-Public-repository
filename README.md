@@ -36,11 +36,7 @@ MeikeOS is an open-source Debian-based learning desktop project built with care 
 
 ## Desktop previews
 
-The latest CI run captured the XFCE graphical desktop successfully. The KDE capture is currently invalid (a nearly blank 295-byte image), so it is deliberately not linked as a usable preview. It must be recaptured and visually checked before being advertised.
-
-| MeikeOS Light (XFCE) |
-|---|
-| [Open full-size XFCE desktop screenshot](https://raw.githubusercontent.com/psturm79/MeikeOS-Public-repository/main/docs/previews/MeikeOS-amd64-light-desktop.png) |
+**No verified desktop screenshots are currently published.** The previous images showed Linux boot-console messages, not KDE Plasma or XFCE desktops. They have been removed rather than misrepresented. The CI capture now requires recognizable desktop-shell labels before it can publish a preview.
 
 ## Download the latest AMD64 builds
 
