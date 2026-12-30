@@ -132,6 +132,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MeikeOS-${{ matrix.profile }}-amd64
-          path: dist/*
+          path: dist/MeikeOS-*
+          if-no-files-found: error
+          retention-days: 90
+      - name: Upload desktop preview image
+        uses: actions/upload-artifact@v4
+        with:
+          name: MeikeOS-Desktop-Preview-${{ matrix.profile }}
+          path: dist/preview/MeikeOS-${{ matrix.profile }}-boot.png
           if-no-files-found: error
           retention-days: 90
