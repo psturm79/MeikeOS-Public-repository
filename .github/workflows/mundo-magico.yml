@@ -1,0 +1,77 @@
+name: Mundo Magico validation
+
+concurrency:
+  group: mundo-magico-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    paths:
+      - "mundo-magico/**"
+      - ".github/workflows/mundo-magico.yml"
+  push:
+    branches:
+      - main
+      - "feature/mundo-magico-*"
+    paths:
+      - "mundo-magico/**"
+      - ".github/workflows/mundo-magico.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-static-app:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Validate JavaScript syntax
+        run: |
+          node --check mundo-magico/app.js
+          node --check mundo-magico/tests/browser-smoke.cjs
+          node -e "JSON.parse(require('node:fs').readFileSync('mundo-magico/manifest.webmanifest', 'utf8'))"
+      - name: Validate required app files
+        run: |
+          test -s mundo-magico/index.html
+          test -s mundo-magico/styles.css
+          test -s mundo-magico/app.js
+          test -s mundo-magico/manifest.webmanifest
+          test -s mundo-magico/sw.js
+          test -s mundo-magico/icon.svg
+          test -s mundo-magico/_headers
+          test -s mundo-magico/tests/browser-smoke.cjs
+      - name: Validate local asset references
+        run: |
+          grep -q 'href="./styles.css"' mundo-magico/index.html
+          grep -q 'src="./app.js"' mundo-magico/index.html
+          grep -q 'href="./manifest.webmanifest"' mundo-magico/index.html
+          grep -q '"src": "./icon.svg"' mundo-magico/manifest.webmanifest
+      - name: Validate all six learning worlds are implemented
+        run: |
+          for feature in alphabetGame wordGame hangmanGame paintGame memoryGame adventureGame; do
+            grep -q "function ${feature}(" mundo-magico/app.js
+          done
+
+  browser-smoke:
+    name: "${{ matrix.browser }} · laptop, tablet and phone"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install browser and system dependencies
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Test desktop, tablet and phone layouts and all learning worlds
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node mundo-magico/tests/browser-smoke.cjs
