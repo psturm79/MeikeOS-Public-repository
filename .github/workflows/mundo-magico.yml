@@ -37,7 +37,7 @@ jobs:
           grep -q 'href="./styles.css"' mundo-magico/index.html
           grep -q 'src="./app.js"' mundo-magico/index.html
           grep -q 'href="./manifest.webmanifest"' mundo-magico/index.html
-          grep -q 'src="./icon.svg"' mundo-magico/manifest.webmanifest
+          grep -q '"src": "./icon.svg"' mundo-magico/manifest.webmanifest
       - name: Validate all six learning worlds are implemented
         run: |
           for feature in alphabetGame wordGame hangmanGame paintGame memoryGame adventureGame; do
