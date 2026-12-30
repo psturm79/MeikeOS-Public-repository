@@ -1,17 +1,19 @@
 # Mundo Mágico del Español
 
-A mobile-first Spanish learning web app for a 9-year-old learner.
+A mobile-first Spanish learning web app for Meike (age 9).
 
-## Phase 1
+## Current features
 
-- Responsive home dashboard and six learning worlds.
-- Working navigation between sections.
-- Interactive Spanish alphabet preview, including Ñ.
-- Spanish pronunciation with the browser Speech Synthesis API.
-- Installable PWA manifest.
-- No backend, account, API key or paid dependency.
-
-The other five worlds are represented in the navigation and will be implemented in later phases.
+- Responsive home dashboard with six learning worlds.
+- Interactive Spanish alphabet, including Ñ, example vocabulary and browser speech.
+- Word-building game using picture clues and letter selection.
+- Hangman with Spanish vocabulary, category hints and six attempts.
+- Drawing studio with touch-friendly canvas, color palette, brush size, eraser and PNG export.
+- Memory game matching picture/word pairs.
+- Five-question Spanish spelling and grammar quiz.
+- Local star counter stored in the browser.
+- PWA manifest and basic offline cache.
+- No account, backend, API key, analytics or advertising.
 
 ## Preview locally
 
@@ -19,10 +21,24 @@ Open `index.html` in a browser. For PWA/service-worker testing, serve this folde
 
 ## Free hosting
 
-This folder can be deployed as a static site to Cloudflare Pages. Set the build command to empty and the output directory to `mundo-magico` when deploying the repository root, or connect this folder as the project root if the deployment workflow supports it.
+Deploy this folder to Cloudflare Pages as a static site:
 
-No build step is required.
+- Framework preset: None
+- Build command: leave empty (or use `exit 0` if the dashboard requires a command)
+- Build output directory: `mundo-magico` when the repository root is the project root
+- No build step is required.
 
-## Privacy
+Connect the GitHub repository and use the development branch for previews. Keep production on the main branch until reviewed.
 
-The app does not collect personal information. Phase 1 does not save a child profile or progress. Speech uses the browser's built-in speech synthesis when available.
+## Privacy and limitations
+
+- No personal profile or server-side data collection.
+- Learning stars are stored locally in the browser.
+- Drawings are exported by the user as PNG files; they are not uploaded.
+- Pronunciation uses the browser's built-in Speech Synthesis API when available.
+- The application does not load external fonts or third-party analytics.
+- The app is an educational companion, not a replacement for adult guidance.
+
+## Development
+
+All app files are contained in this directory. Keep unrelated repository and Debian project files unchanged.
