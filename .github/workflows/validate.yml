@@ -120,26 +120,38 @@ jobs:
           export SCREENSHOT="${GITHUB_WORKSPACE}/dist/preview/MeikeOS-${{ matrix.profile }}-desktop.png"
           xvfb-run -a sh -c '
             set -eu
-            qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 4096 \
+            qemu-system-x86_64 -machine accel=tcg -cpu max -smp 4 -m 6144 \
               -cdrom "$ISO" -boot d -vga std -display sdl \
               -serial file:"$SCREENSHOT.serial.log" -monitor none -no-reboot &
             VM_PID=$!
-            # Debian Live normally presents a boot menu. Select the default
-            # "Live system" entry instead of photographing the boot menu.
+            # Select Debian Live's default "Live system" entry.
             sleep 12
             xdotool key Return
-            # Allow the live environment and graphical session to start.
-            sleep 210
-            import -window root "$SCREENSHOT"
+            # KDE Plasma can take longer to initialize under software emulation.
+            # Poll for a usable graphical frame instead of saving one early blank frame.
+            attempt=0
+            while [ "$attempt" -lt 12 ]; do
+              sleep 30
+              import -window root "$SCREENSHOT"
+              bytes="$(stat -c%s "$SCREENSHOT")"
+              echo "Desktop capture attempt $((attempt + 1)): ${bytes} bytes"
+              if [ "$bytes" -ge 10000 ]; then
+                break
+              fi
+              attempt=$((attempt + 1))
+            done
             kill "$VM_PID" 2>/dev/null || true
             wait "$VM_PID" 2>/dev/null || true
           '
           test -s "$SCREENSHOT"
           identify "$SCREENSHOT"
+          BYTES="$(stat -c%s "$SCREENSHOT")"
+          if [ "$BYTES" -lt 10000 ]; then
+            echo "No usable graphical desktop frame was captured (${BYTES} bytes)." >&2
+            exit 1
+          fi
           tesseract "$SCREENSHOT" stdout 2>/dev/null | tee "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
-          # OCR is diagnostic only: desktop labels vary by language and theme.
-          # The captured PNG is still uploaded and published for visual inspection.
-          echo "Desktop screenshot captured; OCR output retained for diagnostics."
+          echo "Usable graphical screenshot captured (${BYTES} bytes)."
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
