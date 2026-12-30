@@ -52,6 +52,11 @@ const server = http.createServer((req, res) => {
         if (route === "abecedario") {
           await page.getByRole("button", { name:"Ñ", exact:true }).click();
           if ((await page.locator("#bigLetter").textContent()).trim() !== "Ñ") throw new Error("alphabet letter selection failed");
+          await page.locator("#letterQuiz").click();
+          const prompt = await page.locator("#letterHint").textContent();
+          const target = prompt.match(/Busca la letra (.)/)[1];
+          await page.getByRole("button", { name:target, exact:true }).click();
+          if ((await page.locator("#bigLetter").textContent()).trim() !== target) throw new Error("alphabet practice challenge failed");
         }
         if (route === "palabras") {
           await page.locator(".bank-letter").first().click();
