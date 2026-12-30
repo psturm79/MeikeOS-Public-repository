@@ -1,21 +1,17 @@
 {
-  "name": "Mundo Mágico del Español",
+  "name": "Mundo Mágico de Meike",
   "short_name": "Mundo Mágico",
-  "description": "Juegos y aventuras para aprender español.",
-  "lang": "es",
-  "start_url": "./#inicio",
-  "scope": "./",
+  "description": "App educativa interactiva para aprender español con Pipo.",
+  "start_url": "./",
   "display": "standalone",
-  "orientation": "any",
-  "prefer_related_applications": false,
-  "background_color": "#faf9ff",
-  "theme_color": "#6558d3",
+  "background_color": "#fff5fb",
+  "theme_color": "#ff3aa6",
   "icons": [
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
