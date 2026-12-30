@@ -113,36 +113,39 @@ jobs:
       - name: Boot live system and capture desktop preview
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb imagemagick xdotool tesseract-ocr
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb x11-utils imagemagick xdotool tesseract-ocr
           ISO="${GITHUB_WORKSPACE}/dist/${{ steps.iso.outputs.name }}"
           mkdir -p "${GITHUB_WORKSPACE}/dist/preview"
           export ISO
           export SCREENSHOT="${GITHUB_WORKSPACE}/dist/preview/MeikeOS-${{ matrix.profile }}-desktop.png"
-          xvfb-run -a sh -c '
-            set -eu
-            qemu-system-x86_64 -machine accel=tcg -cpu max -smp 4 -m 6144 \
-              -cdrom "$ISO" -boot d -vga std -display sdl \
-              -serial file:"$SCREENSHOT.serial.log" -monitor none -no-reboot &
-            VM_PID=$!
-            # Select Debian Live's default "Live system" entry.
-            sleep 12
-            xdotool key Return
-            # KDE Plasma can take longer to initialize under software emulation.
-            # Poll for a usable graphical frame instead of saving one early blank frame.
-            attempt=0
-            while [ "$attempt" -lt 12 ]; do
-              sleep 30
-              import -window root "$SCREENSHOT"
-              bytes="$(stat -c%s "$SCREENSHOT")"
-              echo "Desktop capture attempt $((attempt + 1)): ${bytes} bytes"
-              if [ "$bytes" -ge 10000 ]; then
-                break
-              fi
-              attempt=$((attempt + 1))
-            done
-            kill "$VM_PID" 2>/dev/null || true
-            wait "$VM_PID" 2>/dev/null || true
-          '
+          # Start Xvfb explicitly so DISPLAY is guaranteed for QEMU and xdotool.
+          Xvfb :99 -screen 0 1280x1024x24 -ac +extension GLX +render -noreset &
+          XVFB_PID=$!
+          export DISPLAY=:99
+          trap 'kill "$XVFB_PID" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if xdpyinfo -display "$DISPLAY" >/dev/null 2>&1; then break; fi
+            sleep 1
+          done
+          xdpyinfo -display "$DISPLAY" >/dev/null
+          qemu-system-x86_64 -machine accel=tcg -cpu max -smp 4 -m 6144 \
+            -cdrom "$ISO" -boot d -vga std -display sdl \
+            -serial file:"$SCREENSHOT.serial.log" -monitor none -no-reboot &
+          VM_PID=$!
+          trap 'kill "$VM_PID" 2>/dev/null || true; kill "$XVFB_PID" 2>/dev/null || true' EXIT
+          sleep 12
+          xdotool key Return
+          attempt=0
+          while [ "$attempt" -lt 12 ]; do
+            sleep 30
+            import -window root "$SCREENSHOT"
+            bytes="$(stat -c%s "$SCREENSHOT")"
+            echo "Desktop capture attempt $((attempt + 1)): ${bytes} bytes"
+            if [ "$bytes" -ge 10000 ]; then break; fi
+            attempt=$((attempt + 1))
+          done
+          kill "$VM_PID" 2>/dev/null || true
+          wait "$VM_PID" 2>/dev/null || true
           test -s "$SCREENSHOT"
           identify "$SCREENSHOT"
           BYTES="$(stat -c%s "$SCREENSHOT")"
