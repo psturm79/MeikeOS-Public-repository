@@ -142,3 +142,33 @@ jobs:
           path: dist/preview/MeikeOS-${{ matrix.profile }}-boot.png
           if-no-files-found: error
           retention-days: 90
+
+
+  publish-previews:
+    needs: build-amd64
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download both desktop preview images
+        uses: actions/download-artifact@v4
+        with:
+          pattern: MeikeOS-Desktop-Preview-*
+          path: preview-downloads
+          merge-multiple: true
+      - name: Publish preview images into the repository
+        run: |
+          mkdir -p docs/previews
+          cp preview-downloads/MeikeOS-amd64-kde-boot.png docs/previews/
+          cp preview-downloads/MeikeOS-amd64-light-boot.png docs/previews/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/previews/*.png
+          if git diff --cached --quiet; then
+            echo "Preview images are unchanged."
+          else
+            git commit -m "docs: publish latest MeikeOS desktop previews"
+            git push
+          fi
