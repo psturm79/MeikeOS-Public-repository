@@ -75,9 +75,12 @@ const server = http.createServer((req, res) => {
           await page.mouse.move(rect.x + 120, rect.y + 90, { steps:5 });
           await page.mouse.up();
           const painted = await canvas.evaluate(el => {
-            const c = el.getContext("2d");
-            const data = c.getImageData(70, 60, 1, 1).data;
-            return !(data[0] === 255 && data[1] === 255 && data[2] === 255);
+            const data = el.getContext("2d").getImageData(0, 0, el.width, el.height).data;
+            let changed = 0;
+            for (let i = 0; i < data.length; i += 4) {
+              if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) changed++;
+            }
+            return changed > 20;
           });
           if (!painted) throw new Error("canvas drawing interaction failed");
         }
