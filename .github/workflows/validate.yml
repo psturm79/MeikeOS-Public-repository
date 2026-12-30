@@ -110,24 +110,35 @@ jobs:
           fi
           echo "Using UEFI firmware: $OVMF_CODE"
           run_qemu_smoke UEFI -drive "if=pflash,format=raw,unit=0,readonly=on,file=$OVMF_CODE"
-      - name: Capture graphical boot preview
+      - name: Boot live system and capture desktop preview
         run: |
           sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb imagemagick
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xvfb imagemagick xdotool tesseract-ocr
           ISO="${GITHUB_WORKSPACE}/dist/${{ steps.iso.outputs.name }}"
           mkdir -p "${GITHUB_WORKSPACE}/dist/preview"
           export ISO
-          export SCREENSHOT="${GITHUB_WORKSPACE}/dist/preview/MeikeOS-${{ matrix.profile }}-boot.png"
+          export SCREENSHOT="${GITHUB_WORKSPACE}/dist/preview/MeikeOS-${{ matrix.profile }}-desktop.png"
           xvfb-run -a sh -c '
-            qemu-system-x86_64 -machine accel=tcg -m 3072 -cdrom "$ISO" -boot d -display sdl -serial none -monitor none -no-reboot &
+            set -eu
+            qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 4096 \
+              -cdrom "$ISO" -boot d -vga std -display sdl \
+              -serial file:"$SCREENSHOT.serial.log" -monitor none -no-reboot &
             VM_PID=$!
-            sleep 120
+            # Debian Live normally presents a boot menu. Select the default
+            # "Live system" entry instead of photographing the boot menu.
+            sleep 12
+            xdotool key Return
+            # Allow the live environment and graphical session to start.
+            sleep 210
             import -window root "$SCREENSHOT"
             kill "$VM_PID" 2>/dev/null || true
             wait "$VM_PID" 2>/dev/null || true
           '
           test -s "$SCREENSHOT"
           identify "$SCREENSHOT"
+          tesseract "$SCREENSHOT" stdout 2>/dev/null | tee "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
+          # Fail rather than publishing a boot-menu/blank screenshot as a desktop.
+          grep -Eiq 'Applications|Activities|Places|System Settings|Panel' "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -139,7 +150,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MeikeOS-Desktop-Preview-${{ matrix.profile }}
-          path: dist/preview/MeikeOS-${{ matrix.profile }}-boot.png
+          path: dist/preview/MeikeOS-${{ matrix.profile }}-desktop.png
           if-no-files-found: error
           retention-days: 90
 
@@ -161,8 +172,8 @@ jobs:
       - name: Publish preview images into the repository
         run: |
           mkdir -p docs/previews
-          cp preview-downloads/MeikeOS-amd64-kde-boot.png docs/previews/
-          cp preview-downloads/MeikeOS-amd64-light-boot.png docs/previews/
+          cp preview-downloads/MeikeOS-amd64-kde-desktop.png docs/previews/
+          cp preview-downloads/MeikeOS-amd64-light-desktop.png docs/previews/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/previews/*.png
