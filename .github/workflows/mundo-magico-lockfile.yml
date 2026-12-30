@@ -1,0 +1,22 @@
+name: One-off lockfile
+on:
+  push:
+    branches: [claude/mundo-magico-review]
+    paths: [".github/workflows/mundo-magico-lockfile.yml"]
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: cd mundo-magico && npm install --package-lock-only --ignore-scripts
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mundo-magico/package-lock.json
+          git commit -m "Add package-lock.json for reproducible installs"
+          git push
