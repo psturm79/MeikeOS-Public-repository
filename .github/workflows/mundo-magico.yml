@@ -27,7 +27,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
       - name: Validate JavaScript syntax
-        run: node --check mundo-magico/app.js\n          node --check mundo-magico/tests/browser-smoke.cjs
+        run: node --check mundo-magico/app.js
+          node --check mundo-magico/tests/browser-smoke.cjs
+          node -e "JSON.parse(require('node:fs').readFileSync('mundo-magico/manifest.webmanifest', 'utf8'))"\n          node --check mundo-magico/tests/browser-smoke.cjs
       - name: Validate required app files
         run: |
           test -s mundo-magico/index.html
@@ -36,6 +38,7 @@ jobs:
           test -s mundo-magico/manifest.webmanifest
           test -s mundo-magico/sw.js
           test -s mundo-magico/icon.svg\n          test -s mundo-magico/_headers\n          test -s mundo-magico/tests/browser-smoke.cjs
+          test -s mundo-magico/_headers
       - name: Validate local asset references
         run: |
           grep -q 'href="./styles.css"' mundo-magico/index.html
