@@ -137,8 +137,13 @@ jobs:
           test -s "$SCREENSHOT"
           identify "$SCREENSHOT"
           tesseract "$SCREENSHOT" stdout 2>/dev/null | tee "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
-          # Fail rather than publishing a boot-menu/blank screenshot as a desktop.
-          grep -Eiq 'Applications|Activities|Places|System Settings|Panel|Persoon|Bestand|Prullenbak|Floppy|Persoonlike|Home|Trash|Files|Settings|Instellingen' "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
+          # Require recognizable desktop labels in English, Dutch, or Spanish.
+          # Keep OCR output as a diagnostic artifact even if validation fails.
+          if ! grep -Eiq 'Applications|Activities|Places|System Settings|Panel|Persoon|Bestand|Prullenbak|Floppy|Home|Trash|Files|Settings|Instellingen|Aplicaciones|Lugares|Papelera|Archivos|Carpeta personal' "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"; then
+            echo "Desktop OCR validation failed. OCR text follows:"
+            cat "${GITHUB_WORKSPACE}/dist/preview/desktop-ocr.txt"
+            exit 1
+          fi
       - name: Upload ISO build artifact
         uses: actions/upload-artifact@v4
         with:
