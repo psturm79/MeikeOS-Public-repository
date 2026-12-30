@@ -7,3 +7,56 @@
 /* Interactive learning worlds */
 .letter-emoji{font-size:48px;margin:8px}.secondary-button{background:#eeeaff!important;color:#6558d3!important;box-shadow:none!important}.game-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;max-width:850px;margin:0 auto;text-align:center}.game-picture{font-size:76px;margin:8px}.game-panel h2{font:900 23px Nunito,sans-serif}.word-slots,.letter-bank,.game-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.word-slot,.bank-letter{width:43px;height:48px;border-radius:11px;border:2px solid #e5e0fb;background:#f5f2ff;color:#5147b8;font:900 20px Nunito;cursor:pointer}.bank-letter{background:#6558d3;color:#fff}.game-feedback{min-height:26px;color:#6257c6;font-weight:800;font-size:13px}.hangman-category{color:#77758f;font-size:12px;font-weight:800}.hangman-word{font:900 clamp(24px,5vw,36px) Nunito;letter-spacing:7px;margin:25px 0}.mistakes{color:#d75b76;font-weight:800;margin:15px}.keyboard{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;max-width:600px;margin:20px auto}.key-button{width:38px;height:40px;border:0;border-radius:9px;background:#eeeaff;color:#5147b8;font-weight:900;cursor:pointer}.key-button:disabled{opacity:.35}.paint-toolbar{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.paint-toolbar label{font-size:12px;font-weight:800;color:#77758f}.paint-toolbar input{vertical-align:middle;max-width:100px}.paint-colors{display:flex;justify-content:center;gap:9px;margin:12px}.color-dot{width:28px;height:28px;border:2px solid #ddd;border-radius:50%;cursor:pointer}#paintCanvas{display:block;width:100%;height:auto;max-height:65vh;border:2px solid #eee;border-radius:14px;touch-action:none;background:#fff}.memory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:600px;margin:18px auto}.memory-card{min-height:95px;border:1px solid #e7e2fa;border-radius:14px;background:#f3f0ff;color:#5147b8;font:800 15px Nunito;cursor:pointer;padding:8px}.memory-card.matched{background:#e8f7f1;border-color:#c3e9d8;color:#277957}.quiz-progress{color:#817ca9;font-weight:800;font-size:12px}.quiz-options{display:grid;gap:10px;max-width:500px;margin:20px auto}.quiz-option{padding:14px;border:1px solid #e8e3f7;border-radius:12px;background:#f8f6ff;color:#5147b8;font-weight:800;cursor:pointer}.quiz-option:disabled{opacity:.65}.quiz-option:hover:not(:disabled){background:#eeeaff}.letter-button:focus-visible,.listen-button:focus-visible,button:focus-visible{outline:3px solid #f0b84c;outline-offset:3px}
 @media(max-width:600px){.game-panel{padding:16px}.memory-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.memory-card{min-height:85px;font-size:13px}.word-slot,.bank-letter{width:36px;height:43px}.paint-toolbar{gap:7px}.paint-toolbar .listen-button{padding:9px 10px}}
+
+/* Cross-device layout: laptop, tablet, phone and wide desktop */
+html{min-width:320px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px}
+button,a,input{touch-action:manipulation}
+button{ -webkit-appearance:none; appearance:none}
+.page-shell{width:100%;max-width:1240px}
+.hero,.alphabet-panel,.game-panel,.world-card{min-width:0}
+.hero-copy,.hero-art,.letter-detail{min-width:0}
+.world-card p{overflow-wrap:anywhere}
+.game-panel{width:100%}
+.word-slots,.letter-bank,.game-actions,.paint-toolbar{max-width:100%}
+.word-slot,.bank-letter,.key-button,.memory-card,.quiz-option{touch-action:manipulation}
+#paintCanvas{touch-action:none;max-width:100%}
+@media(min-width:761px) and (max-width:1024px){
+ .page-shell{padding-left:24px;padding-right:24px}
+ .hero{padding:32px 36px;grid-template-columns:1.1fr .9fr}
+ .hero-art{min-height:270px}
+ .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .alphabet-panel{grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr);gap:14px;padding:18px}
+ .alphabet-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+}
+@media(min-width:1025px){
+ .page-shell{padding-left:38px;padding-right:38px}
+ .world-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .game-panel{padding:30px}
+ .memory-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .page-shell{width:100%;padding-left:17px;padding-right:17px}
+ .topbar{gap:10px}
+ .top-actions{gap:6px}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .world-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .alphabet-panel{grid-template-columns:minmax(0,1fr)}
+ .module-page{padding-top:20px}
+ .module-intro h1{overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ .page-shell{padding-left:13px;padding-right:13px}
+ .world-grid{grid-template-columns:minmax(0,1fr)}
+ .topbar{height:auto;min-height:66px;flex-wrap:wrap;padding:9px 0}
+ .brand strong{font-size:15px}
+ .hero{padding:23px 18px 8px}
+ .hero h1{font-size:clamp(28px,8vw,34px)}
+ .alphabet-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .game-panel{padding:13px}
+ .hangman-word{letter-spacing:3px;overflow-wrap:anywhere}
+ .paint-toolbar label{display:flex;align-items:center;gap:5px}
+}
+@media(hover:none){
+ .world-card:hover,.primary-button:hover,.letter-button:hover{transform:none}
+}
