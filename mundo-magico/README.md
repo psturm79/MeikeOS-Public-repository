@@ -42,3 +42,20 @@ Connect the GitHub repository and use the development branch for previews. Keep 
 ## Development
 
 All app files are contained in this directory. Keep unrelated repository and Debian project files unchanged.
+
+## Cross-device and browser support
+
+The interface uses responsive layouts for wide desktop/laptop screens, tablets and phones. It supports current standards-based browsers and does not require an app-store installation.
+
+Automated browser smoke tests run in GitHub Actions with Playwright against Chromium, Firefox and WebKit. Each engine is checked at laptop (1440px), tablet (820px) and phone (390px) viewport sizes. The checks open the home screen and all six learning worlds and detect JavaScript errors and horizontal overflow.
+
+The service worker uses network-first caching for same-origin application files: online devices receive current fixes, while previously downloaded files remain available offline.
+
+To run the same checks locally:
+```sh
+npm install --no-save playwright
+npx playwright install chromium firefox webkit
+BROWSER=chromium node mundo-magico/tests/browser-smoke.cjs
+BROWSER=firefox node mundo-magico/tests/browser-smoke.cjs
+BROWSER=webkit node mundo-magico/tests/browser-smoke.cjs
+```
