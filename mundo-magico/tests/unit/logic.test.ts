@@ -1,0 +1,67 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { correctPrefix, flip, newMemory, plain, scramble, sentenceMatches, settle, shuffle, solved, starsFor, wrongGuesses } from '../../src/lib/logic.ts';
+import { complete, emptyProgress, gameProgress, parseProgress } from '../../src/lib/progress.ts';
+
+test('shuffle keeps every item and does not mutate the input', () => {
+  const input = [1, 2, 3, 4];
+  assert.deepEqual(shuffle(input).sort(), [1, 2, 3, 4]);
+  assert.deepEqual(input, [1, 2, 3, 4]);
+});
+
+test('word building: tiles are never pre-solved and prefixes are detected', () => {
+  for (const rng of [() => 0, () => 0.5, () => 0.999]) {
+    assert.notEqual(scramble('SOL', rng).join(''), 'SOL');
+    assert.deepEqual(scramble('CASA', rng).sort(), ['A', 'A', 'C', 'S']);
+  }
+  assert.equal(correctPrefix(['C', 'A', 'A'], ['C', 'A', 'S', 'A']), 2);
+});
+
+test('sentence validation needs the exact order and punctuation', () => {
+  const target = ['El', 'gato', 'duerme', '.'];
+  assert.equal(sentenceMatches(target, target), true);
+  assert.equal(sentenceMatches(['El', 'gato', 'duerme'], target), false);
+  assert.equal(sentenceMatches(['gato', 'El', 'duerme', '.'], target), false);
+});
+
+test('hangman ignores accents but keeps Ñ as its own letter', () => {
+  assert.equal(plain('corazón'), 'CORAZON');
+  assert.equal(plain('ñandú'), 'ÑANDU');
+  assert.equal(solved('ÑANDÚ', ['Ñ', 'A', 'N', 'D', 'U']), true);
+  assert.equal(solved('ÑANDÚ', ['A', 'N', 'D', 'U']), false);
+  assert.equal(wrongGuesses('SOL', ['S', 'X', 'Z']), 2);
+});
+
+test('memory: match stays, mismatch turns back, third card is ignored', () => {
+  let s = newMemory(['sol', 'pez'], () => 0.999);
+  const at = (pair: string, kind: string) => s.cards.findIndex((c) => c.pair === pair && c.kind === kind);
+  s = flip(flip(s, at('sol', 'picture')), at('sol', 'picture'));
+  assert.equal(s.open.length, 1);
+  s = flip(s, at('pez', 'word'));
+  assert.equal(flip(s, at('sol', 'word')), s);
+  s = settle(s);
+  assert.deepEqual([s.open, s.matched, s.misses], [[], [], 1]);
+  s = settle(flip(flip(s, at('sol', 'picture')), at('sol', 'word')));
+  assert.deepEqual(s.matched, ['sol']);
+  assert.equal(flip(s, at('sol', 'word')), s);
+});
+
+test('scoring always rewards finishing', () => {
+  assert.equal(starsFor(0, 6), 3);
+  assert.equal(starsFor(2, 6), 2);
+  assert.equal(starsFor(50, 6), 1);
+});
+
+test('progress adds stars, keeps the best score and unlocks up to level 3', () => {
+  let p = complete(emptyProgress(), 'reto', 1, 3);
+  p = complete(p, 'reto', 1, 1);
+  assert.equal(p.stars, 4);
+  assert.deepEqual(gameProgress(p, 'reto'), { unlocked: 2, plays: 2, best: { '1': 3 } });
+  assert.equal(gameProgress(complete(p, 'reto', 3, 1), 'reto').unlocked, 3);
+});
+
+test('stored progress: corrupt data is safe and old stars are kept', () => {
+  assert.deepEqual(parseProgress('{oops', '12'), { stars: 12, games: {} });
+  assert.deepEqual(parseProgress(null, 'abc'), { stars: 0, games: {} });
+  assert.equal(parseProgress('{"stars":5,"games":{}}', '99').stars, 5);
+});

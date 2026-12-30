@@ -1,0 +1,32 @@
+import type { ComponentType } from 'react';
+import type { GameProps } from '../components/ui.tsx';
+import { Adventure } from './Adventure.tsx';
+import { Alphabet } from './Alphabet.tsx';
+import { Builder } from './Builder.tsx';
+import { Detective } from './Detective.tsx';
+import { Hangman } from './Hangman.tsx';
+import { Listening } from './Listening.tsx';
+import { Memory } from './Memory.tsx';
+import { Paint } from './Paint.tsx';
+import { Quiz } from './Quiz.tsx';
+import { Sentences } from './Sentences.tsx';
+import { Sort } from './Sort.tsx';
+import { Verbs } from './Verbs.tsx';
+
+export interface Game { id: string; title: string; goal: string; art: string; tint: string; Play: ComponentType<GameProps> }
+const g = (id: string, title: string, goal: string, art: string, tint: string, Play: Game['Play']): Game => ({ id, title, goal, art, tint, Play });
+
+export const GAMES: Game[] = [
+  g('abecedario', 'Abecedario mágico', 'Reconoce letras y sus sonidos', 'bloques', 'pink', Alphabet),
+  g('palabras', 'Palabras mágicas', 'Ordena letras y forma palabras', 'poción', 'aqua', Builder),
+  g('ahorcado', 'Ahorcado feliz', 'Adivina antes de que vuelen los globos', 'nube', 'yellow', Hangman),
+  g('parejas', 'Parejas mágicas', 'Une dibujos y palabras', 'parejas', 'purple', Memory),
+  g('arte', 'Estudio de arte', 'Cumple misiones pintando', 'paleta', 'mint', Paint),
+  g('reto', 'Reto del español', 'Responde y aprende el porqué', 'trofeo', 'peach', Quiz),
+  g('escucha', 'Escucha y encuentra', 'Oye la palabra y toca el dibujo', 'oreja', 'aqua', Listening),
+  g('frases', 'Construye la frase', 'Ordena palabras y signos', 'libro', 'pink', Sentences),
+  g('aventura', 'La aventura de Pipo', 'Elige el camino del cuento', 'mapa', 'yellow', Adventure),
+  g('verbos', 'Laboratorio de verbos', 'Mezcla personas y verbos', 'correr', 'mint', Verbs),
+  g('clasifica', 'Clasifica y descubre', 'Pon cada cosa en su cesta', 'cestas', 'peach', Sort),
+  g('detectives', 'Detectives de lectura', 'Lee, ordena y resuelve', 'lupa', 'purple', Detective),
+];

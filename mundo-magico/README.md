@@ -1,73 +1,40 @@
-# Mundo Mágico del Español
+# Mundo Mágico de Meike
 
-A mobile-first Spanish learning web app for Meike (age 9).
+App para aprender español con Pipo: 12 juegos, 3 niveles cada uno, sin cuentas, anuncios ni analítica. El progreso se guarda solo en el navegador.
 
-## Current features
-
-- Responsive home dashboard with six learning worlds.
-- Interactive Spanish alphabet, including Ñ, example vocabulary and browser speech.
-- Word-building game using picture clues and letter selection.
-- Hangman with Spanish vocabulary, category hints and six attempts.
-- Drawing studio with touch-friendly canvas, color palette, brush size, eraser and PNG export.
-- Memory game matching picture/word pairs.
-- Five-question Spanish spelling and grammar quiz.
-- Local star counter stored in the browser.
-- PWA manifest and basic offline cache.
-- No account, backend, API key, analytics or advertising.
-
-## Preview locally
-
-Open `index.html` in a browser. For PWA/service-worker testing, serve this folder over localhost or HTTPS.
-
-## Free hosting
-
-Deploy this folder to Cloudflare Pages as a static site:
-
-- Framework preset: None
-- Build command: leave empty (or use `exit 0` if the dashboard requires a command)
-- Build output directory: `mundo-magico` when the repository root is the project root
-- No build step is required.
-
-Connect the GitHub repository and use the development branch for previews. Keep production on the main branch until reviewed.
-
-## Privacy and limitations
-
-- No personal profile or server-side data collection.
-- Learning stars are stored locally in the browser.
-- Drawings are exported by the user as PNG files; they are not uploaded.
-- Pronunciation uses the browser's built-in Speech Synthesis API when available.
-- The application does not load external fonts or third-party analytics.
-- The app is an educational companion, not a replacement for adult guidance.
-
-## Development
-
-All app files are contained in this directory. Keep unrelated repository and Debian project files unchanged.
-
-## Cross-device and browser support
-
-The interface uses responsive layouts for wide desktop/laptop screens, tablets and phones. It supports current standards-based browsers and does not require an app-store installation.
-
-Automated browser smoke tests run in GitHub Actions with Playwright against Chromium, Firefox and WebKit. Each engine is checked at laptop (1440px), tablet (820px) and phone (390px) viewport sizes. The checks open the home screen and all six learning worlds and detect JavaScript errors and horizontal overflow.
-
-The service worker uses network-first caching for same-origin application files: online devices receive current fixes, while previously downloaded files remain available offline.
-
-To run the same checks locally:
+## Comandos (Node 24 LTS; mínimo 22.18)
 ```sh
-npm install --no-save playwright
-npx playwright install chromium firefox webkit
-BROWSER=chromium node mundo-magico/tests/browser-smoke.cjs
-BROWSER=firefox node mundo-magico/tests/browser-smoke.cjs
-BROWSER=webkit node mundo-magico/tests/browser-smoke.cjs
+npm ci            # la primera vez, sin lockfile: npm install
+npm run dev
+npm run lint
+npm run typecheck
+npm test          # lógica y contenido (node:test)
+npm run build     # genera dist/ y dist/sw.js
+npx playwright install chromium webkit
+npm run test:e2e  # los 12 juegos en iPhone 390/430, escritorio y tablet
 ```
 
-## Cloudflare Pages deployment settings
+## Estructura
+`src/games` un archivo por juego · `src/data` contenido · `src/art` ilustraciones SVG y Pipo · `src/lib` lógica pura, voz y progreso ·
+`src/components` piezas comunes · `scripts` generación del service worker.
 
-Create a Cloudflare Pages project connected to this GitHub repository and select the branch intended for production after review.
+## Decisiones
+- **Ilustraciones SVG dentro del paquete:** no hay peticiones de imágenes que puedan fallar o quedar en caché antigua.
+- **Sonidos sintetizados (Web Audio) y voz del navegador:** sin archivos de audio. La voz depende de las instaladas en el dispositivo;
+  sin sonido, "Escucha y encuentra" muestra la palabra escrita.
+- **Un solo CSS con variables de diseño** en lugar de CSS Modules: la app es pequeña y los juegos comparten casi todos los componentes.
+- **Navegación por `#/juego`:** no requiere reglas de servidor.
+- **Cartas sin volteo 3D:** evita los problemas de `backface-visibility` en Safari.
+- **Sin presión:** no hay límite de tiempo; el reloj de "Clasifica" es opcional y solo informa.
 
-- Framework preset: **None**
-- Build command: leave empty
-- Build output directory: **mundo-magico**
-- Root directory: repository root
-- No environment variables or secrets are required.
+## Despliegue (solo tras aprobar la PR)
+El proyecto Pages es de subida directa; fusionar no publica.
+```sh
+npm run build
+npx wrangler pages deploy dist --project-name=mundo-magico-meike --branch=preview   # vista previa
+npx wrangler pages deploy dist --project-name=mundo-magico-meike --branch=main      # producción
+```
+Rollback: panel de Cloudflare → Deployments → `16c6d669` → *Rollback to this deployment*.
 
-The `_headers` file supplies basic security and privacy response headers. The project is static and can be served by any static HTTPS host, not only Cloudflare Pages.
+## Licencia
+Código, ilustraciones y sonidos originales de este proyecto, bajo la licencia MIT del repositorio. React: MIT.

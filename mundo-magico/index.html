@@ -1,127 +1,20 @@
-<!DOCTYPE html><html lang="es"><head>
+<!doctype html>
+<html lang="es">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ff3aa6">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="description" content="Mundo Mágico de Meike: una app super interactiva para aprender español con Pipo.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <meta name="apple-mobile-web-app-title" content="Mundo Mágico">
+  <meta name="description" content="Mundo Mágico de Meike: aprende español jugando con Pipo.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <title>Mundo Mágico de Meike</title>
 </head>
 <body>
-  <div class="spark spark-a"></div>
-  <div class="spark spark-b"></div>
-  <div class="spark spark-c"></div>
-  <header class="topbar page-shell">
-    <a class="brand" href="#inicio" aria-label="Inicio Mundo Mágico de Meike">
-      <span class="brand-mark">💖</span>
-      <span><strong>Mundo Mágico</strong><small>de Meike</small></span>
-    </a>
-    <div class="top-actions">
-      <button id="soundToggle" class="chip chip-button" type="button" aria-pressed="true">🔊 Voz suave</button>
-      <div class="chip" id="starChip">⭐ 0 estrellas</div>
-    </div>
-  </header>
-
-  <main class="page-shell" id="inicio">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow">UN UNIVERSO ROSA, VIVO Y MÁGICO</div>
-        <h1>Aprender español puede ser una aventura increíble.</h1>
-        <p>Hola, Meike. Pipo será tu guía en juegos, retos, dibujos y palabras. Toca una actividad y empieza a ganar estrellas.</p>
-        <div class="hero-actions">
-          <button class="primary-button" data-open="alphabet">Empezar con Pipo</button>
-          <button class="secondary-button" id="randomMission">✨ Pipo elige por mí</button>
-        </div>
-        <div class="hero-badges">
-          <span>💗 Colores vivos</span>
-          <span>🗣️ Español latino</span>
-          <span>🎮 Juegos interactivos</span>
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="speech-bubble" id="pipoBubble">¡Hola, Meike! Soy Pipo. Toca un juego y te acompaño.</div>
-        <div class="mascot-wrap" id="pipoMascot" aria-label="Pipo, mascota guía">
-          <svg viewBox="0 0 320 320" class="pipo-svg" role="img" aria-hidden="true">
-            <defs>
-              <linearGradient id="bodyGrad" x1="0" x2="1" y1="0" y2="1"><stop offset="0%" stop-color="#ff62bf"></stop><stop offset="100%" stop-color="#ff2b95"></stop></linearGradient>
-              <linearGradient id="bellyGrad" x1="0" x2="1"><stop offset="0%" stop-color="#fff5d8"></stop><stop offset="100%" stop-color="#ffe488"></stop></linearGradient>
-              <linearGradient id="earGrad" x1="0" x2="1"><stop offset="0%" stop-color="#6ff8ff"></stop><stop offset="100%" stop-color="#3cd9ff"></stop></linearGradient>
-            </defs>
-            <ellipse cx="160" cy="285" rx="84" ry="18" fill="#ff9ccc" opacity=".35"></ellipse>
-            <g class="pipo-float">
-              <ellipse cx="160" cy="160" rx="86" ry="94" fill="url(#bodyGrad)"></ellipse>
-              <ellipse cx="96" cy="88" rx="34" ry="58" transform="rotate(-28 96 88)" fill="url(#earGrad)"></ellipse>
-              <ellipse cx="224" cy="88" rx="34" ry="58" transform="rotate(28 224 88)" fill="url(#earGrad)"></ellipse>
-              <ellipse cx="160" cy="186" rx="50" ry="58" fill="url(#bellyGrad)"></ellipse>
-              <circle cx="124" cy="152" r="24" fill="#fff"></circle><circle cx="196" cy="152" r="24" fill="#fff"></circle>
-              <circle cx="126" cy="155" r="12" fill="#40224f"></circle><circle cx="194" cy="155" r="12" fill="#40224f"></circle>
-              <circle cx="130" cy="151" r="4" fill="#fff"></circle><circle cx="198" cy="151" r="4" fill="#fff"></circle>
-              <ellipse cx="160" cy="178" rx="16" ry="11" fill="#ff9c2e"></ellipse>
-              <path d="M142 197c10 12 26 12 36 0" fill="none" stroke="#8c185f" stroke-width="6" stroke-linecap="round"></path>
-              <circle cx="112" cy="184" r="9" fill="#ffa7d8"></circle><circle cx="208" cy="184" r="9" fill="#ffa7d8"></circle>
-              <path d="M122 226c-20 18-28 42-26 54" fill="none" stroke="#ff55a9" stroke-width="14" stroke-linecap="round"></path>
-              <path d="M198 226c20 18 28 42 26 54" fill="none" stroke="#ff55a9" stroke-width="14" stroke-linecap="round"></path>
-              <path d="M138 252c-4 20-2 32 0 40" fill="none" stroke="#ff55a9" stroke-width="13" stroke-linecap="round"></path>
-              <path d="M182 252c4 20 2 32 0 40" fill="none" stroke="#ff55a9" stroke-width="13" stroke-linecap="round"></path>
-              <path d="M80 120c-16 6-28 18-33 28" fill="none" stroke="#fff7ff" stroke-width="8" stroke-linecap="round" opacity=".6"></path>
-              <path d="M240 120c16 6 28 18 33 28" fill="none" stroke="#fff7ff" stroke-width="8" stroke-linecap="round" opacity=".6"></path>
-              <circle cx="86" cy="52" r="9" fill="#ffe45a"></circle>
-              <circle cx="240" cy="48" r="10" fill="#6ff8ff"></circle>
-              <circle cx="212" cy="34" r="6" fill="#fff"></circle>
-            </g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="mission-strip">
-      <div class="mission-card big">
-        <h2>Misiones mágicas</h2>
-        <p id="missionText">Haz un reto del español y gana estrellas.</p>
-      </div>
-      <button class="mission-card action" id="pipoSpeak">💬 Escuchar a Pipo</button>
-      <button class="mission-card action" id="showSurprise">🎁 Sorpresa de colores</button>
-    </section>
-
-    <section class="section-heading">
-      <h2>Elige un juego</h2>
-      <p>Todo está pensado para tocar, escuchar, jugar y aprender.</p>
-    </section>
-
-    <section class="game-grid">
-      <article class="game-card pink"><span class="card-icon">🔤</span><h3>Abecedario mágico</h3><p>Escucha letras y palabras con Pipo.</p><button data-open="alphabet">Jugar</button></article>
-      <article class="game-card aqua"><span class="card-icon">🧩</span><h3>Palabras brillantes</h3><p>Ordena letras y forma palabras.</p><button data-open="builder">Jugar</button></article>
-      <article class="game-card yellow"><span class="card-icon">🎯</span><h3>Ahorcado feliz</h3><p>Adivina palabras con pistas.</p><button data-open="hangman">Jugar</button></article>
-      <article class="game-card rose"><span class="card-icon">🧠</span><h3>Parejas mágicas</h3><p>Encuentra parejas de dibujos y palabras.</p><button data-open="memory">Jugar</button></article>
-      <article class="game-card purple"><span class="card-icon">🎨</span><h3>Estudio de arte</h3><p>Dibuja, pinta y pon estrellas y corazones.</p><button data-open="paint">Jugar</button></article>
-      <article class="game-card mint"><span class="card-icon">🏆</span><h3>Reto del español</h3><p>Responde preguntas y gana estrellas.</p><button data-open="quiz">Jugar</button></article>
-    </section>
-
-    <section class="footer-note">
-      <h2>Promesa de Pipo</h2>
-      <p>En este mundo puedes equivocarte, reír, volver a intentar y celebrar cada palabra nueva.</p>
-    </section>
-  </main>
-
-  <div class="modal hidden" id="gameModal" aria-hidden="true">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
-      <div class="modal-top">
-        <div>
-          <div class="mini-eyebrow">JUEGO INTERACTIVO</div>
-          <h2 id="gameTitle">Juego</h2>
-        </div>
-        <button class="close-button" id="closeModal" aria-label="Cerrar">✕</button>
-      </div>
-      <div id="gameBody"></div>
-    </div>
-  </div>
-
-  <div id="burstLayer" aria-hidden="true"></div>
-  <script src="./app.js"></script>
-
-</body></html>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
