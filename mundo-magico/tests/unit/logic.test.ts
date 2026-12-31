@@ -65,3 +65,23 @@ test('stored progress: corrupt data is safe and old stars are kept', () => {
   assert.deepEqual(parseProgress(null, 'abc'), { stars: 0, games: {} });
   assert.equal(parseProgress('{"stars":5,"games":{}}', '99').stars, 5);
 });
+
+test('prizes: one spin per new level, never repeated, only for real levels', () => {
+  const p = complete(complete(emptyProgress(), 'reto', 1, 2), 'reto', 1, 3);
+  assert.equal(spinsEarned(p), 1);
+  assert.equal(spinsAvailable(p, ['p-gato']), 0);
+  assert.equal(new Set(PRIZES.map((x) => x.id)).size, PRIZES.length);
+  assert.ok(PRIZES.length >= 36, 'at least one new prize for every level');
+  const all = PRIZES.map((x) => x.id);
+  assert.equal(pickPrize(all), null);
+  assert.equal(pickPrize(all.slice(1))!.id, all[0]);
+});
+
+test('videos: only direct YouTube Kids links are accepted', () => {
+  assert.equal(kidsVideoId('https://www.youtubekids.com/watch?v=abcdefghijk'), 'abcdefghijk');
+  for (const bad of ['https://www.youtube.com/watch?v=abcdefghijk', 'http://www.youtubekids.com/watch?v=abcdefghijk', 'https://www.youtubekids.com.evil.test/watch?v=abcdefghijk', 'https://www.youtubekids.com/search?v=abcdefghijk', 'javascript:alert(1)', 'https://www.youtubekids.com/watch?v=short']) {
+    assert.equal(kidsVideoId(bad), null, bad);
+  }
+  assert.deepEqual(parseShelf('{"items":[{"id":"x","title":"y"}]}').items, []);
+  assert.deepEqual(parseShelf('not json'), { items: [], hidden: false });
+});

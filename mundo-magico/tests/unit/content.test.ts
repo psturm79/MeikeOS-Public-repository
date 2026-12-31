@@ -41,3 +41,17 @@ test('glossary words appear in their reading; verb forms are distinct', () => {
   for (const v of VERBS) assert.equal(new Set(v.forms).size, 5, v.inf);
   assert.deepEqual([1, 2, 3].map((l) => verbScope(l).verbs.length), [3, 6, 8]);
 });
+
+test('difficulty really grows and Spanish text is well formed', () => {
+  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const grows = (xs: number[]) => assert.ok(xs[0]! < xs[1]! && xs[1]! <= xs[2]!, String(xs));
+  grows(HANGMAN.map((l) => avg(l.map(([w]) => w.length))));
+  grows(SENTENCES.map((l) => avg(l.map((s) => s.tiles.length))));
+  grows(READINGS.map((r) => r.text.length));
+  const texts = JSON.stringify([QUIZ, HANGMAN, SENTENCES, STORIES, READINGS]);
+  assert.equal(texts, texts.normalize('NFC'));
+  for (const question of QUIZ.flat()) {
+    if (question.q.includes('?')) assert.ok(question.q.includes('¿'), question.q);
+    assert.equal(new Set(question.options).size, question.options.length, question.q);
+  }
+});

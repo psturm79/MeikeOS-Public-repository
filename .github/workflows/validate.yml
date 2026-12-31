@@ -1,9 +1,25 @@
 name: MeikeOS CI
 
+# The ISO build only runs when something that goes into the ISO changes.
+# Web apps such as mundo-magico/ have their own workflows.
 on:
   push:
     branches: [main]
+    paths:
+      - "profiles/**"
+      - "assets/**"
+      - "scripts/**"
+      - "docs/BUILD-MATRIX.md"
+      - "docs/SECURITY.md"
+      - "docs/ROADMAP.md"
   pull_request:
+    paths:
+      - "profiles/**"
+      - "assets/**"
+      - "scripts/**"
+      - "docs/BUILD-MATRIX.md"
+      - "docs/SECURITY.md"
+      - "docs/ROADMAP.md"
   workflow_dispatch:
 
 permissions:

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState, type PointerEvent } from 'react';
 import { Art } from '../art/Art.tsx';
 import { Coach, Dots, Speaker, useNote, useRounds, type GameProps } from '../components/ui.tsx';
 import { SENTENCES, type Sentence } from '../data/content.ts';
@@ -24,6 +24,50 @@ function Round({ sentence: { art, tiles }, miss, next }: { sentence: Sentence; m
   const [won, setWon] = useState(false);
   const [note, tell] = useNote('Ordena las fichas. La mayúscula te dice cuál va primero.');
   const built = used.map((i) => bank[i]!);
+  const drag = useRef<{ i: number; x: number; y: number; moved: boolean } | null>(null);
+  const [ghost, setGhost] = useState<{ i: number; x: number; y: number; over: boolean } | null>(null);
+  const skipClick = useRef(false);
+  const lineAt = (x: number, y: number) => document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-testid="line"]') ?? null;
+
+  /** Moves a tile to position `to` in the sentence, or back to the bank when `to` is null. */
+  const place = (i: number, to: number | null) => setUsed((u) => {
+    const rest = u.filter((x) => x !== i);
+    if (to === null) return rest;
+    rest.splice(to, 0, i);
+    return rest;
+  });
+
+  const handlers = (i: number) => ({
+    onPointerDown: (e: PointerEvent) => {
+      if (won) return;
+      skipClick.current = false;
+      drag.current = { i, x: e.clientX, y: e.clientY, moved: false };
+      e.currentTarget.setPointerCapture(e.pointerId);
+    },
+    onPointerMove: (e: PointerEvent) => {
+      const d = drag.current;
+      if (!d || (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8)) return;
+      d.moved = true;
+      setGhost({ i: d.i, x: e.clientX, y: e.clientY, over: !!lineAt(e.clientX, e.clientY) });
+    },
+    onPointerUp: (e: PointerEvent) => {
+      const d = drag.current;
+      drag.current = null;
+      setGhost(null);
+      if (!d?.moved) return;
+      skipClick.current = true;
+      const line = lineAt(e.clientX, e.clientY);
+      if (!line) { place(d.i, null); return; }
+      const others = [...line.querySelectorAll<HTMLElement>('[data-index]')].filter((el) => Number(el.dataset.index) !== d.i);
+      const before = others.findIndex((el) => {
+        const r = el.getBoundingClientRect();
+        return e.clientY < r.top || (e.clientY <= r.bottom && e.clientX < r.left + r.width / 2);
+      });
+      place(d.i, before < 0 ? others.length : before);
+    },
+    onPointerCancel: () => { drag.current = null; setGhost(null); },
+  });
+  const tap = (action: () => void) => () => { if (skipClick.current) { skipClick.current = false; return; } action(); };
 
   const check = () => {
     if (sentenceMatches(built, tiles)) { setWon(true); tell(`¡Perfecto! ${spell(tiles)}`, 'good'); say(spell(tiles)); return; }
@@ -36,13 +80,23 @@ function Round({ sentence: { art, tiles }, miss, next }: { sentence: Sentence; m
   return (
     <>
       <div className="card flash"><Art id={art} label={art} size={120} /></div>
-      <div className="line" data-testid="line" aria-label="Tu frase">
-        {used.map((i, k) => <button type="button" key={i} className="word-tile" disabled={won} onClick={() => setUsed(used.filter((_, n) => n !== k))}>{bank[i]}</button>)}
-        {!used.length && <span className="ghost">Tu frase aparece aquí</span>}
+      <div className={`line ${ghost?.over ? 'over' : ''}`} data-testid="line" role="group" aria-label="Tu frase">
+        {used.map((i, k) => (
+          <button
+            type="button" key={i} data-index={i} className="word-tile" disabled={won} {...handlers(i)}
+            onClick={tap(() => place(i, null))}
+            onKeyDown={(e) => {
+              const to = e.key === 'ArrowLeft' ? k - 1 : e.key === 'ArrowRight' ? k + 1 : -1;
+              if (to >= 0 && to < used.length) { e.preventDefault(); place(i, to); }
+            }}
+          >{bank[i]}</button>
+        ))}
+        {!used.length && <span className="ghost">Arrastra o toca las fichas</span>}
       </div>
       <div className="row">
-        {bank.map((t, i) => <button type="button" key={i} className="word-tile bank" data-tile={t} disabled={used.includes(i) || won} onClick={() => setUsed([...used, i])}>{t}</button>)}
+        {bank.map((t, i) => <button type="button" key={i} className="word-tile bank" data-tile={t} disabled={used.includes(i) || won} {...handlers(i)} onClick={tap(() => setUsed([...used, i]))}>{t}</button>)}
       </div>
+      {ghost && <span className="word-tile drag-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">{bank[ghost.i]}</span>}
       {!won && (
         <div className="row">
           <button type="button" className="btn primary" disabled={used.length !== tiles.length} onClick={check}>Comprobar</button>

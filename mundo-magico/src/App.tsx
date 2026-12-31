@@ -6,6 +6,9 @@ import { Speaker } from './components/ui.tsx';
 import { GAMES, type Game } from './games/index.ts';
 import { say, sfx } from './lib/audio.ts';
 import { gameProgress, LEVELS } from './lib/progress.ts';
+import { PRIZES, spinsAvailable } from './lib/rewards.ts';
+import { Adults, useShelf, Videos } from './screens/Videos.tsx';
+import { Wheel } from './screens/Wheel.tsx';
 
 const route = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
 
@@ -17,10 +20,15 @@ export function App() {
     return () => window.removeEventListener('hashchange', change);
   }, []);
   const game = GAMES.find((x) => x.id === id);
+  const { background } = useStore();
+  useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
   return (
     <div className="app">
       <TopBar />
-      {game ? <GameScreen key={game.id} game={game} /> : <Home />}
+      {game ? <GameScreen key={game.id} game={game} />
+        : id === 'ruleta' ? <Wheel />
+          : id === 'videos' ? <Videos />
+            : id === 'adultos' ? <Adults /> : <Home />}
     </div>
   );
 }
@@ -37,13 +45,16 @@ function TopBar() {
 }
 
 function Home() {
-  const { progress, reset } = useStore();
+  const { progress, prizes, reset } = useStore();
+  const [shelf] = useShelf();
+  const [happy, setHappy] = useState(false);
+  const spins = spinsAvailable(progress, prizes);
   const [confirm, setConfirm] = useState(false);
   const greeting = '¡Hola, Meike! Soy Pipo. ¿Qué quieres descubrir hoy?';
   return (
     <main>
       <section className="hero">
-        <Pipo size={170} />
+        <Pipo size={170} mood={happy ? 'cheer' : 'happy'} />
         <div>
           <h1>¡Hola, Meike!</h1>
           <p>Soy Pipo. ¿Qué quieres descubrir hoy?</p>
@@ -53,16 +64,29 @@ function Home() {
           </div>
         </div>
       </section>
+      <nav className="extras" aria-label="Premios y vídeos">
+        <a className={`extra ${spins ? 'ready' : ''}`} href="#/ruleta"><Art id="trofeo" size={48} /><span><strong>Ruleta mágica</strong><small>{spins ? `${spins} ${spins === 1 ? 'tirada' : 'tiradas'}` : `Colección: ${prizes.length}`}</small></span></a>
+        {shelf.hidden
+          ? <a className="extra quiet" href="#/adultos"><Art id="libro" size={48} /><span><strong>Adultos</strong></span></a>
+          : <a className="extra" href="#/videos"><Art id="oreja" size={48} /><span><strong>Vídeos</strong><small>para aprender</small></span></a>}
+      </nav>
       <h2>Elige un juego</h2>
       <nav className="grid" aria-label="Juegos">
         {GAMES.map((g) => {
-          const best = Object.values(gameProgress(progress, g.id).best).reduce((a, b) => a + b, 0);
+          const { best, unlocked, plays } = gameProgress(progress, g.id);
+          const stars = Object.values(best).reduce((x, y) => x + y, 0);
+          const state = Object.keys(best).length >= LEVELS ? 'done' : plays ? 'going' : 'new';
           return (
-            <a key={g.id} className={`game-card ${g.tint}`} href={`#/${g.id}`} data-testid="game-card">
-              <Art id={g.art} size={88} />
+            <a key={g.id} className={`game-card ${g.tint} ${state}`} href={`#/${g.id}`} data-testid="game-card" data-state={state}
+              onPointerEnter={() => setHappy(true)} onPointerLeave={() => setHappy(false)} onFocus={() => setHappy(true)} onBlur={() => setHappy(false)} onClick={() => sfx('tap')}>
+              {stars > 0 && <span className="badge">★ {stars}<span className="sr-only"> estrellas</span></span>}
+              <span className="tile-art"><Art id={g.art} size={96} /></span>
               <h3>{g.title}</h3>
               <p>{g.goal}</p>
-              <span className="meter" role="img" aria-label={`${best} de ${LEVELS * 3} estrellas`}><span style={{ width: `${(best / (LEVELS * 3)) * 100}%` }} /></span>
+              <span className="tile-levels" role="img" aria-label={`Nivel ${unlocked} de ${LEVELS} desbloqueado`}>
+                {Array.from({ length: LEVELS }, (_, i) => <span key={i} className={best[i + 1] ? 'won' : i < unlocked ? 'open' : 'locked'}>{i < unlocked ? i + 1 : '🔒'}</span>)}
+              </span>
+              <span className="status">{state === 'done' ? 'Completado' : state === 'going' ? 'Seguir' : 'Jugar'}</span>
             </a>
           );
         })}
@@ -110,6 +134,7 @@ function GameScreen({ game }: { game: Game }) {
           <Pipo mood="cheer" size={180} />
           <h2>¡Lo lograste!</h2>
           <div className="row" role="img" aria-label={`${result} estrellas`}>{[1, 2, 3].map((n) => <span key={n} className={n <= result ? 'earned' : 'faded'}><Art id="estrella" size={72} /></span>)}</div>
+          <a className="btn" href="#/ruleta">Ir a la ruleta</a>
           <button type="button" className="btn" onClick={() => start(level)}>Jugar otra vez</button>
           {level < LEVELS && <button type="button" className="btn primary" onClick={() => start(level + 1)}>Siguiente nivel</button>}
           <a className="btn" href="#/">Elegir otro juego</a>
