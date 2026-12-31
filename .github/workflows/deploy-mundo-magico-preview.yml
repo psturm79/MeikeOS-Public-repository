@@ -1,0 +1,39 @@
+name: Deploy Mundo Magico isolated preview
+
+on:
+  push:
+    branches: ["claude/mundo-magico-review"]
+    paths:
+      - "mundo-magico/**"
+      - ".github/workflows/deploy-mundo-magico-preview.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mundo-magico-preview
+  cancel-in-progress: true
+
+jobs:
+  deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mundo-magico/package-lock.json
+      - name: Install and build
+        working-directory: mundo-magico
+        run: |
+          npm ci
+          npm run build
+      - name: Deploy isolated Cloudflare Pages preview
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: "0075fd9f47a7880a77b6ec1a3761acce"
+          command: pages deploy mundo-magico/dist --project-name=mundo-magico-meike --branch=preview-pr-2
