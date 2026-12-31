@@ -7,7 +7,8 @@ export const test = base.extend<{ guard: void }>({
   guard: [async ({ page }, use) => {
     const problems: string[] = [];
     page.on('pageerror', (e) => problems.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()); });
+    // The offline test requests /not-cached.txt on purpose, so that one failure is expected.
+    page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('/not-cached.txt')) problems.push(m.text()); });
     page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
     await use();
     expect(problems).toEqual([]);

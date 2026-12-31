@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { correctPrefix, flip, newMemory, plain, scramble, sentenceMatches, settle, shuffle, solved, starsFor, wrongGuesses } from '../../src/lib/logic.ts';
+import { pickPrize, PRIZES, spinsAvailable, spinsEarned } from '../../src/lib/rewards.ts';
+import { kidsVideoId, parseShelf } from '../../src/lib/videos.ts';
 import { complete, emptyProgress, gameProgress, parseProgress } from '../../src/lib/progress.ts';
 
 test('shuffle keeps every item and does not mutate the input', () => {

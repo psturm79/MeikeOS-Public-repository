@@ -3,10 +3,10 @@ let ctx: AudioContext | undefined;
 
 export const setSound = (on: boolean) => {
   enabled = on;
-  if (!on && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  if (!on) window.speechSynthesis?.cancel();
 };
 
-export const canSpeak = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+export const canSpeak = () => !!window.speechSynthesis && typeof SpeechSynthesisUtterance === 'function';
 
 function rank(v: SpeechSynthesisVoice): number {
   const lang = v.lang.toLowerCase().replace('_', '-');
