@@ -13,6 +13,6 @@ jobs:
     container:
       image: semgrep/semgrep
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Scan the whole branch
         run: semgrep scan --config p/default --config p/javascript --config p/typescript --config p/react --config p/github-actions --error --metrics=off
