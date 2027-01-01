@@ -106,7 +106,6 @@ function TopBar() {
 function Home() {
   const { progress, prizes, reset } = useStore();
   const [shelf] = useShelf();
-  const [happy, setHappy] = useState(false);
   const spins = spinsAvailable(progress, prizes);
   const [confirm, setConfirm] = useState(false);
   const greeting = '¡Hola, Meike! Soy Pipo. ¿Qué quieres descubrir hoy?';
