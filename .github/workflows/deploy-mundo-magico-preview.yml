@@ -1,12 +1,7 @@
 name: Deploy Mundo Magico isolated preview
 
 # Manual only: a push or pull request must never publish anything.
-# TEMPORARY: one-off preview authorised on PR #2; reverted in the next commit.
-on:
-  workflow_dispatch:
-  push:
-    branches: ["claude/mundo-magico-review"]
-    paths: [".github/workflows/deploy-mundo-magico-preview.yml"]
+on: workflow_dispatch
 
 permissions:
   contents: read
