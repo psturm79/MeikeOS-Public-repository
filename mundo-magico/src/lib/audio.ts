@@ -39,6 +39,9 @@ export function say(text: string, rate = 0.92) {
 
 const tunes = {
   tap: [[520, 0]],
+  jump: [[440, 0], [660, 0.06], [880, 0.12]],
+  coin: [[988, 0], [1319, 0.07]],
+  bump: [[190, 0], [130, 0.08]],
   good: [[660, 0], [880, 0.09]],
   soft: [[330, 0], [294, 0.12]],
   win: [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]],
@@ -103,4 +106,51 @@ export function sfx(name: keyof typeof tunes) {
       cheer.stop(at + 0.3);
     });
   }
+}
+
+
+const retroNotes = [659,784,988,784,659,523,587,659,784,659,587,523,587,659,784,988,880,784,659,587,523,587,659,784,659,587,523,440,523,587,659,523];
+let retroTimer: ReturnType<typeof setInterval> | undefined;
+let retroIndex = 0;
+
+/** Original, lightweight looping platform-game melody, started by the player's tap. */
+export function startRetroMusic() {
+  if (!enabled || typeof AudioContext === 'undefined') return () => {};
+  ctx ??= new AudioContext();
+  const audioContext = ctx;
+  audioContext.resume().catch(() => {});
+  if (retroTimer) clearInterval(retroTimer);
+  retroIndex = 0;
+  const playNote = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const freq = retroNotes[retroIndex % retroNotes.length]!;
+    const now = audioContext.currentTime;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    osc.type = 'square';
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.022, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+    osc.connect(gain).connect(audioContext.destination);
+    osc.start(now); osc.stop(now + 0.18);
+    if (retroIndex % 4 === 0) {
+      const bass = audioContext.createOscillator();
+      const bassGain = audioContext.createGain();
+      bass.type = 'triangle';
+      bass.frequency.setValueAtTime(freq / 4, now);
+      bassGain.gain.setValueAtTime(0.0001, now);
+      bassGain.gain.linearRampToValueAtTime(0.035, now + 0.01);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17);
+      bass.connect(bassGain).connect(audioContext.destination);
+      bass.start(now); bass.stop(now + 0.18);
+    }
+    retroIndex++;
+  };
+  playNote();
+  retroTimer = setInterval(playNote, 190);
+  return () => {
+    if (retroTimer) clearInterval(retroTimer);
+    retroTimer = undefined;
+  };
 }
