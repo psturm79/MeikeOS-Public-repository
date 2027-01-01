@@ -448,3 +448,7 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 @keyframes crane-letter-bob{from{translate:0 0;filter:brightness(1)}to{translate:0 -5px;filter:brightness(1.12)}}
 @keyframes crane-light-chase{from{filter:brightness(.7);opacity:.65}to{filter:brightness(1.5);opacity:1}}
 @media(prefers-reduced-motion:reduce){.crane-rail:not(.reaching) .crane-carriage,.crane-rail.reaching .crane-carriage,.crane-rail.reaching .crane-cable,.crane-rail.reaching .crane-claw,.crane-letter.selected,.crane-lights i{animation:none!important}}
+
+
+/* A small, warm dedication at the end of Meike's game collection. */
+.dedication{margin:22px 0 8px;color:#bd287d;font-size:clamp(17px,4vw,21px);font-weight:800;line-height:1.55;letter-spacing:.01em}.dedication strong{color:#8e2d75;font-size:1.08em}
