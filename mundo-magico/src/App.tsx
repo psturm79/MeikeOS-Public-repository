@@ -65,7 +65,7 @@ function WelcomeIntro({ onClose }: { onClose: () => void }) {
       <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
-      <button type="button" className="btn primary welcome-start" onClick={() => { unlockAudio(); introFinishSfx(); onClose(); }}>¡Vamos!</button>
+      <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
   );
