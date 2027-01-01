@@ -120,7 +120,7 @@ for (const [width, height] of [[320, 568], [390, 844], [844, 390], [768, 1024], 
   test(`layout ${width}x${height}: no sideways scroll on any screen`, async ({ page }) => {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    for (const route of ['', 'abecedario', 'palabras', 'ahorcado', 'parejas', 'arte', 'reto', 'escucha', 'frases', 'aventura', 'verbos', 'clasifica', 'detectives', 'retro', 'supermercado', 'ruleta', 'videos', 'adultos']) {
+    for (const route of ['', 'abecedario', 'palabras', 'ahorcado', 'parejas', 'arte', 'reto', 'escucha', 'frases', 'aventura', 'verbos', 'clasifica', 'detectives', 'retro', 'supermercado', 'grua-pipo', 'ruleta', 'videos', 'adultos']) {
       await page.evaluate((r) => { window.location.hash = `/${r}`; }, route);
       await expect(page.locator('main h1')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), route || 'inicio').toBeLessThanOrEqual(0);
@@ -147,10 +147,10 @@ test.describe('service worker', () => {
     expect(cached.some((p) => /^\/assets\/.+\.js$/.test(p))).toBe(true);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByTestId('game-card')).toHaveCount(15);
+    await expect(page.getByTestId('game-card')).toHaveCount(16);
     expect(await page.evaluate(() => fetch('/not-cached.txt?x').then(() => 'ok', () => 'failed'))).toBe('failed');
     await context.setOffline(false);
     await page.reload();
-    await expect(page.getByTestId('game-card')).toHaveCount(15);
+    await expect(page.getByTestId('game-card')).toHaveCount(16);
   });
 });
