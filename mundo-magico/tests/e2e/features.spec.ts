@@ -12,15 +12,42 @@ const oneLevel = JSON.stringify({ stars: 3, games: { reto: { unlocked: 2, plays:
 test('wheel: one spin per new level, survives a reload, cannot be repeated', async ({ page }) => {
   await seed(page, { meikeProgress: oneLevel });
   await page.goto('/#/ruleta');
-  await expect(page.getByTestId('wheel-animal')).toHaveCount(8);
-  await expect(page.locator('.wheel[role="img"]')).toHaveAttribute('aria-label', /ocho animalitos/);
+  await expect(page.getByTestId('wheel-prize')).toHaveCount(46);
+  await expect(page.locator('.wheel[role="img"]')).toHaveAttribute('aria-label', /46 segmentos de premios/);
   await expect(page.getByTestId('spins')).toContainText('1');
   await page.getByRole('button', { name: 'Girar la ruleta' }).click();
   await expect(page.getByTestId('won')).toBeVisible();
+  const wonId = await page.getByTestId('won').getAttribute('data-prize-id');
+  await expect(page.locator(`.wheel-prize[data-prize-id="${wonId}"]`)).toHaveAttribute('data-selected', 'true');
+  const alignmentError = await page.getByTestId('prize-wheel').evaluate((wheel) => {
+    const target = wheel.getAttribute('data-target-prize');
+    const selected = wheel.querySelector(`.wheel-prize[data-prize-id="${target}"]`);
+    const index = Array.from(wheel.querySelectorAll('.wheel-prize')).indexOf(selected!);
+    const matrix = new DOMMatrixReadOnly(getComputedStyle(wheel).transform);
+    const rotation = Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
+    const angle = ((index * (360 / 46) + rotation) % 360 + 360) % 360;
+    return Math.min(angle, 360 - angle);
+  });
+  expect(alignmentError).toBeLessThan(1);
   await page.reload();
   await expect(page.getByTestId('spins')).toContainText('0');
   await expect(page.getByRole('button', { name: 'Girar la ruleta' })).toBeDisabled();
   await expect(page.getByTestId('collection').locator('.mine')).toHaveCount(1);
+});
+
+test('wheel: supported phones receive vibration pulses during the spin', async ({ page }) => {
+  await seed(page, { meikeProgress: oneLevel });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'vibrate', { configurable: true, value: (pattern: number | number[]) => {
+      (window as Window & { vibrationCalls?: (number | number[])[] }).vibrationCalls ??= [];
+      (window as Window & { vibrationCalls?: (number | number[])[] }).vibrationCalls!.push(pattern);
+      return true;
+    } });
+  });
+  await page.goto('/#/ruleta');
+  await page.getByRole('button', { name: 'Girar la ruleta' }).click();
+  const calls = await page.evaluate(() => (window as Window & { vibrationCalls?: (number | number[])[] }).vibrationCalls ?? []);
+  expect(calls.some((pattern) => Array.isArray(pattern) && pattern.length > 10)).toBe(true);
 });
 
 test('wheel: keyboard and no-animation alternative', async ({ page }) => {
