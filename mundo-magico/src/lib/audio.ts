@@ -254,3 +254,88 @@ export function stopAdventureMusic() {
   if (adventureTimer) clearInterval(adventureTimer);
   adventureTimer = undefined;
 }
+
+
+const craneNotes = [659.25, 523.25, 587.33, 392, 440, 523.25, 659.25, 587.33, 523.25, 440, 392, 329.63, 392, 440, 523.25, 440];
+let craneTimer: ReturnType<typeof setInterval> | undefined;
+let craneIndex = 0;
+
+/** Original cheerful 8-bit arcade loop for Pipo's letter crane. Starts after a player tap. */
+export function startCraneMusic() {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  unlockAudio();
+  if (!ctx) return;
+  const audioContext = ctx;
+  if (craneTimer) clearInterval(craneTimer);
+  craneIndex = 0;
+  const play = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    const freq = craneNotes[craneIndex % craneNotes.length]!;
+    const lead = audioContext.createOscillator();
+    const leadGain = audioContext.createGain();
+    lead.type = 'square';
+    lead.frequency.setValueAtTime(freq, now);
+    leadGain.gain.setValueAtTime(0.0001, now);
+    leadGain.gain.linearRampToValueAtTime(0.018, now + 0.012);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.145);
+    lead.connect(leadGain).connect(audioContext.destination);
+    lead.start(now); lead.stop(now + 0.155);
+    if (craneIndex % 2 === 0) {
+      const bass = audioContext.createOscillator();
+      const bassGain = audioContext.createGain();
+      bass.type = 'triangle';
+      bass.frequency.setValueAtTime(freq / 2, now);
+      bassGain.gain.setValueAtTime(0.0001, now);
+      bassGain.gain.linearRampToValueAtTime(0.025, now + 0.01);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      bass.connect(bassGain).connect(audioContext.destination);
+      bass.start(now); bass.stop(now + 0.17);
+    }
+    craneIndex++;
+  };
+  void audioContext.resume().then(() => { if (enabled && audioContext.state === 'running') play(); }).catch(() => {});
+  craneTimer = setInterval(play, 180);
+}
+
+export function stopCraneMusic() {
+  if (craneTimer) clearInterval(craneTimer);
+  craneTimer = undefined;
+}
+
+/** Short servo/motor whirr with a mechanical click when the claw reaches. */
+export function craneMotorSfx(grab = false) {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  unlockAudio();
+  if (!ctx) return;
+  const audioContext = ctx;
+  const play = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    const motor = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+    motor.type = 'sawtooth';
+    motor.frequency.setValueAtTime(grab ? 145 : 95, now);
+    motor.frequency.exponentialRampToValueAtTime(grab ? 520 : 310, now + 0.13);
+    motor.frequency.exponentialRampToValueAtTime(grab ? 120 : 75, now + 0.28);
+    filter.type = 'lowpass'; filter.frequency.value = 900;
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.055, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.31);
+    motor.connect(filter).connect(gain).connect(audioContext.destination);
+    motor.start(now); motor.stop(now + 0.32);
+    if (grab) {
+      const click = audioContext.createOscillator();
+      const clickGain = audioContext.createGain();
+      click.type = 'square'; click.frequency.setValueAtTime(780, now + 0.22);
+      clickGain.gain.setValueAtTime(0.0001, now + 0.22);
+      clickGain.gain.linearRampToValueAtTime(0.045, now + 0.23);
+      clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.31);
+      click.connect(clickGain).connect(audioContext.destination);
+      click.start(now + 0.22); click.stop(now + 0.32);
+    }
+  };
+  if (audioContext.state === 'running') play();
+  else void audioContext.resume().then(play).catch(() => {});
+}
