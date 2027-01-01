@@ -704,3 +704,43 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
  .cinema-furry-friend .character-art{height:clamp(145px,36vw,190px)!important}
  .friends-cinema-welcome .cinema-furry-friend .character-art{height:clamp(135px,33vw,170px)!important}
 }
+
+
+/* Animated seven-colour rainbow behind both the welcome flash and home friends showcase. */
+.friends-cinema{position:relative!important;isolation:isolate!important}
+.cinema-rainbow{
+  position:absolute;z-index:0;left:2%;right:2%;top:2%;width:96%;height:88%;
+  overflow:visible;pointer-events:none;opacity:0;
+  filter:drop-shadow(0 3px 5px rgba(255,255,255,.55));
+  animation:cinema-rainbow-appear 5.2s ease-in-out infinite;
+}
+.cinema-rainbow path{
+  fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:720;stroke-dashoffset:720;
+  animation:cinema-rainbow-draw 5.2s cubic-bezier(.45,0,.25,1) infinite;
+}
+.cinema-rainbow path:nth-child(1){stroke:#ff3038;animation-delay:0s}
+.cinema-rainbow path:nth-child(2){stroke:#ff8a24;animation-delay:.06s}
+.cinema-rainbow path:nth-child(3){stroke:#ffdf36;animation-delay:.12s}
+.cinema-rainbow path:nth-child(4){stroke:#39c96b;animation-delay:.18s}
+.cinema-rainbow path:nth-child(5){stroke:#278cf5;animation-delay:.24s}
+.cinema-rainbow path:nth-child(6){stroke:#5146c9;animation-delay:.30s}
+.cinema-rainbow path:nth-child(7){stroke:#a64be8;animation-delay:.36s}
+.cinema-cast{position:relative!important;z-index:1!important}
+@keyframes cinema-rainbow-draw{
+  0%,8%{stroke-dashoffset:720;opacity:.25}
+  34%,76%{stroke-dashoffset:0;opacity:1}
+  96%,100%{stroke-dashoffset:-720;opacity:0}
+}
+@keyframes cinema-rainbow-appear{
+  0%,5%{opacity:0;transform:translateY(12px) scale(.96)}
+  18%,76%{opacity:1;transform:translateY(0) scale(1)}
+  94%,100%{opacity:0;transform:translateY(-8px) scale(1.02)}
+}
+@media(max-width:650px){
+  .cinema-rainbow{left:0;top:3%;width:100%;height:82%}
+  .cinema-rainbow path{stroke-width:7}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinema-rainbow,.cinema-rainbow path{animation:none!important;opacity:.72;stroke-dashoffset:0}
+}
