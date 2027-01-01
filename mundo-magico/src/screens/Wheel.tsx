@@ -6,6 +6,8 @@ import { useLater } from '../components/ui.tsx';
 import { say, sfx, unlockAudio } from '../lib/audio.ts';
 import { PRIZES, spinsAvailable, type Prize } from '../lib/rewards.ts';
 
+const SEGMENT_COLORS = ['#ff8ec8', '#ffe27a', '#8de8d7', '#a9a0ff', '#ffb36b', '#ff9fca', '#8bd5ff', '#d9a5ff'];
+
 export const PrizeArt = ({ prize, size }: { prize: Prize; size: number }) => (
   <span style={prize.hue ? { filter: `hue-rotate(${prize.hue}deg)` } : undefined}><Art id={prize.art} size={size} /></span>
 );
@@ -15,30 +17,47 @@ export function Wheel() {
   const [turn, setTurn] = useState(0);
   const [spinning, setSpinning] = useState(false);
   const [won, setWon] = useState<Prize | null>(null);
+  const [targetPrizeId, setTargetPrizeId] = useState<string | null>(null);
   const later = useLater();
-  const wheelAnimals = ['gato', 'perro', 'zorro', 'conejo', 'oso', 'jirafa', 'tortuga', 'delfín'];
   const left = spinsAvailable(progress, prizes);
   const full = prizes.length >= PRIZES.length;
+  const step = 360 / PRIZES.length;
+  const wheelBackground = `conic-gradient(from ${-step / 2}deg, ${PRIZES.map((_, i) => `${SEGMENT_COLORS[i % SEGMENT_COLORS.length]} ${i * step}deg ${(i + 1) * step}deg`).join(', ')})`;
 
   const go = (animate: boolean) => {
     if (spinning) return;
-    // iOS Safari only permits Web Audio after a direct user gesture.
     unlockAudio();
     sfx('spin');
     const id = spin();
-    const prize = PRIZES.find((x) => x.id === id);
+    const prizeIndex = PRIZES.findIndex((x) => x.id === id);
+    const prize = PRIZES[prizeIndex];
     if (!prize) return;
     const still = !animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setWon(null);
+    setTargetPrizeId(prize.id);
     const show = () => {
+      if (typeof navigator.vibrate === 'function') {
+        navigator.vibrate(0);
+        navigator.vibrate([45, 55, 85]);
+      }
       setSpinning(false);
       setWon(prize);
       sfx('win');
       say(`¡Bieeen! ¡Bravo! ¡Todos celebramos contigo! Has ganado ${prize.name}.`);
     };
-    setWon(null);
     if (still) { show(); return; }
+
     setSpinning(true);
-    setTurn((t) => t + 1440 + Math.floor(Math.random() * 360));
+    if (typeof navigator.vibrate === 'function') {
+      // A sequence of short pulses follows the 2.6-second spin on supported devices.
+      navigator.vibrate([15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15]);
+    }
+    setTurn((current) => {
+      const currentAngle = ((current % 360) + 360) % 360;
+      const targetAngle = ((360 - prizeIndex * step) % 360 + 360) % 360;
+      const correction = (targetAngle - currentAngle + 360) % 360;
+      return current + 5 * 360 + correction;
+    });
     later(show, 2600);
   };
 
@@ -50,18 +69,32 @@ export function Wheel() {
       <div className="stack">
         <div className="wheel-box">
           <span className="pointer" aria-hidden="true">▼</span>
-          <div className="wheel" style={{ transform: `rotate(${turn}deg)` }} role="img" aria-label="Ruleta mágica con dibujos de ocho animalitos">
-            {wheelAnimals.map((animal, index) => {
-              const angle = (index * Math.PI) / 4;
+          <div
+            className="wheel"
+            data-testid="prize-wheel"
+            data-target-prize={targetPrizeId ?? ''}
+            style={{ transform: `rotate(${turn}deg)`, background: wheelBackground }}
+            role="img"
+            aria-label={`Ruleta mágica con ${PRIZES.length} segmentos de premios`}
+          >
+            {PRIZES.map((prize, index) => {
+              const angle = (index * step * Math.PI) / 180;
+              const selected = prize.id === targetPrizeId;
               return (
                 <span
                   className="wheel-animal"
-                  data-testid="wheel-animal"
-                  key={animal}
-                  style={{ left: `${50 + 34 * Math.sin(angle)}%`, top: `${50 - 34 * Math.cos(angle)}%` }}
+                  data-testid="wheel-prize"
+                  data-prize-id={prize.id}
+                  data-selected={selected ? 'true' : 'false'}
+                  key={prize.id}
+                  style={{
+                    left: `${50 + 39 * Math.sin(angle)}%`,
+                    top: `${50 - 39 * Math.cos(angle)}%`,
+                    transform: 'translate(-50%, -50%) scale(.42)',
+                  }}
                   aria-hidden="true"
                 >
-                  <Art id={animal} size={42} />
+                  <PrizeArt prize={prize} size={42} />
                 </span>
               );
             })}
@@ -73,7 +106,7 @@ export function Wheel() {
         <button type="button" className="btn primary big-btn" disabled={!left || spinning || full} onPointerDown={unlockAudio} onClick={() => go(true)}>Girar la ruleta</button>
         <button type="button" className="btn small" disabled={!left || spinning || full} onClick={() => go(false)}>Abrir premio sin animación</button>
         <div role="status" className="prize-result">
-          {won ? <div className="card flash" data-testid="won"><PrizeArt prize={won} size={110} /><strong>¡{won.name}!</strong></div>
+          {won ? <div className="card flash" data-testid="won" data-prize-id={won.id}><PrizeArt prize={won} size={110} /><strong>¡{won.name}!</strong></div>
             : !left && !spinning ? <p>Completa un nivel nuevo para ganar otra tirada.</p> : null}
         </div>
         <h2>Mi colección ({prizes.length} de {PRIZES.length})</h2>
