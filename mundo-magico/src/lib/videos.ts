@@ -3,18 +3,20 @@ export interface VideoShelf { items: Video[]; hidden: boolean }
 
 export const TOPICS = ['Alfabeto', 'Vocabulario', 'Lectura', 'Ortografía', 'Gramática', 'Escucha'];
 
-/** Accepts only a direct YouTube Kids watch link. Returns the video id or null. */
+/** Accepts standard YouTube watch, short, mobile and Kids links. */
 export function kidsVideoId(link: string): string | null {
   try {
     const u = new URL(link.trim());
-    const host = u.hostname === 'www.youtubekids.com' || u.hostname === 'youtubekids.com';
-    const id = u.searchParams.get('v') ?? '';
-    return u.protocol === 'https:' && host && !u.port && !u.username && u.pathname === '/watch' && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    const hosts = ['www.youtube.com','youtube.com','m.youtube.com','youtu.be','www.youtu.be','www.youtubekids.com','youtubekids.com'];
+    const short = u.hostname.endsWith('youtu.be');
+    const id = short ? u.pathname.slice(1) : u.searchParams.get('v') ?? '';
+    const pathOk = short ? /^\/[A-Za-z0-9_-]{11}$/.test(u.pathname) : u.pathname === '/watch';
+    return u.protocol === 'https:' && hosts.includes(u.hostname) && !u.port && !u.username && !u.password && pathOk && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
   } catch { return null; }
 }
 
-/** The link is always rebuilt from the id, so stored text never becomes a destination. */
-export const videoUrl = (id: string) => `https://www.youtubekids.com/watch?v=${id}`;
+/** Rebuild a canonical standard YouTube URL; never trust stored raw URLs. */
+export const videoUrl = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
 export function parseShelf(raw: string | null): VideoShelf {
   try {
