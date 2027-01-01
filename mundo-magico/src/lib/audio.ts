@@ -13,17 +13,15 @@ function rank(v: SpeechSynthesisVoice): number {
   const name = v.name.toLowerCase();
   let score = lang === 'es-mx' ? 140 : lang === 'es-us' ? 125 : lang === 'es-419' ? 120
     : /^es-(co|ar|cl|pe|ve|ec|do|pr)/.test(lang) ? 110 : 80;
-  // Prefer a warm, youthful-sounding masculine Spanish voice when the device has one.
-  // Voice inventories vary by browser/OS; pitch and pacing below provide a cheerful fallback.
-  if (/diego|jorge|pablo|carlos|juan|miguel|andres|andrés|male|masculin|hombre/.test(name)) score += 65;
-  if (/paulina|m[oó]nica|luciana|camila|sof[ií]a|valentina|sabina|helena|female|mujer/.test(name)) score -= 15;
-  if (/enhanced|premium|natural|neural/.test(name)) score += 20;
-  if (/compact|novelty/.test(name)) score -= 30;
+  // Prefer clear, natural Spanish voices; do not bias toward a deep masculine voice.
+  if (/enhanced|premium|natural|neural/.test(name)) score += 30;
+  if (/paulina|m[oó]nica|luciana|camila|sof[ií]a|valentina|sabina|helena/.test(name)) score += 20;
+  if (/compact|novelty/.test(name)) score -= 25;
   return score;
 }
 
-/** Must be called from a tap on iOS, so it speaks synchronously (no timers). */
-export function say(text: string, rate = 0.92) {
+/** Must be called from a tap on iOS, so speech starts synchronously without timers. */
+export function say(text: string, rate = 1.08) {
   if (!enabled || !canSpeak()) return;
   const synth = window.speechSynthesis;
   synth.cancel();
@@ -31,8 +29,9 @@ export function say(text: string, rate = 0.92) {
   const voice = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith('es')).sort((a, b) => rank(b) - rank(a))[0];
   if (voice) u.voice = voice;
   u.lang = voice?.lang ?? 'es-MX';
-  u.rate = Math.max(0.98, rate);
-  u.pitch = 1.48;
+  // Brighter pitch and lively pacing make Pipo sound younger and easier to follow.
+  u.rate = Math.max(1.05, rate);
+  u.pitch = 1.72;
   u.volume = 1;
   synth.speak(u);
 }
