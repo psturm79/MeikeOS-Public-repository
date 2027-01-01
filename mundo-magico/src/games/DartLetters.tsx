@@ -30,7 +30,7 @@ export function DartLetters({ level, onDone }: GameProps) {
     if (throwing || celebrate) return;
     setThrowing(true);
     setDartAt(id);
-    sfx('jump');
+    sfx('dart');
     window.setTimeout(() => {
       setDartAt(null);
       if (letter === next) {
@@ -44,6 +44,7 @@ export function DartLetters({ level, onDone }: GameProps) {
           say(word.toLowerCase());
           if (round + 1 === words.length) {
             setCelebrate(true);
+            sfx('firework');
             sfx('win');
             say('¡Campeona de los dardos! ¡Has completado todas las palabras!');
           } else {
