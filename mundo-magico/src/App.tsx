@@ -22,7 +22,7 @@ export function App() {
   const id = useSyncExternalStore(onRoute, route);
   const [showIntro, setShowIntro] = useState(true);
   const [introStarted, setIntroStarted] = useState(false);
-  const { background } = useStore();
+  const { background, sound } = useStore();
   const beginIntro = () => {
     // The first deliberate tap is required by iOS Safari to unlock audible playback.
     unlockAudio();
