@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Art } from '../art/Art.tsx';
 import { Pipo } from '../art/Pipo.tsx';
 import { Ask, Speaker, type GameProps } from '../components/ui.tsx';
 import { STORIES } from '../data/content.ts';
-import { say, sfx } from '../lib/audio.ts';
+import { say, sfx, startAdventureMusic } from '../lib/audio.ts';
 import { starsFor } from '../lib/logic.ts';
 
 export function Adventure({ level, onDone }: GameProps) {
@@ -12,14 +12,34 @@ export function Adventure({ level, onDone }: GameProps) {
   const [asked, setAsked] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const [meaning, setMeaning] = useState('');
+  const [musicOn, setMusicOn] = useState(false);
   const scene = story.scenes[at]!;
   const pending = scene.ask && !asked.includes(at);
+
+  useEffect(() => () => {
+    // Stop the adventure soundtrack when leaving this game.
+    setMusicOn(false);
+  }, []);
+
+  const toggleMusic = () => {
+    if (musicOn) {
+      setMusicOn(false);
+      return;
+    }
+    startAdventureMusic();
+    setMusicOn(true);
+  };
 
   return (
     <div className="stack">
       <div className={`scene ${story.sky}`}>
         <Pipo size={130} />
         {scene.art.map((a) => <Art key={a} id={a} label={a} size={92} />)}
+      </div>
+      <div className="row">
+        <button type="button" className={`btn small ${musicOn ? 'on' : ''}`} aria-pressed={musicOn} onClick={toggleMusic}>
+          {musicOn ? '🔊 Música activada' : '🎵 Activar música'}
+        </button>
       </div>
       <h3>{story.title}</h3>
       <p className="story-text" data-testid="story">{scene.text}</p>
