@@ -50,6 +50,7 @@ export function sfx(name: keyof typeof tunes) {
   ctx ??= new AudioContext();
   // Without an audio device the promise stays pending and Firefox rejects it on navigation.
   ctx.resume().catch(() => {});
+  const audioContext = ctx;
   for (const [freq, at] of tunes[name]) {
     const osc = audioContext.createOscillator();
     const gain = audioContext.createGain();
@@ -67,7 +68,6 @@ export function sfx(name: keyof typeof tunes) {
   // A short, family-friendly applause burst layered over the victory fanfare.
   // It is generated locally with filtered noise, so it needs no remote audio asset.
   if (name === 'win') {
-    const audioContext = ctx;
     for (let i = 0; i < 22; i++) {
       const length = Math.floor(audioContext.sampleRate * 0.055);
       const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
