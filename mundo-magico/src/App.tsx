@@ -51,7 +51,6 @@ export function App() {
     <div className="app">
       {showIntro && <WelcomeIntro started={introStarted} onStart={beginIntro} onClose={closeIntro} />}
       <TopBar />
-      <MascotFriends />
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />
           : id === 'videos' ? <Videos />
@@ -68,10 +67,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
       <div className="welcome-glow" aria-hidden="true" />
-      <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
-      <div className="welcome-animal-friends" aria-label="Pipo con sus amigos: la jirafa, el gato, el koala y el elefante">
-        <Art id="jirafa" size={190} /><Art id="gato" size={190} /><Art id="koala" size={190} /><Art id="elefante" size={190} />
-      </div>
+      <FriendsShowcase welcome />
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
       {!started ? <button type="button" className="btn primary welcome-start" onClick={onStart}>🎵 ¡Comenzar la magia!</button> : <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>}
@@ -80,15 +76,24 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
   );
 }
 
-function MascotFriends() {
+function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
   return (
-    <aside className="mascot-friends" aria-label="Pipo y sus amigos animales">
-      <div className="mascot-friends-pipo"><Pipo size={150} mood="happy" /></div>
-      <div className="mascot-friend"><Art id="jirafa" size={150} /><span>Jirafa</span></div>
-      <div className="mascot-friend"><Art id="gato" size={150} /><span>Gato</span></div>
-      <div className="mascot-friend"><Art id="koala" size={150} /><span>Koala</span></div>
-      <div className="mascot-friend"><Art id="elefante" size={150} /><span>Elefante</span></div>
-    </aside>
+    <section className={welcome ? "friends-cinema friends-cinema-welcome" : "friends-cinema"} aria-label="Pipo y sus amigos: la jirafa, el gato, el koala y el elefante">
+      <div className="cinema-sky" aria-hidden="true"><i /><i /><i /><i /><span>✦</span><span>✧</span><span>✦</span></div>
+      <div className="cinema-heading">
+        <span className="cinema-kicker">UNA PANDILLA MUY ESPECIAL</span>
+        <strong>¡La magia empieza juntos!</strong>
+        <small>Pipo y sus amigos te acompañan en cada aventura</small>
+      </div>
+      <div className="cinema-cast">
+        <div className="cinema-character friend-giraffe"><div className="character-art"><Art id="jirafa" size={190} /></div><b>Jirafa</b></div>
+        <div className="cinema-character friend-cat"><div className="character-art"><Art id="gato" size={190} /></div><b>Gato</b></div>
+        <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={230} mood="cheer" /></div><b>Pipo</b></div>
+        <div className="cinema-character friend-koala"><div className="character-art"><Art id="koala" size={190} /></div><b>Koala</b></div>
+        <div className="cinema-character friend-elephant"><div className="character-art"><Art id="elefante" size={190} /></div><b>Elefante</b></div>
+      </div>
+      <div className="cinema-confetti" aria-hidden="true">✦　✧　♥　✧　✦</div>
+    </section>
   );
 }
 
@@ -121,6 +126,7 @@ function Home() {
           </div>
         </div>
       </section>
+      <FriendsShowcase />
       <nav className="extras" aria-label="Premios y vídeos">
         <a className={`extra ${spins ? 'ready' : ''}`} href="#/ruleta"><Art id="trofeo" size={48} /><span><strong>Ruleta mágica</strong><small>{spins ? `${spins} ${spins === 1 ? 'tirada' : 'tiradas'}` : `Colección: ${prizes.length}`}</small></span></a>
         {shelf.hidden
