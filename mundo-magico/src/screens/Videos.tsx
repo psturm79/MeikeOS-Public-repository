@@ -14,6 +14,7 @@ export function useShelf() {
 export function Videos() {
   const [shelf] = useShelf();
   const [activeVideo, setActiveVideo] = useState<Video | null>(null);
+  const [confirmExternal, setConfirmExternal] = useState(false);
   return (
     <main className="game">
       <div className="game-head"><a className="btn small" href="#/">← Juegos</a><a className="btn small" href="#/adultos">Zona de adultos</a></div>
@@ -30,14 +31,27 @@ export function Videos() {
               </div>
               <div className="video-frame">
                 <iframe
-                  src={`https://www.youtube.com/embed/${activeVideo.id}?playsinline=1&rel=0`}
+                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?playsinline=1&rel=0`}
                   title={`Vídeo: ${activeVideo.title}`}
                   allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               </div>
-              <p className="video-note">Si el reproductor integrado no carga en tu navegador, puedes abrir este mismo vídeo directamente en YouTube.</p>\n              <a className="btn small" href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noreferrer">▶ Abrir vídeo en YouTube</a>
+              <p className="video-note">Si el reproductor integrado no carga, puedes abrir el vídeo directamente en YouTube.</p>
+              <button type="button" className="btn small" onClick={() => setConfirmExternal(true)}>▶ Abrir vídeo en YouTube</button>
+              {confirmExternal && (
+                <div className="adult-dialog-backdrop">
+                  <section className="card adult-dialog" role="alertdialog" aria-modal="true" aria-labelledby="external-video-title">
+                    <h2 id="external-video-title">Vas a salir de Mundo Mágico</h2>
+                    <p>El vídeo se abrirá en YouTube, fuera de esta aplicación.</p>
+                    <div className="row">
+                      <button type="button" className="btn small" onClick={() => setConfirmExternal(false)}>Quedarme aquí</button>
+                      <a className="btn primary small" href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noreferrer">Sí, abrir vídeo</a>
+                    </div>
+                  </section>
+                </div>
+              )}
             </section>
           ) : shelf.items.map((v) => (
             <button type="button" key={v.id} className="option video video-choice" onClick={() => setActiveVideo(v)}>
