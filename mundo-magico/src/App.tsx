@@ -70,7 +70,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
       <div className="welcome-glow" aria-hidden="true" />
       <div className="welcome-pipo"><Pipo size={150} mood="cheer" /></div>
       <div className="welcome-animal-friends" aria-label="Pipo con sus amigos: la jirafa, el gato, el koala y el elefante">
-        <Art id="jirafa" size={76} /><Art id="gato" size={76} /><Art id="koala" size={76} /><Art id="elefante" size={76} />
+        <Art id="jirafa" size={190} /><Art id="gato" size={190} /><Art id="koala" size={190} /><Art id="elefante" size={190} />
       </div>
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
@@ -84,10 +84,10 @@ function MascotFriends() {
   return (
     <aside className="mascot-friends" aria-label="Pipo y sus amigos animales">
       <div className="mascot-friends-pipo"><Pipo size={76} mood="happy" /></div>
-      <div className="mascot-friend"><Art id="jirafa" size={66} /><span>Jirafa</span></div>
-      <div className="mascot-friend"><Art id="gato" size={66} /><span>Gato</span></div>
-      <div className="mascot-friend"><Art id="koala" size={66} /><span>Koala</span></div>
-      <div className="mascot-friend"><Art id="elefante" size={66} /><span>Elefante</span></div>
+      <div className="mascot-friend"><Art id="jirafa" size={76} /><span>Jirafa</span></div>
+      <div className="mascot-friend"><Art id="gato" size={76} /><span>Gato</span></div>
+      <div className="mascot-friend"><Art id="koala" size={76} /><span>Koala</span></div>
+      <div className="mascot-friend"><Art id="elefante" size={76} /><span>Elefante</span></div>
     </aside>
   );
 }
