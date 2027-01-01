@@ -16,6 +16,8 @@ import { PipoCrane } from './PipoCrane.tsx';
 import { Sort } from './Sort.tsx';
 import { Verbs } from './Verbs.tsx';
 import { WordTetris } from './WordTetris.tsx';
+import { DartLetters } from './DartLetters.tsx';
+import { SpaceSentences } from './SpaceSentences.tsx';
 
 export interface Game { id: string; title: string; goal: string; art: string; tint: string; Play: ComponentType<GameProps> }
 const g = (id: string, title: string, goal: string, art: string, tint: string, Play: Game['Play']): Game => ({ id, title, goal, art, tint, Play });
@@ -37,4 +39,6 @@ export const GAMES: Game[] = [
   g('tetris-palabras', 'Tetris de palabras', 'Encaja letras y construye palabras', 'bloques', 'berry', WordTetris),
   g('supermercado', 'Supermercado mágico 3D', 'Haz la compra, ayuda a la cajera y paga', 'cestas', 'pink', Supermarket),
   g('grua-pipo', 'La grúa de letras de Pipo', 'Atrapa letras con el brazo mecánico y forma palabras', 'bloques', 'berry', PipoCrane),
+  g('dardos-letras', 'Dardos mágicos 3D', 'Lanza dardos y acierta las letras para formar palabras', 'trofeo', 'pink', DartLetters),
+  g('space-invaders-frases', 'Space Invaders: Oraciones galácticas', 'Dispara a los invasores en orden y construye oraciones', 'saltar', 'lila', SpaceSentences),
 ];
