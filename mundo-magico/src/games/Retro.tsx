@@ -3,7 +3,7 @@ import { Art } from '../art/Art.tsx';
 import { Pipo } from '../art/Pipo.tsx';
 import { Coach, useNote, type GameProps } from '../components/ui.tsx';
 import { RETRO, WORLDS } from '../data/retro.ts';
-import { say, sfx } from '../lib/audio.ts';
+import { say, sfx, startRetroMusic } from '../lib/audio.ts';
 import { createState, PLAYER, rating, step, STEP, type Event, type Input } from '../lib/platformer.ts';
 
 const VIEW = 13;
@@ -24,7 +24,9 @@ export function Retro({ level, onDone }: GameProps) {
   useEffect(() => { done.current = onDone; }, [onDone]);
 
   const react = useCallback((event: Event) => {
-    if (event === 'jump') return sfx('tap');
+    if (event === 'jump') return sfx('jump');
+    if (event === 'star' || event === 'block' || event === 'secret') return sfx('coin');
+    if (event === 'oops' || event === 'laugh') { sfx('bump'); return tell('¡Uy! Volvemos a la bandera. Inténtalo otra vez.', 'try'); }
     if (event === 'letter') {
       const last = map.letters[state.letters[state.letters.length - 1]!]!;
       say(last.toLowerCase());
@@ -41,6 +43,7 @@ export function Retro({ level, onDone }: GameProps) {
 
   useEffect(() => {
     if (mode !== 'play') return;
+    const stopMusic = startRetroMusic();
     let frame = 0, last = performance.now(), pending = 0;
     const tick = (now: number) => {
       // Slow devices play a little slower instead of skipping over obstacles.
@@ -51,7 +54,7 @@ export function Retro({ level, onDone }: GameProps) {
       if (!state.won) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => { cancelAnimationFrame(frame); stopMusic(); };
   }, [mode, map, state, react]);
 
   useEffect(() => {
@@ -129,6 +132,29 @@ export function Retro({ level, onDone }: GameProps) {
               <stop offset="1" stopColor="#ffc2e2" />
             </linearGradient>
           </defs>
+          <g className="retro-scenery" aria-hidden="true">
+            <g className="retro-mountains retro-mountains-back" fill="#b9a2dc" opacity=".58">
+              <path d={`M${camera - 1} 6.4l2.4-2.4 1.2 1.1 2.4-2.7 3.2 4z`} />
+              <path d={`M${camera + 6} 6.1l2.8-2.7 1.6 1.2 2.4-2.2 3.5 3.7z`} />
+            </g>
+            <g className="retro-mountains retro-mountains-front" fill="#7fc9b4" opacity=".72">
+              <path d={`M${camera - 1} 7l3-2.2 2.1 1.3 2.3-1.6 3.4 2.5z`} />
+              <path d={`M${camera + 7} 7l2.5-2 2 1.1 2.1-1.5 3 2.4z`} />
+            </g>
+            <g className="retro-cloud cloud-one" fill="#fff" opacity=".94">
+              <ellipse cx={camera + 5.2} cy="2.1" rx=".8" ry=".35" />
+              <circle cx={camera + 4.8} cy="1.95" r=".38" /><circle cx={camera + 5.4} cy="1.82" r=".48" />
+            </g>
+            <g className="retro-cloud cloud-two" fill="#fff" opacity=".82">
+              <ellipse cx={camera + 10.2} cy="3.1" rx=".75" ry=".3" />
+              <circle cx={camera + 9.9} cy="2.95" r=".32" /><circle cx={camera + 10.45} cy="2.85" r=".4" />
+            </g>
+            <g className="retro-birds" fill="none" stroke="#674b8b" strokeWidth=".075" strokeLinecap="round">
+              <path d={`M${camera + 7.2} 1.7q.22-.24.44 0q.22-.24.44 0`} />
+              <path d={`M${camera + 8.1} 2.2q.18-.2.36 0q.18-.2.36 0`} />
+              <path d={`M${camera + 11.4} 1.3q.2-.22.4 0q.2-.22.4 0`} />
+            </g>
+          </g>
           <g className="retro-sky-art">
             <circle cx={camera + 2.2} cy="1.15" r=".55" fill="#fff" opacity=".8" />
             <circle cx={camera + 2.8} cy="1.25" r=".72" fill="#fff" opacity=".8" />
