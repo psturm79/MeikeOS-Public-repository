@@ -862,3 +862,22 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @media(prefers-reduced-motion:reduce){
   .friends-cinema .cinema-moon{animation:none!important}
 }
+
+
+/* Tap the animal friends to hear the five Spanish vowels. */
+.friend-vocal-button{
+  appearance:none;-webkit-appearance:none;
+  border:0!important;padding:0!important;margin:0;
+  color:inherit!important;background:transparent!important;
+  font:inherit;text-align:center;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.friend-vocal-button:focus-visible{
+  outline:4px solid #fff!important;outline-offset:5px;
+  filter:drop-shadow(0 0 8px #d81b7f);
+}
+.friend-vocal-button:active .character-art{transform:scale(.94)}
+.friend-vocal-button .character-art{transition:transform .16s ease}
+@media(hover:hover){
+  .friend-vocal-button:hover .character-art{transform:translateY(-7px) scale(1.035)}
+}
