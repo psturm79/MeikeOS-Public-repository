@@ -195,3 +195,16 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 @keyframes retro-cloud-drift{from{translate:-.35px 0}to{translate:.5px 0}}
 @keyframes retro-birds-flight{0%,100%{translate:0 0}50%{translate:-.25px -.18px}}
 @media(prefers-reduced-motion:reduce){.retro-mountains-back,.retro-mountains-front,.retro-cloud,.retro-birds{animation:none}}
+
+/* Embedded YouTube player stays inside Mundo Mágico. */
+.video-choice{display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left}
+.video-choice .video-play{grid-row:1/3;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#ff75b6,#d81b7f);color:#fff;font-size:17px;box-shadow:0 3px 0 #a91867}
+.video-choice strong,.video-choice small{min-width:0;overflow-wrap:anywhere}
+.video-player{display:flex;flex-direction:column;gap:12px;text-align:left}
+.video-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.video-player-head h2{font-size:clamp(18px,4vw,24px)}
+.video-player-head p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:3px solid #fff;border-radius:18px;background:#24132c;box-shadow:var(--shadow)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-note{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+@media(max-width:420px){.video-player-head{align-items:flex-start;flex-direction:column}.video-player-head .btn{align-self:flex-end}}
