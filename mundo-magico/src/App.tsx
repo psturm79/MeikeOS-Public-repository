@@ -142,6 +142,7 @@ function Home() {
         {confirm
           ? <div className="row"><span>¿Borrar estrellas y niveles?</span><button type="button" className="btn small" onClick={() => { reset(); setConfirm(false); }}>Sí, borrar</button><button type="button" className="btn small" onClick={() => setConfirm(false)}>No</button></div>
           : <button type="button" className="link" onClick={() => setConfirm(true)}>Reiniciar progreso</button>}
+        <p className="dedication">Para Meike con amor<br /><strong>Papá ❤️</strong></p>
       </footer>
     </main>
   );
