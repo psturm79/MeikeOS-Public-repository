@@ -1,7 +1,15 @@
 name: Deploy Mundo Magico isolated preview
 
-# Manual only: a push or pull request must never publish anything.
-on: workflow_dispatch
+# Deploy only this review branch to the isolated Cloudflare Pages preview.
+# Production and main are never targeted by this workflow.
+on:
+  push:
+    branches:
+      - claude/mundo-magico-review
+    paths:
+      - "mundo-magico/**"
+      - ".github/workflows/deploy-mundo-magico-preview.yml"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,7 +19,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  semgrep-guardian:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Scan the whole branch before deployment
+        run: semgrep scan --config p/default --config p/javascript --config p/typescript --config p/react --config p/github-actions --error --metrics=off
+
   deploy-preview:
+    needs: semgrep-guardian
     runs-on: ubuntu-latest
     steps:
       - name: Checkout preview branch
