@@ -12,6 +12,7 @@ import { Retro } from './Retro.tsx';
 import { Quiz } from './Quiz.tsx';
 import { Sentences } from './Sentences.tsx';
 import { Supermarket } from './Supermarket.tsx';
+import { PipoCrane } from './PipoCrane.tsx';
 import { Sort } from './Sort.tsx';
 import { Verbs } from './Verbs.tsx';
 import { WordTetris } from './WordTetris.tsx';
@@ -35,4 +36,5 @@ export const GAMES: Game[] = [
   g('retro', 'Pipo: La aventura retro', 'Salta y reúne letras', 'saltar', 'pink', Retro),
   g('tetris-palabras', 'Tetris de palabras', 'Encaja letras y construye palabras', 'bloques', 'berry', WordTetris),
   g('supermercado', 'Supermercado mágico 3D', 'Haz la compra, ayuda a la cajera y paga', 'cestas', 'pink', Supermarket),
+  g('grua-pipo', 'La grúa de letras de Pipo', 'Atrapa letras con el brazo mecánico y forma palabras', 'bloques', 'berry', PipoCrane),
 ];
