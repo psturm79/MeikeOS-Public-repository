@@ -1,7 +1,7 @@
 import { expect } from 'playwright/test';
 import { finish, play, test } from './helpers.ts';
 
-test('home shows thirteen games with real pictures and no sideways scroll', async ({ page }) => {
+test('home shows fifteen games with real pictures and no sideways scroll', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByTestId('game-card')).toHaveCount(13);
   const empty = await page.locator('svg.art').evaluateAll((els) => els.filter((e) => !e.childElementCount || e.getBoundingClientRect().width < 10).length);
@@ -38,4 +38,18 @@ test('old stars survive the upgrade and progress can be reset', async ({ page })
   await page.getByRole('button', { name: 'Reiniciar progreso' }).click();
   await page.getByRole('button', { name: 'Sí, borrar' }).click();
   await expect(page.getByTestId('stars')).toContainText('0');
+});
+
+test('supermarket: collect the shopping list, answer cashier and pay', async ({ page }) => {
+  await page.goto('/#/supermercado');
+  await expect(page.getByText('0 / 7')).toBeVisible();
+  for (const name of ['Leche', 'Carne', 'Vegetales', 'Queso', 'Chocomel', 'Chocolate', 'Helados']) {
+    await page.getByRole('button', { name: new RegExp(name) }).click();
+  }
+  await page.getByRole('button', { name: 'Ir a la caja' }).click();
+  await page.getByRole('button', { name: 'Guardar la compra en la cesta' }).click();
+  await page.getByRole('button', { name: 'Continuar al pago' }).click();
+  await page.getByRole('button', { name: 'Con tarjeta' }).click();
+  await page.getByRole('button', { name: 'Recoger mis estrellas' }).click();
+  await expect(finish(page)).toBeVisible();
 });
