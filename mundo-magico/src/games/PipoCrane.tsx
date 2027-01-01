@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pipo } from '../art/Pipo.tsx';
 import { Coach, useNote, type GameProps } from '../components/ui.tsx';
-import { say, sfx } from '../lib/audio.ts';
+import { say, sfx, startCraneMusic, stopCraneMusic, craneMotorSfx } from '../lib/audio.ts';
 import { starsFor } from '../lib/logic.ts';
 
 const WORDS = [
@@ -22,6 +22,8 @@ export function PipoCrane({ level, onDone }: GameProps) {
   const [letters, setLetters] = useState(() => mix(rounds[0]![0]));
   const [busy, setBusy] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
+  useEffect(() => () => stopCraneMusic(), []);
   const word = rounds[round]![0];
   const next = word[picked.length]!;
   const reset = (n: number) => { setRound(n); setPicked([]); setLetters(mix(rounds[n]![0])); setPosition(2); };
@@ -29,7 +31,7 @@ export function PipoCrane({ level, onDone }: GameProps) {
     if (busy || finished) return;
     const letter = letters[position];
     if (!letter) return;
-    setBusy(true); setGrabbing(true);
+    setBusy(true); setGrabbing(true); craneMotorSfx(true);
     window.setTimeout(() => {
       setGrabbing(false);
       if (letter === next) {
@@ -52,9 +54,11 @@ export function PipoCrane({ level, onDone }: GameProps) {
       setBusy(false);
     }, 560);
   };
-  const move = (delta: number) => setPosition((p) => Math.max(0, Math.min(letters.length - 1, p + delta)));
+  const move = (delta: number) => { craneMotorSfx(false); setPosition((p) => Math.max(0, Math.min(letters.length - 1, p + delta))); };
+  const toggleMusic = () => { if (musicOn) { stopCraneMusic(); setMusicOn(false); } else { startCraneMusic(); setMusicOn(true); } };
   return <div className="stack pipo-crane-game">
     <div className="crane-hud"><span>🤖 GRÚA PIPO · PALABRA {round + 1}/{rounds.length}</span><strong>{picked.length}/{word.length}</strong><div><i style={{ width: `${picked.length / word.length * 100}%` }} /></div></div>
+    <div className="crane-audio-row"><button type="button" className="btn crane-music-toggle" onClick={toggleMusic} aria-pressed={musicOn}>{musicOn ? '🔊 Música retro activada' : '🎵 Activar música retro'}</button><span>🦾 Sonidos robóticos al mover el brazo</span></div>
     <section className="crane-world" aria-label="Máquina grúa 3D rosa de Pipo">
       <div className="crane-lights"><i/><i/><i/><i/><i/></div>
       <div className="crane-top">PIPO · LETRAS MÁGICAS</div>
