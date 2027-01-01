@@ -484,6 +484,9 @@ export function startAppAmbientMusic() {
       ambientTrackBeat = 0;
       ambientTrackIndex = (ambientTrackIndex + 1) % ambientOrder.length;
       ambientIndex = 0;
+      const nextTrack = ambientTracks[ambientOrder[ambientTrackIndex]!]!;
+      if (ambientTimer) clearInterval(ambientTimer);
+      ambientTimer = setInterval(play, nextTrack.tempo);
     }
   };
   if (audioContext.state === 'running') play();
