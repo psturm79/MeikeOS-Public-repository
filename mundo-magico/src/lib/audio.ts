@@ -62,7 +62,8 @@ const tunes = {
 export function sfx(name: keyof typeof tunes) {
   if (!enabled || typeof AudioContext === 'undefined') return;
   unlockAudio();
-  if (!ctx || ctx.state !== 'running') return;
+  if (!ctx) return;
+  // Queue nodes while resume() is pending; suspended iOS contexts play them once unlocked.
   const audioContext = ctx;
   for (const [freq, at] of tunes[name]) {
     const osc = audioContext.createOscillator();
