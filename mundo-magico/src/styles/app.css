@@ -534,3 +534,130 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 @media(max-width:380px){.cinema-heading strong{font-size:24px}.cinema-character .character-art{height:128px}.friends-cinema-welcome .cinema-character .character-art{height:112px}}
 @media(prefers-reduced-motion:reduce){.cinema-character,.cinema-sky span,.friend{animation:none!important}}
 
+
+
+/* Final visual correction: characters are loose illustrations, never a framed panel. */
+.friends-cinema,
+.friends-cinema-welcome {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 0;
+  margin: 8px 0 24px;
+  padding: 8px 0 12px;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.friends-cinema::before,
+.friends-cinema::after,
+.friends-cinema-welcome::before,
+.friends-cinema-welcome::after {
+  content: none !important;
+  display: none !important;
+}
+.cinema-sky {
+  position: absolute;
+  inset: -18px -3vw;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+.cinema-sky i {
+  background: radial-gradient(ellipse,rgba(255,255,255,.55),rgba(255,255,255,0) 72%);
+  filter: blur(3px);
+}
+.cinema-heading { display: none !important; }
+.cinema-cast {
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  gap: clamp(0px,1vw,12px);
+  width: 100%;
+  margin: 0 auto;
+}
+.cinema-character {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  gap: 0;
+  filter: drop-shadow(0 13px 10px rgba(89,39,91,.16));
+}
+.cinema-character::before { content: none !important; display: none !important; }
+.character-art {
+  display: grid;
+  place-items: end center;
+  width: 100%;
+  height: clamp(150px,22vw,250px);
+  filter: none;
+}
+.character-art > .art {
+  width: 100%;
+  max-width: 220px;
+  height: 100%;
+  object-fit: contain;
+}
+.cinema-pipo .character-art { height: clamp(180px,27vw,290px); }
+.cinema-pipo .character-art > .pipo { max-width: 275px; }
+.cinema-character b { display: none !important; }
+.cinema-confetti { display: none !important; }
+.friends-cinema-welcome {
+  margin: 0 auto;
+  padding: 0;
+}
+.friends-cinema-welcome .cinema-cast {
+  align-items: center;
+  justify-content: space-around;
+}
+.friends-cinema-welcome .cinema-character .character-art {
+  height: clamp(125px,20vh,210px);
+}
+.friends-cinema-welcome .cinema-pipo .character-art {
+  height: clamp(155px,25vh,250px);
+}
+.footer-mascot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 180px;
+  margin: 18px auto 8px;
+  overflow: visible;
+}
+footer .friend {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  width: clamp(145px,22vw,190px) !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px rgba(91,35,78,.2));
+  animation: footer-friend-float 3.4s ease-in-out infinite;
+}
+@media (max-width: 650px) {
+  .friends-cinema,.friends-cinema-welcome { margin: 0 auto 16px; padding: 0; }
+  .cinema-cast { display: grid !important; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 0; }
+  .cinema-pipo { grid-column: 1 / -1; grid-row: 1; }
+  .cinema-pipo .character-art { height: clamp(140px,34vw,190px); }
+  .cinema-character .character-art { height: clamp(105px,26vw,145px); }
+  .friends-cinema-welcome .cinema-cast { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .friends-cinema-welcome .cinema-pipo .character-art { height: clamp(145px,23vh,190px); }
+  .friends-cinema-welcome .cinema-character .character-art { height: clamp(105px,17vh,145px); }
+  .footer-mascot { min-height: 160px; }
+  footer .friend { width: clamp(140px,40vw,175px) !important; }
+}
+@media (max-width: 390px) {
+  .cinema-cast { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .cinema-pipo .character-art { height: 145px; }
+  .cinema-character .character-art { height: 105px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-character, footer .friend { animation: none !important; }
+}
