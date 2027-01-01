@@ -232,3 +232,30 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 .video-player{border:4px solid var(--pink-2);border-radius:28px;padding:clamp(14px,3vw,24px);background:linear-gradient(145deg,#fff,#fff2f9);box-shadow:0 7px 0 rgba(216,27,127,.16),0 18px 38px rgba(160,22,108,.14)}
 .video-frame{border:5px solid #ff8cc9;border-radius:22px;box-shadow:0 0 0 3px #fff,0 8px 0 rgba(216,27,127,.18),0 14px 28px rgba(160,22,108,.16)}
 @media(max-width:600px){.game{width:100%;max-width:none}.finish{padding:20px 14px}.finish>.pipo{width:clamp(190px,55vw,250px)}.video-player{padding:14px}.video-frame{border-width:4px}}
+
+/* Game 15 — colourful block-built supermarket with a 3D aisle perspective. */
+.market-game{gap:14px}
+.market-hud{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;padding:12px 16px;border:3px solid #fff;border-radius:20px;background:linear-gradient(135deg,#fff,#ffe0f0);box-shadow:var(--shadow);font-weight:900}
+.market-progress{grid-column:1/-1;height:12px;overflow:hidden;border-radius:999px;background:#f4c9df}
+.market-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff68ae,#ffd34f);transition:width .25s}
+.market-scene{position:relative;width:100%;overflow:hidden;padding:18px 12px 16px;border:5px solid #fff;border-radius:28px;background:linear-gradient(180deg,#c8efff 0 16%,#f7d8ed 16% 20%,#e8c9ae 20% 84%,#bd8b69 84%);box-shadow:0 9px 0 #d18ab2,0 20px 34px rgba(69,24,63,.18);perspective:850px}
+.market-sign{position:relative;z-index:2;width:max-content;max-width:100%;margin:0 auto 18px;padding:8px 18px;border:3px solid #fff;border-radius:12px;background:linear-gradient(#ff83bf,#d81b7f);color:#fff;font-weight:1000;letter-spacing:.04em;box-shadow:0 5px 0 #9e145d;transform:rotateX(-8deg)}
+.market-aisle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;transform:rotateX(2deg)}
+.market-shelf{min-width:0;padding:9px 7px 12px;border:3px solid #fff;border-radius:12px;background:linear-gradient(90deg,#a65b3b,#e6a16c 10%,#c47b50 90%,#8d4a36);box-shadow:0 7px 0 #7b432f,0 10px 12px rgba(69,24,63,.2)}
+.market-shelf>strong{display:block;margin-bottom:8px;padding:5px;border-radius:8px;background:#fff2c7;color:#71442c;font-size:13px;text-align:center}
+.market-products{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.market-product{position:relative;display:flex;flex:1 1 74px;min-width:0;max-width:120px;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:2px solid #fff;border-radius:12px;background:linear-gradient(145deg,#fff,#ffeaf5);box-shadow:0 4px 0 #a85b8c;font-size:12px}
+.market-product>span{font-size:clamp(28px,7vw,42px);line-height:1.2;filter:drop-shadow(0 3px 1px rgba(69,24,63,.15))}
+.market-product b{overflow-wrap:anywhere}.market-product small{font-weight:900;color:#9c2869}
+.market-product.collected{opacity:.55;background:#d9ffe9;box-shadow:0 3px 0 #4a9a70}
+.market-product i{position:absolute;top:-7px;right:-5px;display:grid;place-items:center;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#16a36a;color:#fff;font-style:normal;font-weight:1000}
+.market-floor{margin:20px -12px -16px;padding:13px 8px;background:repeating-linear-gradient(90deg,#d2a27e 0 38px,#c79570 38px 76px);border-top:5px solid #fff4e8;color:#54301f;text-align:center;font-weight:1000;letter-spacing:.04em}
+.market-basket{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:54px;padding:10px;border:3px dashed #d88bb5;border-radius:18px;background:#fff8fc;font-size:30px}
+.market-checkout{gap:14px}
+.cashier-avatar{display:grid;place-items:center;width:104px;height:104px;margin:0 auto;border:5px solid #fff;border-radius:50%;background:linear-gradient(145deg,#ffd3e9,#c8eaff);font-size:62px;box-shadow:var(--shadow)}
+.market-checkout h2{font-size:clamp(23px,6vw,32px)}
+.market-receipt{width:min(100%,390px);padding:16px;border:2px dashed #a77a93;border-radius:12px;background:repeating-linear-gradient(#fff 0 29px,#f9edf4 29px 30px);font-family:ui-monospace,monospace;text-align:left}
+.market-receipt>strong{display:block;margin-bottom:12px;text-align:center;letter-spacing:.08em}
+.market-receipt>div{display:flex;justify-content:space-between;gap:8px;padding:5px 0}
+.market-receipt .receipt-total{font-size:20px}
+@media(max-width:420px){.market-scene{padding:12px 7px}.market-aisle{gap:8px}.market-shelf{padding:7px 4px 9px}.market-products{gap:4px}.market-product{flex-basis:65px;padding:6px 2px}.market-product>span{font-size:30px}}
