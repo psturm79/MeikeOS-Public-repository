@@ -78,7 +78,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
 
 function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
   return (
-    <section className={welcome ? "friends-cinema friends-cinema-welcome" : "friends-cinema"} aria-label="Pipo, la jirafa, el gato, el koala y el elefante">
+    <section className={welcome ? "friends-cinema friends-cinema-welcome" : "friends-cinema"} aria-label="Pipo arriba; abajo, la jirafa, el gato, el koala, el elefante y el perrito">
       <div className="cinema-sky" aria-hidden="true"><i /><i /><i /><i /><span>✦</span><span>✧</span><span>✦</span></div>
       <div className="cinema-heading">
         <span className="cinema-kicker">UNA PANDILLA MUY ESPECIAL</span>
@@ -94,12 +94,15 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <path d="M 82 230 C 140 80 360 80 418 230" />
         <path d="M 94 230 C 148 97 352 97 406 230" />
       </svg>
-      <div className="cinema-cast">
+      <div className="cinema-pipo-stage">
+        <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></div>
+      </div>
+      <div className="cinema-cast cinema-animal-row">
         <div className="cinema-character friend-giraffe"><div className="character-art"><Art id="jirafa" size={260} /></div><b>Jirafa</b></div>
         <div className="cinema-character friend-cat"><div className="character-art"><Art id="gato" size={260} /></div><b>Gato</b></div>
-        <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></div>
         <div className="cinema-character friend-koala"><div className="character-art"><Art id="koala" size={260} /></div><b>Koala</b></div>
         <div className="cinema-character friend-elephant"><div className="character-art"><Art id="elefante" size={260} /></div><b>Elefante</b></div>
+        <div className="cinema-character friend-dog"><div className="character-art"><Art id="perro" size={260} /></div><b>Perrito</b></div>
       </div>
       <div className="cinema-confetti" aria-hidden="true">✦ ✧ ♥ ✧ ✦</div>
     </section>
