@@ -1,12 +1,15 @@
 let enabled = true;
 let ctx: AudioContext | undefined;
+let resumePending: Promise<void> | undefined;
 
-/** Unlock/resume Web Audio synchronously inside the player's tap (required by iOS Safari). */
+/** Start or resume the shared audio context directly from a user gesture (required by iOS Safari). */
 export function unlockAudio() {
   if (!enabled || typeof AudioContext === 'undefined') return;
   try {
     ctx ??= new AudioContext();
-    if (ctx.state !== 'running') void ctx.resume().catch(() => {});
+    if (ctx.state !== 'running' && !resumePending) {
+      resumePending = ctx.resume().then(() => {}).catch(() => {}).finally(() => { resumePending = undefined; });
+    }
   } catch {
     // Audio is an enhancement; the game remains playable if the device blocks it.
   }
@@ -67,9 +70,12 @@ export function sfx(name: keyof typeof tunes) {
   // Scheduling against a suspended context can leave every tone in the past and silent.
   const audioContext = ctx;
   if (audioContext.state !== 'running') {
-    void audioContext.resume().then(() => {
+    if (!resumePending) {
+      resumePending = audioContext.resume().then(() => {}).catch(() => {}).finally(() => { resumePending = undefined; });
+    }
+    void resumePending.then(() => {
       if (enabled && ctx === audioContext && audioContext.state === 'running') sfx(name);
-    }).catch(() => {});
+    });
     return;
   }
   if (name === 'spin') {
