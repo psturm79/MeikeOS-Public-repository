@@ -1,6 +1,17 @@
 let enabled = true;
 let ctx: AudioContext | undefined;
 
+/** Unlock/resume Web Audio synchronously inside the player's tap (required by iOS Safari). */
+export function unlockAudio() {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  try {
+    ctx ??= new AudioContext();
+    if (ctx.state !== 'running') void ctx.resume().catch(() => {});
+  } catch {
+    // Audio is an enhancement; the game remains playable if the device blocks it.
+  }
+}
+
 export const setSound = (on: boolean) => {
   enabled = on;
   if (!on) window.speechSynthesis?.cancel();
@@ -43,15 +54,15 @@ const tunes = {
   bump: [[190, 0], [130, 0.08]],
   good: [[660, 0], [880, 0.09]],
   soft: [[330, 0], [294, 0.12]],
+  spin: [[392, 0], [523, 0.12], [659, 0.24], [784, 0.36], [988, 0.48]],
   win: [[523, 0], [659, 0.1], [784, 0.2], [1047, 0.32]],
 } as const;
 
 /** Friendly tones synthesised in the browser: no audio files to download or license. */
 export function sfx(name: keyof typeof tunes) {
   if (!enabled || typeof AudioContext === 'undefined') return;
-  ctx ??= new AudioContext();
-  // Without an audio device the promise stays pending and Firefox rejects it on navigation.
-  ctx.resume().catch(() => {});
+  unlockAudio();
+  if (!ctx || ctx.state !== 'running') return;
   const audioContext = ctx;
   for (const [freq, at] of tunes[name]) {
     const osc = audioContext.createOscillator();
@@ -89,8 +100,8 @@ export function sfx(name: keyof typeof tunes) {
       clap.start(at);
       clap.stop(at + 0.056);
     }
-    // Bright rising "woo!" tones add a playful crowd-cheer cue.
-    [520, 660, 790].forEach((frequency, index) => {
+    // Layered rising crowd-like cheers over the clapping for a celebratory finish.
+    [440, 554, 659, 784, 880].forEach((frequency, index) => {
       const cheer = audioContext.createOscillator();
       const gain = audioContext.createGain();
       const at = audioContext.currentTime + 0.42 + index * 0.07;
@@ -98,7 +109,7 @@ export function sfx(name: keyof typeof tunes) {
       cheer.frequency.setValueAtTime(frequency, at);
       cheer.frequency.exponentialRampToValueAtTime(frequency * 1.35, at + 0.24);
       gain.gain.setValueAtTime(0.0001, at);
-      gain.gain.exponentialRampToValueAtTime(0.035, at + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.055, at + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
       cheer.connect(gain).connect(audioContext.destination);
       cheer.start(at);
