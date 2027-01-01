@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type CSSProperties } from 'react';
 
 const BURSTS = [
   { x: 8, y: 18 }, { x: 91, y: 14 }, { x: 50, y: 34 },
@@ -20,7 +20,7 @@ export function Fireworks({ onComplete }: { onComplete: () => void }) {
         '--distance': `${58 + (i % 5) * 19}px`,
         '--delay': `${b * 110 + (i % 4) * 28}ms`,
         '--hue': `${(b * 53 + i * 19) % 360}deg`,
-      } as React.CSSProperties} />)}
+      } as CSSProperties} />)}
       <b />
     </div>)}
     <div className="fireworks-message">¡BRAVOOOO! ✨</div>
