@@ -4,7 +4,7 @@ import { Pipo } from './art/Pipo.tsx';
 import { useStore } from './components/store.tsx';
 import { Speaker } from './components/ui.tsx';
 import { GAMES, type Game } from './games/index.ts';
-import { say, sfx } from './lib/audio.ts';
+import { say, sfx, unlockAudio, introMagicSfx, introFinishSfx, startAppAmbientMusic, stopAppAmbientMusic } from './lib/audio.ts';
 import { gameProgress, levelsOf } from './lib/progress.ts';
 import { PRIZES, spinsAvailable } from './lib/rewards.ts';
 import { Adults, useShelf, Videos } from './screens/Videos.tsx';
@@ -21,6 +21,19 @@ const onRoute = (notify: () => void) => {
 export function App() {
   const id = useSyncExternalStore(onRoute, route);
   const [showIntro, setShowIntro] = useState(true);
+  const { background, sound } = useStore();
+  const closeIntro = () => {
+    unlockAudio();
+    introFinishSfx();
+    setShowIntro(false);
+    if (sound) startAppAmbientMusic();
+  };
+  useEffect(() => {
+    if (!sound) { stopAppAmbientMusic(); return; }
+    if (showIntro) introMagicSfx();
+    startAppAmbientMusic();
+    return () => { if (!sound) stopAppAmbientMusic(); };
+  }, [sound, showIntro]);
   useEffect(() => {
     if (!showIntro) return;
     const timer = window.setTimeout(() => setShowIntro(false), 4800);
@@ -28,11 +41,10 @@ export function App() {
   }, [showIntro]);
   useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
   const game = GAMES.find((x) => x.id === id);
-  const { background } = useStore();
   useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
   return (
     <div className="app">
-      {showIntro && <WelcomeIntro onClose={() => setShowIntro(false)} />}
+      {showIntro && <WelcomeIntro onClose={closeIntro} />}
       <TopBar />
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />
@@ -53,7 +65,7 @@ function WelcomeIntro({ onClose }: { onClose: () => void }) {
       <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
-      <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>
+      <button type="button" className="btn primary welcome-start" onClick={() => { unlockAudio(); introFinishSfx(); onClose(); }}>¡Vamos!</button>
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
   );
