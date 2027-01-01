@@ -787,3 +787,58 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @media(max-width:390px){
   .cinema-animal-row .character-art{height:clamp(78px,21vw,105px)!important}
 }
+
+
+/* Meike's space parade: stars, a rocket crossing the rainbow, and a drifting satellite. */
+.cinema-space-decor{
+  position:absolute!important;inset:0;z-index:3;overflow:hidden;
+  pointer-events:none;user-select:none;
+}
+.space-star{
+  position:absolute;display:block;color:#fff8a8;
+  font-size:clamp(18px,3vw,34px);line-height:1;
+  text-shadow:0 0 7px #fff,0 0 17px #ffd5f4,0 2px 8px rgba(111,65,167,.45);
+  animation:space-star-twinkle 1.8s ease-in-out infinite alternate;
+}
+.space-star-one{left:8%;top:20%;animation-delay:-.2s}
+.space-star-two{left:26%;top:7%;font-size:clamp(14px,2.2vw,25px);animation-delay:-1s}
+.space-star-three{right:12%;top:17%;animation-delay:-.7s}
+.space-star-four{right:31%;top:5%;font-size:clamp(15px,2.4vw,27px);animation-delay:-1.35s}
+.space-rocket{
+  position:absolute;left:-12%;top:20%;display:block;
+  font-size:clamp(34px,5vw,58px);line-height:1;
+  filter:drop-shadow(0 5px 5px rgba(94,57,139,.25));
+  transform:rotate(12deg);
+  animation:space-rocket-flight 10s cubic-bezier(.42,0,.58,1) infinite;
+}
+.space-satellite{
+  position:absolute;right:9%;top:34%;display:block;
+  font-size:clamp(27px,4vw,45px);line-height:1;
+  filter:drop-shadow(0 4px 5px rgba(94,57,139,.22));
+  animation:space-satellite-drift 5.5s ease-in-out infinite;
+}
+@keyframes space-star-twinkle{
+  from{opacity:.45;transform:scale(.72) rotate(-12deg)}
+  to{opacity:1;transform:scale(1.2) rotate(14deg)}
+}
+@keyframes space-rocket-flight{
+  0%{left:-14%;top:22%;opacity:0;transform:translateY(12px) rotate(12deg)}
+  7%{opacity:1}
+  48%{left:48%;top:3%;opacity:1;transform:translateY(-13px) rotate(12deg)}
+  88%{left:112%;top:19%;opacity:1;transform:translateY(8px) rotate(12deg)}
+  100%{left:118%;top:21%;opacity:0;transform:translateY(8px) rotate(12deg)}
+}
+@keyframes space-satellite-drift{
+  0%,100%{transform:translate(0,0) rotate(-12deg)}
+  50%{transform:translate(-16px,-13px) rotate(12deg)}
+}
+@media(max-width:650px){
+  .space-rocket{top:22%;font-size:34px;animation-duration:8.5s}
+  .space-satellite{right:4%;top:30%;font-size:28px}
+  .space-star-one{left:3%;top:16%}
+  .space-star-three{right:3%;top:12%}
+}
+@media(prefers-reduced-motion:reduce){
+  .space-star,.space-rocket,.space-satellite{animation:none!important}
+  .space-rocket{left:42%;top:5%;opacity:1}
+}
