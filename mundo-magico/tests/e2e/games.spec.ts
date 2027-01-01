@@ -1,9 +1,9 @@
 import { expect } from 'playwright/test';
 import { finish, play, test } from './helpers.ts';
 
-test('home shows sixteen games with real pictures and no sideways scroll', async ({ page }) => {
+test('home shows eighteen games with real pictures and no sideways scroll', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('game-card')).toHaveCount(16);
+  await expect(page.getByTestId('game-card')).toHaveCount(18);
   const empty = await page.locator('svg.art').evaluateAll((els) => els.filter((e) => !e.childElementCount || e.getBoundingClientRect().width < 10).length);
   expect(empty).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
