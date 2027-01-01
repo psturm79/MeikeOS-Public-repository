@@ -20,17 +20,41 @@ const onRoute = (notify: () => void) => {
 
 export function App() {
   const id = useSyncExternalStore(onRoute, route);
+  const [showIntro, setShowIntro] = useState(true);
+  useEffect(() => {
+    if (!showIntro) return;
+    const timer = window.setTimeout(() => setShowIntro(false), 4800);
+    return () => window.clearTimeout(timer);
+  }, [showIntro]);
   useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
   const game = GAMES.find((x) => x.id === id);
   const { background } = useStore();
   useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
   return (
     <div className="app">
+      {showIntro && <WelcomeIntro onClose={() => setShowIntro(false)} />}
       <TopBar />
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />
           : id === 'videos' ? <Videos />
             : id === 'adultos' ? <Adults /> : <Home />}
+    </div>
+  );
+}
+
+
+function WelcomeIntro({ onClose }: { onClose: () => void }) {
+  return (
+    <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div className="welcome-sparkles" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--sparkle': i } as React.CSSProperties}>✦</i>)}
+      </div>
+      <div className="welcome-glow" aria-hidden="true" />
+      <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
+      <h1 id="welcome-title">¡Hola, guapa!</h1>
+      <p>¡Vamos a aprender español!</p>
+      <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>
+      <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
   );
 }
