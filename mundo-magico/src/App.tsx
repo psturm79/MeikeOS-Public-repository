@@ -92,7 +92,7 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <div className="cinema-character friend-koala"><div className="character-art"><Art id="koala" size={190} /></div><b>Koala</b></div>
         <div className="cinema-character friend-elephant"><div className="character-art"><Art id="elefante" size={190} /></div><b>Elefante</b></div>
       </div>
-      <div className="cinema-confetti" aria-hidden="true">✦　✧　♥　✧　✦</div>
+      <div className="cinema-confetti" aria-hidden="true">✦ ✧ ♥ ✧ ✦</div>
     </section>
   );
 }
