@@ -26,17 +26,16 @@ export function Retro({ level, onDone }: GameProps) {
 
   const react = useCallback((event: Event) => {
     if (event === 'jump') return sfx('jump');
-    if (event === 'star' || event === 'block' || event === 'secret') return sfx('coin');
+    if (event === 'star' || event === 'block') return sfx('coin');
+    if (event === 'secret') { sfx('coin'); return tell('¡Un bloque secreto!', 'good'); }
     if (event === 'oops' || event === 'laugh') { sfx('bump'); return tell('¡Uy! Volvemos a la bandera. Inténtalo otra vez.', 'try'); }
     if (event === 'letter') {
       const last = map.letters[state.letters[state.letters.length - 1]!]!;
       say(last.toLowerCase());
       return tell(state.letters.length === map.letters.length ? `¡Formaste «${map.word}»! Busca la puerta.` : `¡Encontraste «${last}»!`, 'good');
     }
-    if (event === 'oops') return tell('¡Uy! Volvemos a la bandera. Inténtalo otra vez.', 'try');
     if (event === 'closed') return tell('La puerta se abre con todas las letras. Vuelve a buscarlas.', 'try');
     if (event === 'checkpoint') return tell('¡Bandera guardada!', 'good');
-    if (event === 'secret') return tell('¡Un bloque secreto!', 'good');
     if (event === 'calm') return tell('El guardián está contento. ¡Puedes pasar!', 'good');
     if (event === 'win') return done.current(rating(state.falls));
     sfx('good');
