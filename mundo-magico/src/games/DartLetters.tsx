@@ -12,7 +12,7 @@ const ROUNDS = [
 const mix = (word: string) => [...word].map((letter, id) => ({ letter, id })).sort((a, b) => ((a.id * 7 + word.length * 3) % 11) - ((b.id * 7 + word.length * 3) % 11));
 
 export function DartLetters({ level, onDone }: GameProps) {
-  const words = ROUNDS[level - 1]!;
+  const words = ROUNDS[level - 1]! as readonly (readonly string[])[];
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [usedIds, setUsedIds] = useState<number[]>([]);
@@ -75,7 +75,7 @@ export function DartLetters({ level, onDone }: GameProps) {
       </div>
       <div className="dart-stand"><span>★</span><b>DIANA MÁGICA</b><span>★</span></div>
     </section>
-    <div className="dart-slots" aria-label={`Letras acertadas: ${picked.join(' ')}`}>{[...word].map((ch, i) => <span className={picked[i] ? 'hit' : ''} key={i}>{picked[i] || '·'}</span>)}</div>
+    <div className="dart-slots" aria-label={`Letras acertadas: ${picked.join(' ')}`}>{[...word].map((_, i) => <span className={picked[i] ? 'hit' : ''} key={i}>{picked[i] || '·'}</span>)}</div>
     <p className="hint-line">Toca la letra correcta y lanza tu dardo. ¡La diana te espera!</p>
     <div className="dart-letter-rack">{tiles.map(({ letter, id }) => <button type="button" key={id} data-letter={letter} data-letter-id={id} className={usedIds.includes(id) ? 'dart-letter used' : 'dart-letter'} disabled={throwing || usedIds.includes(id)} onClick={() => throwDart(letter, id)}>{letter}</button>)}</div>
     <Coach note={note} />
