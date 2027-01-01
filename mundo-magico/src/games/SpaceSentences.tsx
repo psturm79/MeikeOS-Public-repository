@@ -26,13 +26,14 @@ export function SpaceSentences({ level, onDone }: GameProps) {
   const shoot = (word: string, id: number) => {
     if (laser || celebrate) return;
     setLaser(word);
-    sfx('jump');
+    sfx('laser');
     window.setTimeout(() => {
       setLaser(null);
       if (id === shot.length && word === sentence[shot.length]) {
         const updated = [...shot, word];
         setShot(updated);
         setShotIds((ids) => [...ids, id]);
+        sfx('explosion');
         sfx('coin');
         say(word.toLowerCase());
         tell(`¡Impacto! «${word.toLowerCase()}» ocupa su lugar en la oración.`, 'good');
@@ -40,6 +41,7 @@ export function SpaceSentences({ level, onDone }: GameProps) {
           say(`¡${sentence.join(' ').toLowerCase()}!`);
           if (round + 1 === rounds.length) {
             setCelebrate(true);
+            sfx('firework');
             sfx('win');
             say('¡Galaxia salvada! ¡Has construido todas las oraciones!');
           } else {
