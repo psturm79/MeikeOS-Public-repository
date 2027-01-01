@@ -13,25 +13,36 @@ export function useShelf() {
 
 export function Videos() {
   const [shelf] = useShelf();
-  const [leaving, setLeaving] = useState<Video | null>(null);
+  const [activeVideo, setActiveVideo] = useState<Video | null>(null);
   return (
     <main className="game">
       <div className="game-head"><a className="btn small" href="#/">← Juegos</a><a className="btn small" href="#/adultos">Zona de adultos</a></div>
       <h1>Vídeos para aprender</h1>
       {shelf.hidden ? <p>Esta sección está escondida. Un adulto puede activarla.</p> : (
         <div className="stack">
-          <p className="goal">Se abren fuera de la aplicación, en YouTube, y necesitan internet.</p>
+          <p className="goal">Elige un vídeo y míralo aquí mismo, dentro de Mundo Mágico.</p>
           {!shelf.items.length && <div className="card flash"><Pipo size={120} mood="think" /><p>Todavía no hay vídeos aprobados. Pide a un adulto que elija algunos.</p></div>}
-          {leaving ? (
-            <div className="card flash" role="alertdialog" aria-labelledby="leave-title">
-              <h2 id="leave-title">Vas a salir de Mundo Mágico</h2>
-              <p>Se abrirá «{leaving.title}» en YouTube. ¿Hay un adulto contigo?</p>
-              <a className="btn primary" href={videoUrl(leaving.id)} target="_blank" rel="noopener noreferrer" onClick={() => setLeaving(null)}>Sí, abrir vídeo</a>
-              <button type="button" className="btn" onClick={() => setLeaving(null)}>Quedarme aquí</button>
-            </div>
+          {activeVideo ? (
+            <section className="card video-player" aria-label={`Reproductor de ${activeVideo.title}`}>
+              <div className="video-player-head">
+                <div><h2>{activeVideo.title}</h2><p>{activeVideo.topic} · {activeVideo.lang} · {activeVideo.age}</p></div>
+                <button type="button" className="btn small" onClick={() => setActiveVideo(null)} aria-label="Cerrar vídeo">✕ Cerrar</button>
+              </div>
+              <div className="video-frame">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0&playsinline=1`}
+                  title={`Vídeo: ${activeVideo.title}`}
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+              </div>
+              <p className="video-note">El vídeo se reproduce dentro de Mundo Mágico. Algunos vídeos pueden tener la reproducción integrada desactivada por su autor.</p>
+            </section>
           ) : shelf.items.map((v) => (
-            <button type="button" key={v.id} className="option video" onClick={() => setLeaving(v)}>
-              <strong>{v.title}</strong><small>{v.topic} · {v.lang} · {v.age} · YouTube</small>
+            <button type="button" key={v.id} className="option video video-choice" onClick={() => setActiveVideo(v)}>
+              <span className="video-play" aria-hidden="true">▶</span>
+              <strong>{v.title}</strong><small>{v.topic} · {v.lang} · {v.age}</small>
             </button>
           ))}
         </div>
