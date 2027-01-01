@@ -424,3 +424,27 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 @keyframes welcome-twinkle{from{opacity:.25;transform:scale(.55) rotate(0)}to{opacity:1;transform:scale(1.25) rotate(35deg)}}
 @keyframes welcome-button-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){.welcome-intro,.welcome-intro:before,.welcome-intro:after,.welcome-glow,.welcome-pipo,.welcome-pipo .pipo,.welcome-intro h1,.welcome-intro>p,.welcome-start,.welcome-subtitle,.welcome-sparkles i{animation:none!important}.welcome-pipo{opacity:1}}
+
+
+/* Pipo's crane: lively 3D servo movement, claw mechanics and retro arcade sound control. */
+.crane-audio-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:2px 0 4px}
+.crane-audio-row>span{font-size:12px;font-weight:800;color:#8d3b75}
+.crane-music-toggle{min-height:40px;padding:7px 14px;font-size:13px}
+.crane-rail{transition:left .32s cubic-bezier(.2,.8,.2,1);will-change:left}
+.crane-carriage{transform-origin:50% 0;transition:transform .22s ease}
+.crane-rail:not(.reaching) .crane-carriage{animation:crane-carriage-idle 2.4s ease-in-out infinite}
+.crane-rail.reaching .crane-carriage{animation:crane-reach .56s cubic-bezier(.3,.7,.25,1) both}
+.crane-cable{transform-origin:top center;transition:height .25s ease}
+.crane-rail.reaching .crane-cable{height:72px;animation:crane-cable-drop .56s ease-in-out both}
+.crane-claw{transform-origin:50% 0;transition:transform .18s ease}
+.crane-rail.reaching .crane-claw{animation:crane-claw-grab .56s ease-in-out both}
+.crane-letter.selected{animation:crane-letter-bob .7s ease-in-out infinite alternate}
+.crane-lights i{animation:crane-light-chase .85s ease-in-out infinite alternate}
+.crane-lights i:nth-child(2){animation-delay:.15s}.crane-lights i:nth-child(3){animation-delay:.3s}.crane-lights i:nth-child(4){animation-delay:.45s}.crane-lights i:nth-child(5){animation-delay:.6s}
+@keyframes crane-carriage-idle{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes crane-reach{0%{transform:translateY(0) rotate(0)}28%{transform:translateY(5px) rotate(-5deg)}65%{transform:translateY(-3px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes crane-cable-drop{0%,100%{height:34px}35%,65%{height:72px}}
+@keyframes crane-claw-grab{0%,100%{transform:scaleY(1)}30%,60%{transform:scaleY(.8) rotate(-5deg)}45%,75%{transform:scaleY(1.12) rotate(4deg)}}
+@keyframes crane-letter-bob{from{translate:0 0;filter:brightness(1)}to{translate:0 -5px;filter:brightness(1.12)}}
+@keyframes crane-light-chase{from{filter:brightness(.7);opacity:.65}to{filter:brightness(1.5);opacity:1}}
+@media(prefers-reduced-motion:reduce){.crane-rail:not(.reaching) .crane-carriage,.crane-rail.reaching .crane-carriage,.crane-rail.reaching .crane-cable,.crane-rail.reaching .crane-claw,.crane-letter.selected,.crane-lights i{animation:none!important}}
