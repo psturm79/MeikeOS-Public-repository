@@ -3,7 +3,7 @@ import { Art } from '../art/Art.tsx';
 import { Pipo } from '../art/Pipo.tsx';
 import { Ask, Speaker, type GameProps } from '../components/ui.tsx';
 import { STORIES } from '../data/content.ts';
-import { say, sfx, startAdventureMusic } from '../lib/audio.ts';
+import { say, sfx, startAdventureMusic, stopAdventureMusic } from '../lib/audio.ts';
 import { starsFor } from '../lib/logic.ts';
 
 export function Adventure({ level, onDone }: GameProps) {
@@ -18,11 +18,12 @@ export function Adventure({ level, onDone }: GameProps) {
 
   useEffect(() => () => {
     // Stop the adventure soundtrack when leaving this game.
-    setMusicOn(false);
+    stopAdventureMusic();
   }, []);
 
   const toggleMusic = () => {
     if (musicOn) {
+      stopAdventureMusic();
       setMusicOn(false);
       return;
     }
