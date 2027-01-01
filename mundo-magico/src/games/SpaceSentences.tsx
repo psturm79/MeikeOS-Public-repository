@@ -14,6 +14,7 @@ export function SpaceSentences({ level, onDone }: GameProps) {
   const rounds = SENTENCES[level - 1]!;
   const [round, setRound] = useState(0);
   const [shot, setShot] = useState<string[]>([]);
+  const [shotIds, setShotIds] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const [laser, setLaser] = useState<string | null>(null);
   const [celebrate, setCelebrate] = useState(false);
@@ -22,15 +23,16 @@ export function SpaceSentences({ level, onDone }: GameProps) {
   const remaining = sentence.slice(shot.length);
   const aliens = [...sentence].map((word, i) => ({ word, id: i })).reverse();
 
-  const shoot = (word: string) => {
+  const shoot = (word: string, id: number) => {
     if (laser || celebrate) return;
     setLaser(word);
     sfx('jump');
     window.setTimeout(() => {
       setLaser(null);
-      if (word === sentence[shot.length]) {
+      if (id === shot.length && word === sentence[shot.length]) {
         const updated = [...shot, word];
         setShot(updated);
+        setShotIds((ids) => [...ids, id]);
         sfx('coin');
         say(word.toLowerCase());
         tell(`¡Impacto! «${word.toLowerCase()}» ocupa su lugar en la oración.`, 'good');
@@ -41,7 +43,7 @@ export function SpaceSentences({ level, onDone }: GameProps) {
             sfx('win');
             say('¡Galaxia salvada! ¡Has construido todas las oraciones!');
           } else {
-            window.setTimeout(() => { setRound((n) => n + 1); setShot([]); tell('¡Sector despejado! ¡Vamos a la siguiente oración!', 'good'); }, 900);
+            window.setTimeout(() => { setRound((n) => n + 1); setShot([]); setShotIds([]); tell('¡Sector despejado! ¡Vamos a la siguiente oración!', 'good'); }, 900);
           }
         }
       } else {
@@ -59,13 +61,13 @@ export function SpaceSentences({ level, onDone }: GameProps) {
       <div className="space-stars">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ left: `${(i * 31) % 100}%`, top: `${(i * 47) % 95}%`, animationDelay: `${i % 7}s` }} />)}</div>
       <div className="space-title"><span>✦ GALAXIA PIPO ✦</span><b>SPACE SENTENCE INVADERS</b></div>
       <div className="sentence-screen" aria-label="Oración en construcción">{sentence.map((word, i) => <span key={i} className={shot[i] ? 'sentence-word filled' : 'sentence-word'}>{shot[i] || '▱▱▱'}</span>)}</div>
-      <div className="alien-armada">{aliens.map(({ word, id }) => <button type="button" key={id} data-word={word} className={shot.includes(word) ? 'alien defeated' : 'alien'} disabled={shot.includes(word) || !!laser || celebrate} onClick={() => shoot(word)}><span className="alien-eyes">◉ ◉</span><b>{word}</b><small>✦</small></button>)}</div>
+      <div className="alien-armada">{aliens.map(({ word, id }) => <button type="button" key={id} data-word={word} className={shotIds.includes(id) ? 'alien defeated' : 'alien'} disabled={shotIds.includes(id) || !!laser || celebrate} onClick={() => shoot(word, id)}><span className="alien-eyes">◉ ◉</span><b>{word}</b><small>✦</small></button>)}</div>
       <div className="space-laser" />
       {laser && <div className="laser-shot" key={laser}>⚡</div>}
       <div className="space-player"><span>🚀</span><b>MEIKE-01</b></div>
     </section>
     <p className="hint-line">Siguiente palabra: <strong>{remaining[0]}</strong> · Dispara a los invasores en orden.</p>
-    <div className="space-controls">{sentence.map((word, i) => <button type="button" key={i} className="btn small" disabled={i < shot.length || !!laser || celebrate} onClick={() => shoot(word)}>{i < shot.length ? '✓' : word}</button>)}</div>
+    <div className="space-controls">{sentence.map((word, i) => <button type="button" key={i} className="btn small" disabled={i < shot.length || !!laser || celebrate} onClick={() => shoot(word, i)}>{i < shot.length ? '✓' : word}</button>)}</div>
     <Coach note={note} />
     {celebrate && <Fireworks onComplete={() => onDone(starsFor(misses, rounds.length))} />}
   </div>;
