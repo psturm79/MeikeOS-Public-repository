@@ -85,6 +85,15 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <strong>¡La magia empieza juntos!</strong>
         <small>Pipo y sus amigos te acompañan en cada aventura</small>
       </div>
+      <svg className="cinema-rainbow" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M 22 230 C 100 -5 400 -5 478 230" />
+        <path d="M 34 230 C 108 12 392 12 466 230" />
+        <path d="M 46 230 C 116 29 384 29 454 230" />
+        <path d="M 58 230 C 124 46 376 46 442 230" />
+        <path d="M 70 230 C 132 63 368 63 430 230" />
+        <path d="M 82 230 C 140 80 360 80 418 230" />
+        <path d="M 94 230 C 148 97 352 97 406 230" />
+      </svg>
       <div className="cinema-cast">
         <div className="cinema-character friend-giraffe"><div className="character-art"><Art id="jirafa" size={260} /></div><b>Jirafa</b></div>
         <div className="cinema-character friend-cat"><div className="character-art"><Art id="gato" size={260} /></div><b>Gato</b></div>
