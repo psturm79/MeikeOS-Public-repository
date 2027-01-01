@@ -54,6 +54,7 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
 .line.over{background:#ffe3f3;border-color:var(--pink);border-style:solid}
 .drag-ghost{position:fixed;transform:translate(-50%,-70%) scale(1.1);pointer-events:none;z-index:10;box-shadow:var(--shadow)}
 @keyframes wiggle{0%,88%,100%{transform:none}92%{transform:rotate(-2deg)}96%{transform:rotate(2deg)}}
+.friend{height:auto;max-width:96px}
 footer{text-align:center;margin-top:28px;color:var(--muted)}
 .link{background:none;border:0;text-decoration:underline;min-height:44px}
 .game{max-width:640px;margin:0 auto;text-align:center}
@@ -124,6 +125,10 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 .finish .earned{animation:pop .5s ease-out both}.faded{opacity:.18;filter:grayscale(1)}
 .pipo{max-width:100%;height:auto}.pipo-float{animation:float 3.5s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
+.pipo-cheer .pipo-float{animation:hop .7s ease-in-out infinite}
+.pipo-think .pipo-float{transform-origin:50% 100%;animation:tilt 2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-22px)}}
+@keyframes tilt{50%{transform:rotate(-7deg)}}
 @keyframes pop{0%{transform:scale(.7)}70%{transform:scale(1.06)}}
 @media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:28px 40px}}

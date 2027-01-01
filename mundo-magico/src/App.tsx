@@ -96,6 +96,7 @@ function Home() {
         })}
       </nav>
       <footer>
+        <img className="friend" src="/assets/amigo-corazon-v1.webp" alt="Un amigo peludito abrazando un corazón" width={96} height={102} />
         <p>Aquí puedes equivocarte, volver a intentar y celebrar cada palabra nueva.</p>
         {confirm
           ? <div className="row"><span>¿Borrar estrellas y niveles?</span><button type="button" className="btn small" onClick={() => { reset(); setConfirm(false); }}>Sí, borrar</button><button type="button" className="btn small" onClick={() => setConfirm(false)}>No</button></div>

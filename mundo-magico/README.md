@@ -23,8 +23,11 @@ Plataformas original. Se reúnen letras o sílabas para abrir la puerta; hay est
 guardián al final de cada mundo. Controles: ◀ ▶ y «Saltar» en pantalla, o flechas/A·D y espacio; `P` pausa. No hay soporte de mando.
 Las reglas están en `src/lib/platformer.ts` y los niveles en `src/data/retro.ts`.
 
+## Imágenes
+`public/assets/pipo-v1.webp` es Pipo, el de la app y los iconos. `public/assets/amigo-corazon-v1.webp` es otro personaje, que acompaña el pie
+de la portada. Ambas se generaron con ChatGPT para este proyecto. Si cambian, hay que subir el número de versión del nombre.
+
 ## Pendiente
-- **Imagen oficial de Pipo:** no está en el repositorio. La app usa el Pipo de la versión original (`src/art/Pipo.tsx`).
 - Probar en dispositivos reales (iPhone, iPad, Android), incluida la voz y los controles táctiles.
 - Revisar el contenido en español y aprobar los vídeos.
 
@@ -48,4 +51,4 @@ npx wrangler pages deploy dist --project-name=mundo-magico-meike --branch=main  
 Rollback: panel de Cloudflare → Deployments → `16c6d669` → *Rollback to this deployment*.
 
 ## Licencia
-Código, ilustraciones y sonidos originales de este proyecto, bajo la licencia MIT del repositorio. React: MIT.
+Código, ilustraciones (incluidas las imágenes de `public/assets/`) y sonidos originales de este proyecto, bajo la licencia MIT del repositorio. React: MIT.

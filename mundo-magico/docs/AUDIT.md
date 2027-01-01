@@ -32,4 +32,4 @@ El nuevo `sw.js` usa la misma URL, así que sustituye al anterior y borra sus ca
 - Workflow de vista previa de Cloudflare: solo `workflow_dispatch` (antes se lanzaba con cada push).
 - Juego 13 y colección ampliada a 46 premios (45 niveles).
 - Probado en local (Chromium móvil y escritorio): 25 pruebas unitarias y 86 de navegador. WebKit y Firefox se prueban en CI.
-- Sin probar en dispositivos físicos. Imagen oficial de Pipo pendiente.
+- Sin probar en dispositivos físicos. Imágenes de Pipo y del segundo personaje integradas.
