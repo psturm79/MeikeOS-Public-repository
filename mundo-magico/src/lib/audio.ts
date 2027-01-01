@@ -63,8 +63,15 @@ export function sfx(name: keyof typeof tunes) {
   if (!enabled || typeof AudioContext === 'undefined') return;
   unlockAudio();
   if (!ctx) return;
-  // Queue nodes while resume() is pending; suspended iOS contexts play them once unlocked.
+  // On iOS, schedule tones only after the gesture-triggered resume has completed.
+  // Scheduling against a suspended context can leave every tone in the past and silent.
   const audioContext = ctx;
+  if (audioContext.state !== 'running') {
+    void audioContext.resume().then(() => {
+      if (enabled && ctx === audioContext && audioContext.state === 'running') sfx(name);
+    }).catch(() => {});
+    return;
+  }
   if (name === 'spin') {
     // A clearly audible sequence of wheel ticks that lasts through the whole spin.
     const notes = [440, 554, 659, 784, 659, 554, 784, 988, 784, 659, 880, 1047, 880, 784, 988, 1175, 988, 784];
