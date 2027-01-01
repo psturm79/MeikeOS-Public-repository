@@ -15,6 +15,7 @@ export function DartLetters({ level, onDone }: GameProps) {
   const words = ROUNDS[level - 1]!;
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
+  const [usedIds, setUsedIds] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const [throwing, setThrowing] = useState(false);
   const [dartAt, setDartAt] = useState<number | null>(null);
@@ -35,6 +36,7 @@ export function DartLetters({ level, onDone }: GameProps) {
       if (letter === next) {
         const updated = [...picked, letter];
         setPicked(updated);
+        setUsedIds((ids) => [...ids, id]);
         sfx('coin');
         say(letter.toLowerCase());
         tell(`¡Diana! Has acertado la letra ${letter}.`, 'good');
@@ -45,7 +47,7 @@ export function DartLetters({ level, onDone }: GameProps) {
             sfx('win');
             say('¡Campeona de los dardos! ¡Has completado todas las palabras!');
           } else {
-            window.setTimeout(() => { setRound((n) => n + 1); setPicked([]); setThrowing(false); tell('¡Palabra completada! Nueva diana, nueva misión.', 'good'); }, 850);
+            window.setTimeout(() => { setRound((n) => n + 1); setPicked([]); setUsedIds([]); setThrowing(false); tell('¡Palabra completada! Nueva diana, nueva misión.', 'good'); }, 850);
           }
         }
       } else {
@@ -74,7 +76,7 @@ export function DartLetters({ level, onDone }: GameProps) {
     </section>
     <div className="dart-slots" aria-label={`Letras acertadas: ${picked.join(' ')}`}>{[...word].map((ch, i) => <span className={picked[i] ? 'hit' : ''} key={i}>{picked[i] || '·'}</span>)}</div>
     <p className="hint-line">Toca la letra correcta y lanza tu dardo. ¡La diana te espera!</p>
-    <div className="dart-letter-rack">{tiles.map(({ letter, id }) => <button type="button" key={id} data-letter={letter} className={picked.filter((x) => x === letter).length >= [...word.slice(0, picked.length)].filter((x) => x === letter).length && picked.length > 0 && [...word.slice(0, picked.length)].filter((x) => x === letter).length > tiles.filter((x) => x.letter === letter).length ? 'dart-letter used' : 'dart-letter'} disabled={throwing || picked.filter((x) => x === letter).length >= [...word.slice(0, picked.length)].filter((x) => x === letter).length && [...word.slice(0, picked.length)].filter((x) => x === letter).length > 0} onClick={() => throwDart(letter, id)}>{letter}</button>)}</div>
+    <div className="dart-letter-rack">{tiles.map(({ letter, id }) => <button type="button" key={id} data-letter={letter} data-letter-id={id} className={usedIds.includes(id) ? 'dart-letter used' : 'dart-letter'} disabled={throwing || usedIds.includes(id)} onClick={() => throwDart(letter, id)}>{letter}</button>)}</div>
     <Coach note={note} />
     {celebrate && <Fireworks onComplete={finish} />}
   </div>;
