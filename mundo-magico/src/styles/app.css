@@ -661,3 +661,37 @@ footer .friend {
 @media (prefers-reduced-motion: reduce) {
   .cinema-character, footer .friend { animation: none !important; }
 }
+
+
+/* Storybook cast v2: large, full-body friends on an open stage. */
+.friends-cinema,.friends-cinema-welcome{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;padding:8px 0 18px!important;margin:18px auto 28px!important;max-width:100%!important}
+.friends-cinema:before,.friends-cinema:after,.friends-cinema-welcome:before,.friends-cinema-welcome:after{display:none!important;content:none!important}
+.cinema-heading{display:none!important}
+.cinema-cast{display:flex!important;align-items:flex-end!important;justify-content:space-around!important;gap:clamp(4px,2vw,24px)!important;width:100%!important;overflow:visible!important}
+.cinema-character{flex:1 1 0!important;min-width:0!important;max-width:280px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important;animation:storybook-bob 3.2s ease-in-out infinite!important}
+.cinema-character:nth-child(2){animation-delay:-.8s!important}.cinema-character:nth-child(3){animation-delay:-1.5s!important}.cinema-character:nth-child(4){animation-delay:-2.2s!important}.cinema-character:nth-child(5){animation-delay:-.4s!important}
+.character-art{height:clamp(210px,25vw,300px)!important;width:100%!important;display:grid!important;place-items:center!important;overflow:visible!important;filter:drop-shadow(0 13px 10px rgba(80,40,75,.14))!important}
+.character-art>.art{width:100%!important;height:100%!important;max-width:280px!important;object-fit:contain!important;overflow:visible!important}
+.cinema-pipo{flex:1.18 1 0!important;max-width:320px!important}
+.cinema-pipo .character-art{height:clamp(245px,29vw,340px)!important}
+.cinema-pipo .character-art>.pipo{width:100%!important;height:100%!important;max-width:330px!important;filter:drop-shadow(0 14px 12px rgba(80,40,75,.16))}
+.cinema-character b{display:none!important}
+.cinema-confetti{display:none!important}
+.friends-cinema-welcome .cinema-cast{align-items:flex-end!important}
+.footer-mascot{display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:clamp(12px,4vw,36px)!important;min-height:240px!important;margin:28px auto 12px!important;overflow:visible!important}
+.footer-mascot>.pipo{width:clamp(155px,24vw,220px)!important;height:auto!important;flex:none!important;filter:drop-shadow(0 12px 10px rgba(80,40,75,.16))}
+footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;height:auto!important;flex:none!important;object-fit:contain!important;filter:drop-shadow(0 12px 10px rgba(80,40,75,.16))!important;animation:storybook-bob 3.4s ease-in-out infinite!important}
+@keyframes storybook-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+@media(max-width:650px){
+ .friends-cinema,.friends-cinema-welcome{padding:0!important;margin:8px auto 22px!important}
+ .cinema-cast{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;align-items:end!important}
+ .cinema-pipo{grid-column:1/-1!important;grid-row:1!important;justify-self:center!important;width:100%!important;max-width:250px!important}
+ .cinema-pipo .character-art{height:clamp(210px,58vw,250px)!important}
+ .cinema-character .character-art{height:clamp(155px,39vw,190px)!important}
+ .character-art>.art{max-width:none!important}
+ .friends-cinema-welcome .cinema-pipo .character-art{height:clamp(190px,48vw,225px)!important}
+ .friends-cinema-welcome .cinema-character .character-art{height:clamp(145px,36vw,175px)!important}
+ .footer-mascot{min-height:190px!important;gap:8px!important}
+ .footer-mascot>.pipo,footer .friend{width:clamp(138px,42vw,185px)!important}
+}
+@media(prefers-reduced-motion:reduce){.cinema-character,.footer-mascot>.pipo,footer .friend{animation:none!important}}
