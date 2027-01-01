@@ -61,7 +61,7 @@ export function SpaceSentences({ level, onDone }: GameProps) {
       <div className="space-stars">{Array.from({ length: 34 }, (_, i) => <i key={i} style={{ left: `${(i * 31) % 100}%`, top: `${(i * 47) % 95}%`, animationDelay: `${i % 7}s` }} />)}</div>
       <div className="space-title"><span>✦ GALAXIA PIPO ✦</span><b>SPACE SENTENCE INVADERS</b></div>
       <div className="sentence-screen" aria-label="Oración en construcción">{sentence.map((word, i) => <span key={i} className={shot[i] ? 'sentence-word filled' : 'sentence-word'}>{shot[i] || '▱▱▱'}</span>)}</div>
-      <div className="alien-armada">{aliens.map(({ word, id }) => <button type="button" key={id} data-word={word} className={shotIds.includes(id) ? 'alien defeated' : 'alien'} disabled={shotIds.includes(id) || !!laser || celebrate} onClick={() => shoot(word, id)}><span className="alien-eyes">◉ ◉</span><b>{word}</b><small>✦</small></button>)}</div>
+      <div className="alien-armada">{aliens.map(({ word, id }) => <button type="button" key={id} data-word={word} data-word-index={id} className={shotIds.includes(id) ? 'alien defeated' : 'alien'} disabled={shotIds.includes(id) || !!laser || celebrate} onClick={() => shoot(word, id)}><span className="alien-eyes">◉ ◉</span><b>{word}</b><small>✦</small></button>)}</div>
       <div className="space-laser" />
       {laser && <div className="laser-shot" key={laser}>⚡</div>}
       <div className="space-player"><span>🚀</span><b>MEIKE-01</b></div>
