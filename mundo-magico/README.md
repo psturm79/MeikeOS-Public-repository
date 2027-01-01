@@ -1,6 +1,6 @@
 # Mundo Mágico de Meike
 
-App para aprender español con Pipo: 12 juegos, 3 niveles cada uno, sin cuentas, anuncios ni analítica. El progreso se guarda solo en el navegador.
+App para aprender español con Pipo: 13 juegos y 45 niveles (12 juegos de 3 niveles y un plataformas de 3 mundos × 3 niveles), sin cuentas, anuncios ni analítica. El progreso se guarda solo en el navegador.
 
 ## Comandos (Node 24 LTS; mínimo 22.18)
 ```sh
@@ -11,12 +11,22 @@ npm run typecheck
 npm test          # lógica y contenido (node:test)
 npm run build     # genera dist/ y dist/sw.js
 npx playwright install chromium webkit
-npm run test:e2e  # los 12 juegos en iPhone 390/430, escritorio y tablet
+npm run test:e2e  # los 13 juegos en iPhone 390/430, escritorio y tableta
 ```
 
 ## Estructura
 `src/games` un archivo por juego · `src/data` contenido · `src/art` ilustraciones SVG y Pipo · `src/lib` lógica pura, voz y progreso ·
 `src/components` piezas comunes · `scripts` generación del service worker.
+
+## Pipo: La aventura retro
+Plataformas original. Se reúnen letras o sílabas para abrir la puerta; hay estrellas, bloques mágicos y escondidos, banderas de control y un
+guardián al final de cada mundo. Controles: ◀ ▶ y «Saltar» en pantalla, o flechas/A·D y espacio; `P` pausa. No hay soporte de mando.
+Las reglas están en `src/lib/platformer.ts` y los niveles en `src/data/retro.ts`.
+
+## Pendiente
+- **Imagen oficial de Pipo:** no está en el repositorio. La app usa el Pipo de la versión original (`src/art/Pipo.tsx`).
+- Probar en dispositivos reales (iPhone, iPad, Android), incluida la voz y los controles táctiles.
+- Revisar el contenido en español y aprobar los vídeos.
 
 ## Decisiones
 - **Ilustraciones SVG dentro del paquete:** no hay peticiones de imágenes que puedan fallar o quedar en caché antigua.
@@ -28,6 +38,7 @@ npm run test:e2e  # los 12 juegos en iPhone 390/430, escritorio y tablet
 - **Sin presión:** no hay límite de tiempo; el reloj de "Clasifica" es opcional y solo informa.
 
 ## Despliegue (solo tras aprobar la PR)
+El workflow de vista previa de Cloudflare es solo manual y está desactivado en GitHub.
 El proyecto Pages es de subida directa; fusionar no publica.
 ```sh
 npm run build

@@ -25,6 +25,7 @@ h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
 .game-card h3{font-size:clamp(16px,4.4vw,21px);overflow-wrap:anywhere}
 .game-card p{margin:0;width:100%;padding-bottom:8px;border-bottom:2px solid rgba(216,27,127,.18);font-size:14px;color:var(--muted);flex:1}
 .tile-levels{display:flex;gap:6px}.tile-levels span{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:13px;font-weight:900;background:#fff;border:2px solid var(--line)}
+.tile-levels span.wide{width:auto;padding:0 10px;border-radius:999px}
 .tile-levels .won{background:#ffd54a;border-color:#c99400}.tile-levels .locked{opacity:.6}
 .status{display:block;width:100%;padding:9px 4px;border-radius:999px;background:var(--pink);color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
 .going .status{background:#7b3fd1}.done .status{background:#0a7a72}
@@ -130,3 +131,12 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 @media (orientation:landscape) and (max-height:500px){.hero{flex-direction:row;text-align:left;padding:10px 16px}.hero .pipo{width:110px}.easel{width:min(100%,80dvh)}}
 @media (max-width:420px){.hero{flex-direction:column;text-align:center}.hero .row{justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.retro-stage{position:relative;width:100%;aspect-ratio:13/9;border-radius:var(--radius);overflow:hidden;border:3px solid #fff;box-shadow:var(--shadow);touch-action:none}
+.retro-stage>svg{display:block;width:100%;height:100%}
+.retro-stage .pipo{width:320px;height:320px;max-width:none}
+.retro-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;background:rgba(255,240,248,.92);font-weight:800}
+.retro-cover p{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0}
+.pad{display:flex;gap:10px;width:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad .btn{min-width:72px;min-height:64px;font-size:24px;touch-action:none}.pad .jump{margin-left:auto;min-width:130px}
+.levels{flex-wrap:wrap}
+@media (orientation:landscape) and (max-height:500px){.retro-stage{width:min(100%,88dvh)}}

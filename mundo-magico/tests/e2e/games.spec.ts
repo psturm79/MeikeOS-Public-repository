@@ -1,9 +1,9 @@
 import { expect } from 'playwright/test';
 import { finish, play, test } from './helpers.ts';
 
-test('home shows twelve games with real pictures and no sideways scroll', async ({ page }) => {
+test('home shows thirteen games with real pictures and no sideways scroll', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('game-card')).toHaveCount(12);
+  await expect(page.getByTestId('game-card')).toHaveCount(13);
   const empty = await page.locator('svg.art').evaluateAll((els) => els.filter((e) => !e.childElementCount || e.getBoundingClientRect().width < 10).length);
   expect(empty).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -20,7 +20,7 @@ for (const [id, solve] of Object.entries(play)) {
     await expect(finish(page)).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.getByRole('link', { name: '← Juegos' }).click();
-    await expect(page.getByTestId('game-card')).toHaveCount(12);
+    await expect(page.getByTestId('game-card')).toHaveCount(13);
   });
 }
 

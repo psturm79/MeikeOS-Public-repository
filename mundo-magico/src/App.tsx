@@ -5,7 +5,7 @@ import { useStore } from './components/store.tsx';
 import { Speaker } from './components/ui.tsx';
 import { GAMES, type Game } from './games/index.ts';
 import { say, sfx } from './lib/audio.ts';
-import { gameProgress, LEVELS } from './lib/progress.ts';
+import { gameProgress, levelsOf } from './lib/progress.ts';
 import { PRIZES, spinsAvailable } from './lib/rewards.ts';
 import { Adults, useShelf, Videos } from './screens/Videos.tsx';
 import { Wheel } from './screens/Wheel.tsx';
@@ -75,7 +75,8 @@ function Home() {
         {GAMES.map((g) => {
           const { best, unlocked, plays } = gameProgress(progress, g.id);
           const stars = Object.values(best).reduce((x, y) => x + y, 0);
-          const state = Object.keys(best).length >= LEVELS ? 'done' : plays ? 'going' : 'new';
+          const total = levelsOf(g.id);
+          const state = Object.keys(best).length >= total ? 'done' : plays ? 'going' : 'new';
           return (
             <a key={g.id} className={`game-card ${g.tint} ${state}`} href={`#/${g.id}`} data-testid="game-card" data-state={state}
               onPointerEnter={() => setHappy(true)} onPointerLeave={() => setHappy(false)} onFocus={() => setHappy(true)} onBlur={() => setHappy(false)} onClick={() => sfx('tap')}>
@@ -83,8 +84,9 @@ function Home() {
               <span className="tile-art"><Art id={g.art} size={96} /></span>
               <h3>{g.title}</h3>
               <p>{g.goal}</p>
-              <span className="tile-levels" role="img" aria-label={`Nivel ${unlocked} de ${LEVELS} desbloqueado`}>
-                {Array.from({ length: LEVELS }, (_, i) => <span key={i} className={best[i + 1] ? 'won' : i < unlocked ? 'open' : 'locked'}>{i < unlocked ? i + 1 : '🔒'}</span>)}
+              <span className="tile-levels" role="img" aria-label={`Nivel ${unlocked} de ${total} desbloqueado`}>
+                {total > 3 ? <span className="wide">{Object.keys(best).length}/{total} niveles</span>
+                  : Array.from({ length: total }, (_, i) => <span key={i} className={best[i + 1] ? 'won' : i < unlocked ? 'open' : 'locked'}>{i < unlocked ? i + 1 : '🔒'}</span>)}
               </span>
               <span className="status">{state === 'done' ? 'Completado' : state === 'going' ? 'Seguir' : 'Jugar'}</span>
             </a>
@@ -104,6 +106,8 @@ function Home() {
 function GameScreen({ game }: { game: Game }) {
   const { progress, finish } = useStore();
   const unlocked = gameProgress(progress, game.id).unlocked;
+  const total = levelsOf(game.id);
+  const label = (l: number) => (total > 3 ? `${Math.ceil(l / 3)}-${((l - 1) % 3) + 1}` : String(l));
   const [level, setLevel] = useState(unlocked);
   const [run, setRun] = useState(0);
   const [result, setResult] = useState<number | null>(null);
@@ -123,9 +127,9 @@ function GameScreen({ game }: { game: Game }) {
       <h1 ref={title} tabIndex={-1}>{game.title}</h1>
       <p className="goal">{game.goal}</p>
       <div className="levels" role="group" aria-label="Nivel">
-        {Array.from({ length: LEVELS }, (_, i) => i + 1).map((l) => (
+        {Array.from({ length: total }, (_, i) => i + 1).map((l) => (
           <button type="button" key={l} className={`btn small ${l === level ? 'on' : ''}`} aria-pressed={l === level} disabled={l > unlocked} onClick={() => start(l)}>
-            Nivel {l}{l > unlocked ? ' 🔒' : ''}
+            Nivel {label(l)}{l > unlocked ? ' 🔒' : ''}
           </button>
         ))}
       </div>
@@ -136,7 +140,7 @@ function GameScreen({ game }: { game: Game }) {
           <div className="row" role="img" aria-label={`${result} estrellas`}>{[1, 2, 3].map((n) => <span key={n} className={n <= result ? 'earned' : 'faded'}><Art id="estrella" size={72} /></span>)}</div>
           <a className="btn" href="#/ruleta">Ir a la ruleta</a>
           <button type="button" className="btn" onClick={() => start(level)}>Jugar otra vez</button>
-          {level < LEVELS && <button type="button" className="btn primary" onClick={() => start(level + 1)}>Siguiente nivel</button>}
+          {level < total && <button type="button" className="btn primary" onClick={() => start(level + 1)}>Siguiente nivel</button>}
           <a className="btn" href="#/">Elegir otro juego</a>
         </div>
       )}

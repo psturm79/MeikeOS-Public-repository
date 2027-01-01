@@ -8,6 +8,7 @@ import { Hangman } from './Hangman.tsx';
 import { Listening } from './Listening.tsx';
 import { Memory } from './Memory.tsx';
 import { Paint } from './Paint.tsx';
+import { Retro } from './Retro.tsx';
 import { Quiz } from './Quiz.tsx';
 import { Sentences } from './Sentences.tsx';
 import { Sort } from './Sort.tsx';
@@ -29,4 +30,5 @@ export const GAMES: Game[] = [
   g('verbos', 'Laboratorio de verbos', 'Mezcla personas y verbos', 'correr', 'berry', Verbs),
   g('clasifica', 'Clasifica y descubre', 'Pon cada cosa en su cesta', 'cestas', 'blush', Sort),
   g('detectives', 'Detectives de lectura', 'Lee, ordena y resuelve', 'lupa', 'lila', Detective),
+  g('retro', 'Pipo: La aventura retro', 'Salta y reúne letras', 'saltar', 'pink', Retro),
 ];

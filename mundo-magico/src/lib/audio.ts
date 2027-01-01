@@ -44,7 +44,8 @@ const tunes = {
 export function sfx(name: keyof typeof tunes) {
   if (!enabled || typeof AudioContext === 'undefined') return;
   ctx ??= new AudioContext();
-  void ctx.resume();
+  // Without an audio device the promise stays pending and Firefox rejects it on navigation.
+  ctx.resume().catch(() => {});
   for (const [freq, at] of tunes[name]) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();

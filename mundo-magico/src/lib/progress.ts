@@ -2,6 +2,8 @@ export interface GameProgress { unlocked: number; best: Record<string, number>; 
 export interface Progress { stars: number; games: Record<string, GameProgress> }
 
 export const LEVELS = 3;
+/** The retro platformer has three worlds of three levels; every other game has three levels. */
+export const levelsOf = (id: string) => (id === 'retro' ? 9 : LEVELS);
 export const emptyProgress = (): Progress => ({ stars: 0, games: {} });
 export const gameProgress = (p: Progress, id: string): GameProgress =>
   p.games[id] ?? { unlocked: 1, best: {}, plays: 0 };
@@ -15,7 +17,7 @@ export function complete(p: Progress, id: string, level: number, stars: number):
       ...p.games,
       [id]: {
         plays: g.plays + 1,
-        unlocked: Math.max(g.unlocked, Math.min(LEVELS, level + 1)),
+        unlocked: Math.max(g.unlocked, Math.min(levelsOf(id), level + 1)),
         best: { ...g.best, [level]: Math.max(g.best[level] ?? 0, stars) },
       },
     },

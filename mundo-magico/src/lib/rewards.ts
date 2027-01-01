@@ -3,7 +3,7 @@ import type { Rng } from './logic.ts';
 
 export interface Prize { id: string; kind: 'pegatina' | 'estrella' | 'insignia' | 'fondo'; name: string; art: string; hue?: number; bg?: string }
 
-const stickers = 'gato,perro,pez,oso,delfín,elefante,jirafa,koala,tortuga,conejo,mariposa,flor,arcoíris,corazón,luna,sol,helado,barco,xilófono,yoyó,zorro,vaca'
+const stickers = 'gato,perro,pez,oso,delfín,elefante,jirafa,koala,tortuga,conejo,mariposa,flor,arcoíris,corazón,luna,sol,helado,barco,xilófono,yoyó,zorro,vaca,uva,queso,pan,plátano,leche,wafle,casa,árbol'
   .split(',').map((art): Prize => ({ id: `p-${art}`, kind: 'pegatina', name: `Pegatina de ${art}`, art }));
 const stars = ([['rosa', 290], ['turquesa', 140], ['lavanda', 230], ['coral', 320], ['menta', 80], ['dorada', 0]] as const)
   .map(([name, hue]): Prize => ({ id: `s-${name}`, kind: 'estrella', name: `Estrella ${name}`, art: 'estrella', hue }));
