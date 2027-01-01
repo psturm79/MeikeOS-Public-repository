@@ -78,7 +78,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
 
 function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
   return (
-    <section className={welcome ? "friends-cinema friends-cinema-welcome" : "friends-cinema"} aria-label="Pipo, su amigo peludito, la jirafa, el gato, el koala y el elefante">
+    <section className={welcome ? "friends-cinema friends-cinema-welcome" : "friends-cinema"} aria-label="Pipo, la jirafa, el gato, el koala y el elefante">
       <div className="cinema-sky" aria-hidden="true"><i /><i /><i /><i /><span>✦</span><span>✧</span><span>✦</span></div>
       <div className="cinema-heading">
         <span className="cinema-kicker">UNA PANDILLA MUY ESPECIAL</span>
@@ -91,7 +91,6 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></div>
         <div className="cinema-character friend-koala"><div className="character-art"><Art id="koala" size={260} /></div><b>Koala</b></div>
         <div className="cinema-character friend-elephant"><div className="character-art"><Art id="elefante" size={260} /></div><b>Elefante</b></div>
-        <div className="cinema-character cinema-furry-friend"><div className="character-art"><img src="/assets/amigo-corazon-v1.webp" alt="Amigo peludito abrazando un corazón rojo" /></div><b>Amigo peludito</b></div>
       </div>
       <div className="cinema-confetti" aria-hidden="true">✦ ✧ ♥ ✧ ✦</div>
     </section>
@@ -158,9 +157,8 @@ function Home() {
         })}
       </nav>
       <footer>
-        <div className="footer-mascot" aria-label="Pipo y su amigo te mandan un abrazo">
-          <Pipo size={210} mood="cheer" />
-          <img className="friend" src="/assets/amigo-corazon-v1.webp" alt="Amigo peludito abrazando un corazón rojo" width={190} height={200} />
+        <div className="footer-mascot" aria-label="Pipo, el amigo peludito que abraza un corazón rojo">
+          <Pipo size={230} mood="cheer" />
         </div>
         <p>Aquí puedes equivocarte, volver a intentar y celebrar cada palabra nueva.</p>
         {confirm
