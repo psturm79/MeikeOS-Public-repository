@@ -51,15 +51,15 @@ export function sfx(name: keyof typeof tunes) {
   // Without an audio device the promise stays pending and Firefox rejects it on navigation.
   ctx.resume().catch(() => {});
   for (const [freq, at] of tunes[name]) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const t = ctx.currentTime + at;
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    const t = audioContext.currentTime + at;
     osc.type = 'triangle';
     osc.frequency.value = freq;
     gain.gain.setValueAtTime(0.0001, t);
     gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    osc.connect(gain).connect(ctx.destination);
+    osc.connect(gain).connect(audioContext.destination);
     osc.start(t);
     osc.stop(t + 0.25);
   }
@@ -67,37 +67,38 @@ export function sfx(name: keyof typeof tunes) {
   // A short, family-friendly applause burst layered over the victory fanfare.
   // It is generated locally with filtered noise, so it needs no remote audio asset.
   if (name === 'win') {
+    const audioContext = ctx;
     for (let i = 0; i < 22; i++) {
-      const length = Math.floor(ctx.sampleRate * 0.055);
-      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const length = Math.floor(audioContext.sampleRate * 0.055);
+      const buffer = audioContext.createBuffer(1, length, audioContext.sampleRate);
       const channel = buffer.getChannelData(0);
       for (let j = 0; j < length; j++) channel[j] = (Math.random() * 2 - 1) * (1 - j / length);
-      const clap = ctx.createBufferSource();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
-      const at = ctx.currentTime + 0.34 + i * 0.055;
+      const clap = audioContext.createBufferSource();
+      const filter = audioContext.createBiquadFilter();
+      const gain = audioContext.createGain();
+      const at = audioContext.currentTime + 0.34 + i * 0.055;
       clap.buffer = buffer;
       filter.type = 'highpass';
       filter.frequency.value = 850;
       gain.gain.setValueAtTime(0.0001, at);
       gain.gain.exponentialRampToValueAtTime(0.11, at + 0.004);
       gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.052);
-      clap.connect(filter).connect(gain).connect(ctx.destination);
+      clap.connect(filter).connect(gain).connect(audioContext.destination);
       clap.start(at);
       clap.stop(at + 0.056);
     }
     // Bright rising "woo!" tones add a playful crowd-cheer cue.
     [520, 660, 790].forEach((frequency, index) => {
-      const cheer = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const at = ctx.currentTime + 0.42 + index * 0.07;
+      const cheer = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const at = audioContext.currentTime + 0.42 + index * 0.07;
       cheer.type = 'sine';
       cheer.frequency.setValueAtTime(frequency, at);
       cheer.frequency.exponentialRampToValueAtTime(frequency * 1.35, at + 0.24);
       gain.gain.setValueAtTime(0.0001, at);
       gain.gain.exponentialRampToValueAtTime(0.035, at + 0.04);
       gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
-      cheer.connect(gain).connect(ctx.destination);
+      cheer.connect(gain).connect(audioContext.destination);
       cheer.start(at);
       cheer.stop(at + 0.3);
     });
