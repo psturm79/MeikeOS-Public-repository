@@ -24,15 +24,20 @@ export function App() {
   const [introStarted, setIntroStarted] = useState(false);
   const { background, sound } = useStore();
   const beginIntro = () => {
-    // The first deliberate tap is required by iOS Safari to unlock audible playback.
-    unlockAudio();
-    introMagicSfx();
-    if (sound) startAppAmbientMusic();
+    // Advance the welcome UI immediately. Audio is optional and must never
+    // prevent the intro from continuing on iOS Safari or in silent mode.
     setIntroStarted(true);
+    try {
+      unlockAudio();
+      introMagicSfx();
+      if (sound) startAppAmbientMusic();
+    } catch {
+      // Keep the visual welcome flow usable if Web Audio is unavailable.
+    }
   };
   const closeIntro = () => {
-    introFinishSfx();
     setShowIntro(false);
+    try { introFinishSfx(); } catch { /* Audio must not block navigation. */ }
   };
   useEffect(() => {
     if (!showIntro || !introStarted) return;
