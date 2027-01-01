@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { setSound, unlockAudio } from '../lib/audio.ts';
+import { setSound, startAppAmbientMusic, unlockAudio } from '../lib/audio.ts';
 import { pickPrize, spinsAvailable } from '../lib/rewards.ts';
 import { complete, emptyProgress, parseProgress, type Progress } from '../lib/progress.ts';
 
@@ -35,7 +35,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Store>(() => ({
     progress, sound,
     finish: (game, level, stars) => update((p) => complete(p, game, level, stars)),
-    toggleSound: () => { if (!sound) unlockAudio(); setSound(!sound); write('meikeSound', sound ? 'off' : 'on'); setOn(!sound); },
+    toggleSound: () => { if (!sound) { unlockAudio(); startAppAmbientMusic(); } setSound(!sound); write('meikeSound', sound ? 'off' : 'on'); setOn(!sound); },
     reset: () => {
       write('meikeStars', '0'); write('meikePrizes', '[]'); write('meikeBg', '');
       setPrizes([]); setBackground(''); update(emptyProgress);
