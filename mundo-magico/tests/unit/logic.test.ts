@@ -79,9 +79,11 @@ test('prizes: one spin per new level, never repeated, only for real levels', () 
   assert.equal(pickPrize(all.slice(1))!.id, all[0]);
 });
 
-test('videos: only direct YouTube Kids links are accepted', () => {
+test('videos: accepts standard YouTube and YouTube Kids watch links safely', () => {
   assert.equal(kidsVideoId('https://www.youtubekids.com/watch?v=abcdefghijk'), 'abcdefghijk');
-  for (const bad of ['https://www.youtube.com/watch?v=abcdefghijk', 'http://www.youtubekids.com/watch?v=abcdefghijk', 'https://www.youtubekids.com.evil.test/watch?v=abcdefghijk', 'https://www.youtubekids.com/search?v=abcdefghijk', 'javascript:alert(1)', 'https://www.youtubekids.com/watch?v=short']) {
+  assert.equal(kidsVideoId('https://www.youtube.com/watch?v=abcdefghijk'), 'abcdefghijk');
+  assert.equal(kidsVideoId('https://youtu.be/abcdefghijk'), 'abcdefghijk');
+  for (const bad of ['http://www.youtube.com/watch?v=abcdefghijk', 'https://www.youtubekids.com.evil.test/watch?v=abcdefghijk', 'https://www.youtube.com/search?v=abcdefghijk', 'javascript:alert(1)', 'https://www.youtubekids.com/watch?v=short']) {
     assert.equal(kidsVideoId(bad), null, bad);
   }
   assert.deepEqual(parseShelf('{"items":[{"id":"x","title":"y"}]}').items, []);
