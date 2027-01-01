@@ -459,10 +459,10 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 .mascot-friends-pipo,.mascot-friend{display:flex;flex-direction:column;align-items:center;justify-content:end;min-width:0;gap:2px;animation:friends-bob 3s ease-in-out infinite}
 .mascot-friend:nth-child(2){animation-delay:-.5s}.mascot-friend:nth-child(3){animation-delay:-1s}.mascot-friend:nth-child(4){animation-delay:-1.5s}.mascot-friend:nth-child(5){animation-delay:-2s}
 .mascot-friend span{font-size:11px;font-weight:900;color:#8e3975}
-.mascot-friends-pipo .pipo{width:clamp(48px,12vw,76px);height:auto}.mascot-friend .art{width:clamp(42px,11vw,66px);height:auto}
-.welcome-animal-friends{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(3px,2vw,15px);margin-top:-4px;animation:welcome-title-in .8s .45s both}
-.welcome-animal-friends .art{width:clamp(48px,14vw,76px);height:auto;filter:drop-shadow(0 5px 5px rgba(117,48,105,.13));animation:friends-bob 2.8s ease-in-out infinite}
+.mascot-friends-pipo .pipo{width:clamp(48px,12vw,76px);height:auto}.mascot-friend .art{width:clamp(48px,12vw,76px);height:auto}
+.welcome-animal-friends{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:clamp(3px,2vw,12px);width:min(100%,410px);margin-top:-4px;animation:welcome-title-in .8s .45s both}
+.welcome-animal-friends .art{width:clamp(80px,22vw,190px);height:auto;filter:drop-shadow(0 5px 5px rgba(117,48,105,.13));animation:friends-bob 2.8s ease-in-out infinite}
 .welcome-animal-friends .art:nth-child(2){animation-delay:-.6s}.welcome-animal-friends .art:nth-child(3){animation-delay:-1.2s}.welcome-animal-friends .art:nth-child(4){animation-delay:-1.8s}
 @keyframes friends-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
-@media(max-width:390px){.mascot-friends{gap:3px;padding:8px 5px}.mascot-friend span{font-size:9px}.mascot-friends-pipo .pipo{width:46px}.mascot-friend .art{width:40px}.welcome-animal-friends{gap:1px}}
+@media(max-width:390px){.mascot-friends{gap:3px;padding:8px 5px}.mascot-friend span{font-size:9px}.mascot-friends-pipo .pipo{width:46px}.mascot-friend .art{width:46px}.welcome-animal-friends{gap:1px}}
 @media(prefers-reduced-motion:reduce){.mascot-friends-pipo,.mascot-friend,.welcome-animal-friends .art{animation:none}}
