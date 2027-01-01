@@ -842,3 +842,23 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .space-star,.space-rocket,.space-satellite{animation:none!important}
   .space-rocket{left:42%;top:5%;opacity:1}
 }
+
+
+/* A soft crescent moon sits behind the rainbow on the left side. */
+.friends-cinema .cinema-moon{
+  position:absolute!important;z-index:0;left:5%;top:5%;
+  display:block;font-size:clamp(48px,8vw,92px);line-height:1;
+  opacity:.92;pointer-events:none;user-select:none;
+  filter:drop-shadow(0 0 12px rgba(255,244,170,.95)) drop-shadow(0 5px 8px rgba(119,91,167,.18));
+  animation:cinema-moon-glow 4.8s ease-in-out infinite;
+}
+@keyframes cinema-moon-glow{
+  0%,100%{transform:translateY(0) rotate(-8deg);filter:drop-shadow(0 0 9px rgba(255,244,170,.75))}
+  50%{transform:translateY(-7px) rotate(4deg);filter:drop-shadow(0 0 20px rgba(255,244,170,1))}
+}
+@media(max-width:650px){
+  .friends-cinema .cinema-moon{left:2%;top:1%;font-size:clamp(40px,11vw,62px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .friends-cinema .cinema-moon{animation:none!important}
+}
