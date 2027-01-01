@@ -47,7 +47,7 @@ function WelcomeIntro({ onClose }: { onClose: () => void }) {
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className="welcome-sparkles" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ '--sparkle': i } as React.CSSProperties}>✦</i>)}
+        {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
       <div className="welcome-glow" aria-hidden="true" />
       <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
