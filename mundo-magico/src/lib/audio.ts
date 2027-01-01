@@ -65,18 +65,37 @@ export function sfx(name: keyof typeof tunes) {
   if (!ctx) return;
   // Queue nodes while resume() is pending; suspended iOS contexts play them once unlocked.
   const audioContext = ctx;
-  for (const [freq, at] of tunes[name]) {
-    const osc = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-    const t = audioContext.currentTime + at;
-    osc.type = 'triangle';
-    osc.frequency.value = freq;
-    gain.gain.setValueAtTime(0.0001, t);
-    gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
-    gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    osc.connect(gain).connect(audioContext.destination);
-    osc.start(t);
-    osc.stop(t + 0.25);
+  if (name === 'spin') {
+    // A clearly audible sequence of wheel ticks that lasts through the whole spin.
+    const notes = [440, 554, 659, 784, 659, 554, 784, 988, 784, 659, 880, 1047, 880, 784, 988, 1175, 988, 784];
+    notes.forEach((freq, index) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const at = audioContext.currentTime + index * 0.135;
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, at);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.78, at + 0.095);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.075, at + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.11);
+      osc.connect(gain).connect(audioContext.destination);
+      osc.start(at);
+      osc.stop(at + 0.12);
+    });
+  } else {
+    for (const [freq, at] of tunes[name]) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const t = audioContext.currentTime + at;
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      osc.connect(gain).connect(audioContext.destination);
+      osc.start(t);
+      osc.stop(t + 0.25);
+    }
   }
 
   // A short, family-friendly applause burst layered over the victory fanfare.
