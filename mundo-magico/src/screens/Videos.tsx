@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Pipo } from '../art/Pipo.tsx';
-import { kidsVideoId, parseShelf, TOPICS, videoUrl, type Video, type VideoShelf } from '../lib/videos.ts';
+import { kidsVideoId, parseShelf, TOPICS, type Video, type VideoShelf } from '../lib/videos.ts';
 
 const KEY = 'meikeVideos';
 const load = () => { try { return parseShelf(localStorage.getItem(KEY)); } catch { return parseShelf(null); } };
