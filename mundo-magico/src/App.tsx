@@ -86,11 +86,11 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <small>Pipo y sus amigos te acompañan en cada aventura</small>
       </div>
       <div className="cinema-cast">
-        <div className="cinema-character friend-giraffe"><div className="character-art"><Art id="jirafa" size={190} /></div><b>Jirafa</b></div>
-        <div className="cinema-character friend-cat"><div className="character-art"><Art id="gato" size={190} /></div><b>Gato</b></div>
-        <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={230} mood="cheer" /></div><b>Pipo</b></div>
-        <div className="cinema-character friend-koala"><div className="character-art"><Art id="koala" size={190} /></div><b>Koala</b></div>
-        <div className="cinema-character friend-elephant"><div className="character-art"><Art id="elefante" size={190} /></div><b>Elefante</b></div>
+        <div className="cinema-character friend-giraffe"><div className="character-art"><Art id="jirafa" size={260} /></div><b>Jirafa</b></div>
+        <div className="cinema-character friend-cat"><div className="character-art"><Art id="gato" size={260} /></div><b>Gato</b></div>
+        <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></div>
+        <div className="cinema-character friend-koala"><div className="character-art"><Art id="koala" size={260} /></div><b>Koala</b></div>
+        <div className="cinema-character friend-elephant"><div className="character-art"><Art id="elefante" size={260} /></div><b>Elefante</b></div>
       </div>
       <div className="cinema-confetti" aria-hidden="true">✦ ✧ ♥ ✧ ✦</div>
     </section>
@@ -157,8 +157,9 @@ function Home() {
         })}
       </nav>
       <footer>
-        <div className="footer-mascot" aria-label="Tu amigo peludito te manda un abrazo">
-          <img className="friend" src="/assets/amigo-corazon-v1.webp" alt="Amigo peludito abrazando un corazón rojo" width={160} height={170} />
+        <div className="footer-mascot" aria-label="Pipo y su amigo te mandan un abrazo">
+          <Pipo size={210} mood="cheer" />
+          <img className="friend" src="/assets/amigo-corazon-v1.webp" alt="Amigo peludito abrazando un corazón rojo" width={190} height={200} />
         </div>
         <p>Aquí puedes equivocarte, volver a intentar y celebrar cada palabra nueva.</p>
         {confirm
