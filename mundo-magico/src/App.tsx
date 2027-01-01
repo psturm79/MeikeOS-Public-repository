@@ -136,7 +136,7 @@ function Home() {
           const state = Object.keys(best).length >= total ? 'done' : plays ? 'going' : 'new';
           return (
             <a key={g.id} className={`game-card ${g.tint} ${state}`} href={`#/${g.id}`} data-testid="game-card" data-state={state}
-              onPointerEnter={() => setHappy(true)} onPointerLeave={() => setHappy(false)} onFocus={() => setHappy(true)} onBlur={() => setHappy(false)} onClick={() => sfx('tap')}>
+              onClick={() => sfx('tap')}>
               {stars > 0 && <span className="badge">★ {stars}<span className="sr-only"> estrellas</span></span>}
               <span className="tile-art"><Art id={g.art} size={96} /></span>
               <h3>{g.title}</h3>
