@@ -247,8 +247,10 @@ export function startAdventureMusic() {
     if (enabled && audioContext.state === 'running') playNote();
   }).catch(() => {});
   adventureTimer = setInterval(playNote, 650);
-  return () => {
-    if (adventureTimer) clearInterval(adventureTimer);
-    adventureTimer = undefined;
-  };
+  return stopAdventureMusic;
+}
+
+export function stopAdventureMusic() {
+  if (adventureTimer) clearInterval(adventureTimer);
+  adventureTimer = undefined;
 }
