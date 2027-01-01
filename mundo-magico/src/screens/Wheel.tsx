@@ -58,7 +58,7 @@ export function Wheel() {
       const correction = (targetAngle - currentAngle + 360) % 360;
       return current + 5 * 360 + correction;
     });
-    later(show, 2600);
+    later(show, 2700);
   };
 
   return (
