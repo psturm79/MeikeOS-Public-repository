@@ -50,6 +50,18 @@ test('wheel: supported phones receive vibration pulses during the spin', async (
   expect(calls.some((pattern) => Array.isArray(pattern) && pattern.length > 10)).toBe(true);
 });
 
+test('wheel: iPhone Safari fallback works without physical vibration API', async ({ page }) => {
+  await seed(page, { meikeProgress: oneLevel });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'vibrate', { configurable: true, value: undefined });
+  });
+  await page.goto('/#/ruleta');
+  await page.getByRole('button', { name: 'Girar la ruleta' }).click();
+  await expect(page.getByTestId('haptics-status')).toContainText('iPhone');
+  await expect(page.getByTestId('wheel-box')).toHaveClass(/spinning/);
+  await expect(page.getByTestId('won')).toBeVisible({ timeout: 5000 });
+});
+
 test('wheel: keyboard and no-animation alternative', async ({ page }) => {
   await seed(page, { meikeProgress: oneLevel });
   await page.goto('/#/ruleta');
