@@ -17,7 +17,10 @@ export function unlockAudio() {
 
 export const setSound = (on: boolean) => {
   enabled = on;
-  if (!on) window.speechSynthesis?.cancel();
+  if (!on) {
+    window.speechSynthesis?.cancel();
+    stopAppAmbientMusic();
+  }
 };
 
 export const canSpeak = () => !!window.speechSynthesis && typeof SpeechSynthesisUtterance === 'function';
