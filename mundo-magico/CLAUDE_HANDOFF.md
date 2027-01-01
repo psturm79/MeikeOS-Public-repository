@@ -160,3 +160,29 @@ Start by auditing the repository and current app. Report:
 - whether the proposed React + TypeScript + Vite migration can preserve the existing Pages project and domain.
 
 Do not start a broad rewrite until this audit and migration plan are complete.
+
+
+---
+
+## Owner-approved scope extension — 1 January 2027
+
+This addendum supersedes the earlier 12-game scope above. The current catalogue is being extended to **18 games**. Preserve all earlier working games and the canonical Pipo mascot.
+
+### Game 16 — La grúa de letras de Pipo
+A pink 3D-style mechanical claw machine with Pipo's face, animated colours, and letter collection to build Spanish words.
+
+### Game 17 — Dardos mágicos 3D
+A dimensional/neon dart arena. The player launches darts at letter choices in order to complete Spanish words. Include three difficulty levels, gentle corrective feedback, touch-friendly controls, original synthesized dart/impact sounds, and a full-viewport victory celebration.
+
+### Game 18 — Space Invaders: Oraciones galácticas
+A child-friendly space-invaders-inspired game. The player shoots alien ships carrying words in the correct order to build complete Spanish sentences. Include three difficulty levels, laser/impact sounds, a responsive playfield, and a full-viewport victory celebration.
+
+### Celebration and audio requirements
+- Fireworks and confetti must render in a fixed, viewport-level overlay, not be clipped by the game frame or card.
+- Include layered bursts across the viewport, a large victory message, and responsive scaling.
+- Use locally synthesized Web Audio effects; no remote audio dependencies and no autoplay before a user gesture.
+- Respect reduced-motion settings. Sound remains subject to the app's global sound toggle.
+- Validate that the overlay can extend beyond the game component bounds and does not block interaction because it is pointer-events:none.
+
+### Safety and release gates
+Continue working only on `claude/mundo-magico-review`. Do not merge, change `main`, deploy production, or bypass Semgrep Guardian. The two new games and their tests are not considered complete until lint, typecheck, unit tests, build, and Playwright E2E pass in GitHub Actions.
