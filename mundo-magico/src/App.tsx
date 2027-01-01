@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Art } from './art/Art.tsx';
 import { Pipo } from './art/Pipo.tsx';
 import { useStore } from './components/store.tsx';
@@ -12,13 +12,15 @@ import { Wheel } from './screens/Wheel.tsx';
 
 const route = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
 
+// Re-reads the route after subscribing, so a change during the first paint is never lost.
+const onRoute = (notify: () => void) => {
+  window.addEventListener('hashchange', notify);
+  return () => window.removeEventListener('hashchange', notify);
+};
+
 export function App() {
-  const [id, setId] = useState(route);
-  useEffect(() => {
-    const change = () => { setId(route()); window.scrollTo(0, 0); window.speechSynthesis?.cancel(); };
-    window.addEventListener('hashchange', change);
-    return () => window.removeEventListener('hashchange', change);
-  }, []);
+  const id = useSyncExternalStore(onRoute, route);
+  useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
   const game = GAMES.find((x) => x.id === id);
   const { background } = useStore();
   useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
