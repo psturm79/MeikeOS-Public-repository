@@ -695,3 +695,12 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
  .footer-mascot>.pipo,footer .friend{width:clamp(138px,42vw,185px)!important}
 }
 @media(prefers-reduced-motion:reduce){.cinema-character,.footer-mascot>.pipo,footer .friend{animation:none!important}}
+
+/* The exact furry heart-hugging footer friend also appears in the welcome animation. */
+.cinema-furry-friend .character-art>img{display:block;width:100%;height:100%;max-width:280px;object-fit:contain;filter:drop-shadow(0 13px 10px rgba(80,40,75,.14))}
+.cinema-furry-friend{animation-delay:-1.1s!important}
+@media(max-width:650px){
+ .cinema-cast{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ .cinema-furry-friend .character-art{height:clamp(145px,36vw,190px)!important}
+ .friends-cinema-welcome .cinema-furry-friend .character-art{height:clamp(135px,33vw,170px)!important}
+}
