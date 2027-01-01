@@ -13,6 +13,7 @@ import { Quiz } from './Quiz.tsx';
 import { Sentences } from './Sentences.tsx';
 import { Sort } from './Sort.tsx';
 import { Verbs } from './Verbs.tsx';
+import { WordTetris } from './WordTetris.tsx';
 
 export interface Game { id: string; title: string; goal: string; art: string; tint: string; Play: ComponentType<GameProps> }
 const g = (id: string, title: string, goal: string, art: string, tint: string, Play: Game['Play']): Game => ({ id, title, goal, art, tint, Play });
@@ -31,4 +32,5 @@ export const GAMES: Game[] = [
   g('clasifica', 'Clasifica y descubre', 'Pon cada cosa en su cesta', 'cestas', 'blush', Sort),
   g('detectives', 'Detectives de lectura', 'Lee, ordena y resuelve', 'lupa', 'lila', Detective),
   g('retro', 'Pipo: La aventura retro', 'Salta y reúne letras', 'saltar', 'pink', Retro),
+  g('tetris-palabras', 'Tetris de palabras', 'Encaja letras y construye palabras', 'bloques', 'berry', WordTetris),
 ];
