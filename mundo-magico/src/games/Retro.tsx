@@ -20,6 +20,7 @@ export function Retro({ level, onDone }: GameProps) {
   const [note, tell] = useNote(map.hint);
   const input = useRef(none());
   const stage = useRef<HTMLDivElement>(null);
+  const stopMusic = useRef<(() => void) | null>(null);
   const done = useRef(onDone);
   useEffect(() => { done.current = onDone; }, [onDone]);
 
@@ -43,7 +44,6 @@ export function Retro({ level, onDone }: GameProps) {
 
   useEffect(() => {
     if (mode !== 'play') return;
-    const stopMusic = startRetroMusic();
     let frame = 0, last = performance.now(), pending = 0;
     const tick = (now: number) => {
       // Slow devices play a little slower instead of skipping over obstacles.
@@ -54,7 +54,7 @@ export function Retro({ level, onDone }: GameProps) {
       if (!state.won) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-    return () => { cancelAnimationFrame(frame); stopMusic(); };
+    return () => { cancelAnimationFrame(frame); stopMusic.current?.(); stopMusic.current = null; };
   }, [mode, map, state, react]);
 
   useEffect(() => {
@@ -83,6 +83,8 @@ export function Retro({ level, onDone }: GameProps) {
 
   const play = () => {
     input.current = none();
+    stopMusic.current?.();
+    stopMusic.current = startRetroMusic();
     setMode('play');
     stage.current?.focus({ preventScroll: true });
     // Keep the game and its buttons on screen: nine level buttons push them below the fold.
