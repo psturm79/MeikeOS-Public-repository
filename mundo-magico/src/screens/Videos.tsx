@@ -30,14 +30,14 @@ export function Videos() {
               </div>
               <div className="video-frame">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?rel=0&playsinline=1`}
+                  src={`https://www.youtube.com/embed/${activeVideo.id}?playsinline=1&rel=0`}
                   title={`Vídeo: ${activeVideo.title}`}
                   allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
                   referrerPolicy="strict-origin-when-cross-origin"
                   allowFullScreen
                 />
               </div>
-              <p className="video-note">El vídeo se reproduce dentro de Mundo Mágico. Algunos vídeos pueden tener la reproducción integrada desactivada por su autor.</p>
+              <p className="video-note">Si el reproductor integrado no carga en tu navegador, puedes abrir este mismo vídeo directamente en YouTube.</p>\n              <a className="btn small" href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noreferrer">▶ Abrir vídeo en YouTube</a>
             </section>
           ) : shelf.items.map((v) => (
             <button type="button" key={v.id} className="option video video-choice" onClick={() => setActiveVideo(v)}>
