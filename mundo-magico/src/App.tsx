@@ -51,6 +51,7 @@ export function App() {
     <div className="app">
       {showIntro && <WelcomeIntro started={introStarted} onStart={beginIntro} onClose={closeIntro} />}
       <TopBar />
+      <MascotFriends />
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />
           : id === 'videos' ? <Videos />
@@ -67,12 +68,27 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
       <div className="welcome-glow" aria-hidden="true" />
-      <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
+      <div className="welcome-pipo"><Pipo size={150} mood="cheer" /></div>
+      <div className="welcome-animal-friends" aria-label="Pipo con sus amigos: la jirafa, el gato, el koala y el elefante">
+        <Art id="jirafa" size={76} /><Art id="gato" size={76} /><Art id="koala" size={76} /><Art id="elefante" size={76} />
+      </div>
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
       {!started ? <button type="button" className="btn primary welcome-start" onClick={onStart}>🎵 ¡Comenzar la magia!</button> : <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>}
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
+  );
+}
+
+function MascotFriends() {
+  return (
+    <aside className="mascot-friends" aria-label="Pipo y sus amigos animales">
+      <div className="mascot-friends-pipo"><Pipo size={76} mood="happy" /></div>
+      <div className="mascot-friend"><Art id="jirafa" size={66} /><span>Jirafa</span></div>
+      <div className="mascot-friend"><Art id="gato" size={66} /><span>Gato</span></div>
+      <div className="mascot-friend"><Art id="koala" size={66} /><span>Koala</span></div>
+      <div className="mascot-friend"><Art id="elefante" size={66} /><span>Elefante</span></div>
+    </aside>
   );
 }
 
@@ -97,7 +113,6 @@ function Home() {
   return (
     <main>
       <section className="hero">
-        <Pipo size={170} mood={happy ? 'cheer' : 'happy'} />
         <div>
           <h1>¡Hola, Meike!</h1>
           <p>Soy Pipo. ¿Qué quieres descubrir hoy?</p>
