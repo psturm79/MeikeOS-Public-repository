@@ -183,3 +183,15 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 .retro-pause{align-self:center}
 @media(max-width:420px){.wheel-box{width:min(86vw,340px)}.wheel-animal{width:50px;height:50px;margin:0}.wheel-animal .art{width:40px;height:40px}.wheel-hub{width:60px;height:60px;margin:-30px}.retro-stage{aspect-ratio:4/3;min-height:240px}.retro-stats{grid-template-columns:1fr;gap:7px}.retro-worldline{justify-content:space-between}}
 @media(prefers-reduced-motion:reduce){.wheel,.retro-progress span{transition:none}}
+
+/* Retro world scenery: layered mountains, drifting clouds and flying birds. */
+.retro-scenery{pointer-events:none}
+.retro-mountains-back{animation:retro-mountain-drift 26s ease-in-out infinite alternate}
+.retro-mountains-front{animation:retro-mountain-drift 18s ease-in-out infinite alternate-reverse}
+.retro-cloud{animation:retro-cloud-drift 24s linear infinite}
+.retro-cloud.cloud-two{animation-duration:32s;animation-direction:reverse}
+.retro-birds{animation:retro-birds-flight 5s ease-in-out infinite}
+@keyframes retro-mountain-drift{from{transform:translateX(-.12px)}to{transform:translateX(.18px)}}
+@keyframes retro-cloud-drift{from{translate:-.35px 0}to{translate:.5px 0}}
+@keyframes retro-birds-flight{0%,100%{translate:0 0}50%{translate:-.25px -.18px}}
+@media(prefers-reduced-motion:reduce){.retro-mountains-back,.retro-mountains-front,.retro-cloud,.retro-birds{animation:none}}
