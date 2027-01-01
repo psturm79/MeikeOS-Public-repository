@@ -70,3 +70,20 @@ test('Pipo crane: move the claw, collect letters in order and finish words', asy
   }
   await expect(finish(page)).toBeVisible();
 });
+
+test('dart victory fireworks cover the viewport outside the game frame', async ({ page }) => {
+  await page.goto('/#/dardos-letras');
+  const solve = play['dardos-letras']!;
+  const solving = solve(page);
+  const overlay = page.getByTestId('fireworks');
+  await expect(overlay).toBeVisible({ timeout: 15000 });
+  const bounds = await overlay.boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(bounds).not.toBeNull();
+  expect(bounds!.x).toBe(0);
+  expect(bounds!.y).toBe(0);
+  expect(bounds!.width).toBeGreaterThanOrEqual(viewport.width);
+  expect(bounds!.height).toBeGreaterThanOrEqual(viewport.height);
+  await solving;
+  await expect(finish(page)).toBeVisible();
+});
