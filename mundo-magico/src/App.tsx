@@ -36,14 +36,10 @@ export function App() {
   };
   useEffect(() => {
     if (!showIntro || !introStarted) return;
-    const timer = window.setTimeout(closeIntro, 4800);
+    const timer = window.setTimeout(() => { introFinishSfx(); setShowIntro(false); }, 4800);
     return () => window.clearTimeout(timer);
   }, [showIntro, introStarted]);
-  useEffect(() => {
-    if (!sound) stopAppAmbientMusic();
-    else if (introStarted) startAppAmbientMusic();
-  }, [sound, introStarted]);
-  useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
+   useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
   const game = GAMES.find((x) => x.id === id);
   useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
   return (
