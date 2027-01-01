@@ -744,3 +744,46 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @media(prefers-reduced-motion:reduce){
   .cinema-rainbow,.cinema-rainbow path{animation:none!important;opacity:.72;stroke-dashoffset:0}
 }
+
+
+/* Pipo stands above a five-animal friends row, including the new puppy. */
+.cinema-pipo-stage{
+  position:relative!important;z-index:2!important;
+  display:flex!important;justify-content:center!important;align-items:flex-end!important;
+  width:100%!important;margin:0 auto -4px!important;
+}
+.cinema-pipo-stage .cinema-pipo{
+  flex:0 1 320px!important;width:min(34%,320px)!important;max-width:320px!important;
+}
+.cinema-pipo-stage .cinema-pipo .character-art{
+  height:clamp(190px,25vw,285px)!important;
+}
+.cinema-animal-row{
+  position:relative!important;z-index:1!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:end!important;justify-items:center!important;
+  gap:clamp(2px,1.5vw,16px)!important;width:min(100%,1040px)!important;
+  margin:0 auto!important;
+}
+.cinema-animal-row .cinema-character{width:100%!important;max-width:220px!important}
+.cinema-animal-row .character-art{height:clamp(145px,19vw,220px)!important}
+.cinema-animal-row .friend-dog{animation:cinema-puppy 3.6s ease-in-out infinite!important;animation-delay:-1.8s!important}
+@keyframes cinema-puppy{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  35%{transform:translateY(-13px) rotate(3deg)}
+  55%{transform:translateY(-7px) rotate(-3deg)}
+  75%{transform:translateY(-17px) rotate(2deg)}
+}
+@media(max-width:650px){
+  .cinema-pipo-stage{margin:0 auto -2px!important}
+  .cinema-pipo-stage .cinema-pipo{width:min(68%,250px)!important;flex:0 1 250px!important}
+  .cinema-pipo-stage .cinema-pipo .character-art{height:clamp(165px,43vw,215px)!important}
+  .cinema-animal-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:0!important}
+  .cinema-animal-row .cinema-character{max-width:none!important}
+  .cinema-animal-row .character-art{height:clamp(88px,23vw,135px)!important}
+  .cinema-animal-row .character-art>.art{max-width:none!important}
+  .friends-cinema-welcome .cinema-animal-row .character-art{height:clamp(92px,19vw,125px)!important}
+}
+@media(max-width:390px){
+  .cinema-animal-row .character-art{height:clamp(78px,21vw,105px)!important}
+}
