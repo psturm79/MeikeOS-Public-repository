@@ -31,10 +31,10 @@ export function Videos() {
               </div>
               <div className="video-frame">
                 <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${activeVideo.id}?playsinline=1&rel=0`}
+                  src={`https://www.youtube.com/embed/${activeVideo.id}?playsinline=1&rel=0&modestbranding=1`}
                   title={`Vídeo: ${activeVideo.title}`}
                   allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
+                  referrerPolicy="origin"
                   allowFullScreen
                 />
               </div>
