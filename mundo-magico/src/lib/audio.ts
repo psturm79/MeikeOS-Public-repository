@@ -394,65 +394,102 @@ export function introFinishSfx() {
   else void audioContext.resume().then(play).catch(() => {});
 }
 
-const ambientMelody = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33,440,523.25,659.25,587.33,523.25,440,392,440];
-const ambientBass = [130.81,130.81,164.81,164.81,146.83,146.83,174.61,174.61,130.81,130.81,146.83,146.83,164.81,164.81,146.83,146.83];
+type AmbientTrack = { name: string; melody: number[]; bass: number[]; lead: OscillatorType; tempo: number; sparkleEvery: number };
+const ambientTracks: AmbientTrack[] = [
+  {
+    name: 'Bosque de caramelos',
+    melody: [523,659,784,880,784,659,587,698,880,1047,880,698,659,784,988,1175,988,784,659,587,523,659,784,988,880,784,659,523,587,659,784,659],
+    bass: [131,147,165,196,175,147,131,110], lead: 'triangle', tempo: 245, sparkleEvery: 3,
+  },
+  {
+    name: 'Viaje entre las estrellas',
+    melody: [392,523,659,784,988,784,659,523,440,587,740,880,1175,880,740,587,494,659,784,988,1319,988,784,659,523,659,784,1047,1319,1047,784,659],
+    bass: [98,110,131,147,165,147,131,110], lead: 'sine', tempo: 225, sparkleEvery: 2,
+  },
+  {
+    name: 'Cascada de burbujas',
+    melody: [784,698,659,523,587,659,784,880,1047,880,784,659,698,784,988,880,784,698,659,587,523,587,698,784,880,784,698,659,587,523,587,659],
+    bass: [131,165,147,196,175,165,147,131], lead: 'sine', tempo: 285, sparkleEvery: 2,
+  },
+  {
+    name: 'Carnaval de Pipo',
+    melody: [659,784,880,1047,988,880,784,659,784,988,1175,1319,1175,988,880,784,698,880,1047,1175,1047,880,698,659,784,988,880,784,659,587,659,784],
+    bass: [165,196,220,196,175,220,196,165], lead: 'triangle', tempo: 205, sparkleEvery: 4,
+  },
+];
 let ambientTimer: ReturnType<typeof setInterval> | undefined;
 let ambientIndex = 0;
+let ambientTrackIndex = 0;
+let ambientTrackBeat = 0;
+let ambientOrder = [0, 1, 2, 3];
 
-/** Soft, original chiptune soundtrack for the whole app: warm melody, gentle bass and arpeggio. */
+/** Four original, imaginative chiptune themes take turns as the app's background soundtrack. */
 export function startAppAmbientMusic() {
   if (!enabled || typeof AudioContext === 'undefined') return;
   unlockAudio();
   if (!ctx) return;
   const audioContext = ctx;
-  // Always restart the loop after an unlock gesture; an earlier autoplay attempt
-  // may have created a timer while Safari still kept the AudioContext suspended.
   if (ambientTimer) clearInterval(ambientTimer);
   ambientTimer = undefined;
   ambientIndex = 0;
+  ambientTrackBeat = 0;
+  ambientOrder = [0, 1, 2, 3];
+  // Rotate the starting theme on each fresh session so the same song is not always first.
+  const shift = Math.floor(Math.random() * ambientOrder.length);
+  ambientOrder = [...ambientOrder.slice(shift), ...ambientOrder.slice(0, shift)];
   const play = () => {
     if (!enabled || audioContext.state !== 'running') return;
+    const track = ambientTracks[ambientOrder[ambientTrackIndex]!]!;
     const now = audioContext.currentTime;
-    const note = ambientMelody[ambientIndex % ambientMelody.length]!;
-    const bassFreq = ambientBass[Math.floor(ambientIndex / 2) % ambientBass.length]!;
+    const note = track.melody[ambientIndex % track.melody.length]!;
+    const bassFreq = track.bass[Math.floor(ambientIndex / 2) % track.bass.length]!;
     const lead = audioContext.createOscillator();
     const leadGain = audioContext.createGain();
-    lead.type = 'triangle';
+    lead.type = track.lead;
     lead.frequency.setValueAtTime(note, now);
     leadGain.gain.setValueAtTime(0.0001, now);
-    leadGain.gain.linearRampToValueAtTime(0.018, now + 0.025);
-    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.31);
+    leadGain.gain.linearRampToValueAtTime(0.022, now + 0.025);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
     lead.connect(leadGain).connect(audioContext.destination);
-    lead.start(now); lead.stop(now + 0.33);
+    lead.start(now); lead.stop(now + 0.31);
 
     if (ambientIndex % 2 === 0) {
       const bass = audioContext.createOscillator();
       const bassGain = audioContext.createGain();
-      bass.type = 'sine';
+      bass.type = 'triangle';
       bass.frequency.setValueAtTime(bassFreq, now);
       bassGain.gain.setValueAtTime(0.0001, now);
-      bassGain.gain.linearRampToValueAtTime(0.028, now + 0.035);
-      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      bassGain.gain.linearRampToValueAtTime(0.025, now + 0.035);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
       bass.connect(bassGain).connect(audioContext.destination);
-      bass.start(now); bass.stop(now + 0.44);
+      bass.start(now); bass.stop(now + 0.42);
     }
 
-    if (ambientIndex % 4 === 0) {
+    if (ambientIndex % track.sparkleEvery === 0) {
       const sparkle = audioContext.createOscillator();
       const sparkleGain = audioContext.createGain();
       sparkle.type = 'sine';
-      sparkle.frequency.setValueAtTime(note * 2, now + 0.04);
-      sparkleGain.gain.setValueAtTime(0.0001, now + 0.04);
-      sparkleGain.gain.linearRampToValueAtTime(0.009, now + 0.07);
-      sparkleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      sparkle.frequency.setValueAtTime(note * 2, now + 0.035);
+      sparkleGain.gain.setValueAtTime(0.0001, now + 0.035);
+      sparkleGain.gain.linearRampToValueAtTime(0.008, now + 0.065);
+      sparkleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
       sparkle.connect(sparkleGain).connect(audioContext.destination);
-      sparkle.start(now + 0.04); sparkle.stop(now + 0.25);
+      sparkle.start(now + 0.035); sparkle.stop(now + 0.24);
     }
+
     ambientIndex++;
+    ambientTrackBeat++;
+    // Let each theme play for two complete melodic passes before a smooth hand-off.
+    if (ambientTrackBeat >= track.melody.length * 2) {
+      ambientTrackBeat = 0;
+      ambientTrackIndex = (ambientTrackIndex + 1) % ambientOrder.length;
+      ambientIndex = 0;
+    }
   };
   if (audioContext.state === 'running') play();
   else void audioContext.resume().then(() => { if (enabled && audioContext.state === 'running') play(); }).catch(() => {});
-  ambientTimer = setInterval(play, 260);
+  const firstTrack = ambientTracks[ambientOrder[ambientTrackIndex]!]!;
+  ambientTimer = setInterval(play, firstTrack.tempo);
 }
 
 export function stopAppAmbientMusic() {
