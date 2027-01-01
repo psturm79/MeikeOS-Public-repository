@@ -44,7 +44,6 @@ test('videos: standard YouTube links, warning before leaving, can be hidden', as
   await page.getByLabel('Título').fill('Vídeo de prueba');
   await page.getByLabel('Enlace de YouTube').fill('https://youtu.be/abcdefghijk');
   await page.getByRole('button', { name: 'Aprobar vídeo' }).click();
-  await page.getByRole('button', { name: 'Aprobar vídeo' }).click();
   await page.goto('/#/videos');
   await page.getByRole('button', { name: /Vídeo de prueba/ }).click();
   await expect(page.getByRole('alertdialog')).toContainText('Vas a salir');
