@@ -147,7 +147,7 @@ test.describe('service worker', () => {
     expect(cached.some((p) => /^\/assets\/.+\.js$/.test(p))).toBe(true);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByTestId('game-card')).toHaveCount(13);
+    await expect(page.getByTestId('game-card')).toHaveCount(14);
     expect(await page.evaluate(() => fetch('/not-cached.txt?x').then(() => 'ok', () => 'failed'))).toBe('failed');
     await context.setOffline(false);
     await page.reload();
