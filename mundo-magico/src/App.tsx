@@ -85,6 +85,14 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <strong>¡La magia empieza juntos!</strong>
         <small>Pipo y sus amigos te acompañan en cada aventura</small>
       </div>
+      <div className="cinema-space-decor" aria-hidden="true">
+        <span className="space-star space-star-one">✦</span>
+        <span className="space-star space-star-two">✧</span>
+        <span className="space-star space-star-three">✦</span>
+        <span className="space-star space-star-four">✧</span>
+        <span className="space-rocket">🚀</span>
+        <span className="space-satellite">🛰️</span>
+      </div>
       <svg className="cinema-rainbow" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true">
         <path d="M 22 230 C 100 -5 400 -5 478 230" />
         <path d="M 34 230 C 108 12 392 12 466 230" />
