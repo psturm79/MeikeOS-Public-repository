@@ -213,3 +213,12 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 .adult-dialog{width:min(100%,440px);max-height:90vh;overflow:auto;background:#fff;border:3px solid var(--pink);border-radius:24px;padding:22px;box-shadow:0 12px 36px rgba(35,12,40,.25)}
 .adult-dialog h2{margin:0 0 10px;font-size:clamp(20px,5vw,26px)}
 .adult-dialog .row{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px}
+
+.word-tetris-prompt{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:14px;text-align:left;background:linear-gradient(135deg,#fff,#f1ddff)}
+.word-tetris-prompt h2{font-size:clamp(22px,6vw,32px);letter-spacing:.12em;color:var(--pink)}
+.word-tetris-prompt p{margin:5px 0;color:var(--muted)}
+.word-tetris-board{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;width:min(100%,390px);padding:10px;border:3px solid #fff;border-radius:20px;background:linear-gradient(145deg,#583879,#291b4b);box-shadow:var(--shadow)}
+.word-tetris-cell{display:grid;place-items:center;aspect-ratio:1;min-width:0;border-radius:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:clamp(13px,4vw,24px);font-weight:1000}
+.word-tetris-cell.active{background:#ffd54a;border:2px solid #fff;color:#45183f;box-shadow:0 0 0 2px #d81b7f}
+.word-tetris-cell.filled{background:#ff8cc9;border:2px solid #fff;color:#45183f}
+.word-tetris-controls{width:100%}
