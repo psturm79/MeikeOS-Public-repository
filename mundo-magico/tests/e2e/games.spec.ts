@@ -1,9 +1,9 @@
 import { expect } from 'playwright/test';
 import { finish, play, test } from './helpers.ts';
 
-test('home shows fifteen games with real pictures and no sideways scroll', async ({ page }) => {
+test('home shows sixteen games with real pictures and no sideways scroll', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('game-card')).toHaveCount(15);
+  await expect(page.getByTestId('game-card')).toHaveCount(16);
   const empty = await page.locator('svg.art').evaluateAll((els) => els.filter((e) => !e.childElementCount || e.getBoundingClientRect().width < 10).length);
   expect(empty).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -20,7 +20,7 @@ for (const [id, solve] of Object.entries(play)) {
     await expect(finish(page)).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.getByRole('link', { name: '← Juegos' }).click();
-    await expect(page.getByTestId('game-card')).toHaveCount(15);
+    await expect(page.getByTestId('game-card')).toHaveCount(16);
   });
 }
 
@@ -51,5 +51,22 @@ test('supermarket: collect the shopping list, answer cashier and pay', async ({ 
   await page.getByRole('button', { name: 'Continuar al pago' }).click();
   await page.getByRole('button', { name: 'Con tarjeta' }).click();
   await page.getByRole('button', { name: 'Recoger mis estrellas' }).click();
+  await expect(finish(page)).toBeVisible();
+});
+
+test('Pipo crane: move the claw, collect letters in order and finish words', async ({ page }) => {
+  await page.goto('/#/grua-pipo');
+  await expect(page.getByLabel('Máquina grúa 3D rosa de Pipo')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Pipo, tu guía' })).toBeVisible();
+  // Select the correct next letter directly, then use the crane grab control.
+  for (const word of ['SOL', 'GATO', 'LUNA']) {
+    for (const letter of word) {
+      const candidates = page.locator('.crane-letter').filter({ hasText: new RegExp('^' + letter + '$') });
+      await candidates.first().click();
+      await page.getByRole('button', { name: '¡Agarrar letra!' }).click();
+      await page.waitForTimeout(620);
+    }
+    if (word !== 'LUNA') await page.waitForTimeout(950);
+  }
   await expect(finish(page)).toBeVisible();
 });
