@@ -52,3 +52,12 @@ Rollback: panel de Cloudflare → Deployments → `16c6d669` → *Rollback to th
 
 ## Licencia
 Código, ilustraciones (incluidas las imágenes de `public/assets/`) y sonidos originales de este proyecto, bajo la licencia MIT del repositorio. React: MIT.
+
+
+## Catálogo ampliado — juegos 17 y 18
+
+- **Dardos mágicos 3D:** lanza dardos a las letras en el orden correcto para completar palabras, con diana tridimensional, controles táctiles y efectos arcade.
+- **Space Invaders: Oraciones galácticas:** dispara a naves invasoras que transportan palabras y ordénalas para construir oraciones completas.
+- **Celebración mágica:** fuegos artificiales y confeti a pantalla completa, por encima de los límites del marco del juego, con efectos de audio sintetizados localmente.
+
+Ambos juegos incluyen tres niveles de dificultad. La implementación está en la rama `claude/mundo-magico-review`; su estado de calidad depende de los resultados de CI y E2E del commit actual.
