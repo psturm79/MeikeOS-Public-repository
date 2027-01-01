@@ -23,7 +23,6 @@ export function Supermarket({ level, onDone }: GameProps) {
   const [basket, setBasket] = useState<string[]>([]);
   const [stage, setStage] = useState<'shop' | 'cashier' | 'payment' | 'done'>('shop');
   const [answer, setAnswer] = useState<number | null>(null);
-  const [paid, setPaid] = useState(false);
   const [note, tell] = useNote('¡Bienvenida al supermercado! Busca los siete productos de tu lista.');
   const total = required.reduce((sum, p) => sum + p.price, 0);
   const currentQuestion = CASHIER_QUESTIONS[(level - 1) % CASHIER_QUESTIONS.length]!;
@@ -44,7 +43,7 @@ export function Supermarket({ level, onDone }: GameProps) {
     if (i === currentQuestion.answer) { sfx('good'); say('¡Correcto!'); tell('¡Muy bien! La cajera está contenta.', 'good'); }
     else { sfx('bump'); tell(currentQuestion.hint, 'try'); }
   };
-  const pay = () => { setPaid(true); setStage('done'); sfx('win'); say('¡Compra pagada! ¡Excelente trabajo!'); };
+  const pay = () => { setStage('done'); sfx('win'); say('¡Compra pagada! ¡Excelente trabajo!'); };
   return <div className="stack market-game">
     <div className="market-hud"><span>🛒 Lista de la compra</span><strong>{basket.length} / {required.length}</strong><div className="market-progress"><span style={{ width: `${basket.length / required.length * 100}%` }} /></div></div>
     {stage === 'shop' && <>

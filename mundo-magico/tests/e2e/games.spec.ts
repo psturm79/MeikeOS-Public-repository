@@ -57,7 +57,7 @@ test('supermarket: collect the shopping list, answer cashier and pay', async ({ 
 test('Pipo crane: move the claw, collect letters in order and finish words', async ({ page }) => {
   await page.goto('/#/grua-pipo');
   await expect(page.getByLabel('Máquina grúa 3D rosa de Pipo')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Pipo, tu guía' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Pipo, tu guía' }).first()).toBeVisible();
   // Select the correct next letter directly, then use the crane grab control.
   for (const word of ['SOL', 'GATO', 'LUNA']) {
     for (const letter of word) {

@@ -28,7 +28,8 @@ export function Retro({ level, onDone }: GameProps) {
     if (event === 'jump') return sfx('jump');
     if (event === 'star' || event === 'block') return sfx('coin');
     if (event === 'secret') { sfx('coin'); return tell('¡Un bloque secreto!', 'good'); }
-    if (event === 'oops' || event === 'laugh') { sfx('bump'); return tell('¡Uy! Volvemos a la bandera. Inténtalo otra vez.', 'try'); }
+    if (event === 'laugh') return sfx('bump');
+    if (event === 'oops') { sfx('bump'); return tell('¡Uy! Volvemos a la bandera. Inténtalo otra vez.', 'try'); }
     if (event === 'letter') {
       const last = map.letters[state.letters[state.letters.length - 1]!]!;
       say(last.toLowerCase());

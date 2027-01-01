@@ -20,6 +20,6 @@ test('a rejected service worker registration is harmless', async ({ page }) => {
     navigator.serviceWorker.register = () => Promise.reject(new DOMException('reloading', 'InvalidStateError'));
   });
   await page.goto('/');
-  await expect(page.getByTestId('game-card')).toHaveCount(13);
+  await expect(page.getByTestId('game-card')).toHaveCount(16);
   await page.waitForTimeout(300);
 });

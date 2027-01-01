@@ -46,6 +46,8 @@ test('videos: standard YouTube links, warning before leaving, can be hidden', as
   await page.getByRole('button', { name: 'Aprobar vídeo' }).click();
   await page.goto('/#/videos');
   await page.getByRole('button', { name: /Vídeo de prueba/ }).click();
+  await expect(page.getByTitle('Vídeo: Vídeo de prueba')).toHaveAttribute('src', /^https:\/\/www\.youtube\.com\/embed\/abcdefghijk/);
+  await page.getByRole('button', { name: 'Abrir vídeo en YouTube' }).click();
   await expect(page.getByRole('alertdialog')).toContainText('Vas a salir');
   await expect(page.getByRole('link', { name: 'Sí, abrir vídeo' })).toHaveAttribute('href', 'https://www.youtube.com/watch?v=abcdefghijk');
   await page.getByRole('button', { name: 'Quedarme aquí' }).click();
