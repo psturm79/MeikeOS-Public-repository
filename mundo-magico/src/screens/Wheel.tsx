@@ -18,6 +18,7 @@ export function Wheel() {
   const [spinning, setSpinning] = useState(false);
   const [won, setWon] = useState<Prize | null>(null);
   const [targetPrizeId, setTargetPrizeId] = useState<string | null>(null);
+  const [hapticsAvailable, setHapticsAvailable] = useState(false);
   const later = useLater();
   const left = spinsAvailable(progress, prizes);
   const full = prizes.length >= PRIZES.length;
@@ -27,6 +28,7 @@ export function Wheel() {
   const go = (animate: boolean) => {
     if (spinning) return;
     unlockAudio();
+    setHapticsAvailable(typeof navigator.vibrate === 'function');
     sfx('spin');
     const id = spin();
     const prizeIndex = PRIZES.findIndex((x) => x.id === id);
@@ -67,7 +69,7 @@ export function Wheel() {
       <h1>Ruleta mágica</h1>
       <p className="goal">Cada nivel que completas por primera vez te regala una tirada. Solo hay premios de tu colección: nada se compra.</p>
       <div className="stack">
-        <div className="wheel-box">
+        <div className={spinning ? 'wheel-box spinning' : 'wheel-box'} data-testid="wheel-box">
           <span className="pointer" aria-hidden="true">▼</span>
           <div
             className="wheel"
@@ -103,6 +105,7 @@ export function Wheel() {
           <Pipo size={96} mood={spinning ? 'think' : won ? 'cheer' : 'happy'} />
         </div>
         <p className="hint-line" data-testid="spins">Tiradas disponibles: {left}</p>
+        <p className="sr-only" role="status" data-testid="haptics-status">{hapticsAvailable ? 'Vibración disponible en este dispositivo.' : 'En iPhone, la ruleta utiliza sonido y animación porque Safari no permite activar la vibración física desde una página web.'}</p>
         <button type="button" className="btn primary big-btn" disabled={!left || spinning || full} onPointerDown={unlockAudio} onClick={() => go(true)}>Girar la ruleta</button>
         <button type="button" className="btn small" disabled={!left || spinning || full} onClick={() => go(false)}>Abrir premio sin animación</button>
         <div role="status" className="prize-result">
