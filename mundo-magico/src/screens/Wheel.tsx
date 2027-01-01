@@ -16,6 +16,7 @@ export function Wheel() {
   const [spinning, setSpinning] = useState(false);
   const [won, setWon] = useState<Prize | null>(null);
   const later = useLater();
+  const wheelAnimals = ['gato', 'perro', 'zorro', 'conejo', 'oso', 'jirafa', 'tortuga', 'delfín'];
   const left = spinsAvailable(progress, prizes);
   const full = prizes.length >= PRIZES.length;
 
@@ -25,7 +26,12 @@ export function Wheel() {
     const prize = PRIZES.find((x) => x.id === id);
     if (!prize) return;
     const still = !animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = () => { setSpinning(false); setWon(prize); sfx('win'); say(`¡Has ganado: ${prize.name}!`); };
+    const show = () => {
+      setSpinning(false);
+      setWon(prize);
+      sfx('win');
+      say(`¡Hurra! ¡Qué premio tan genial! Has ganado ${prize.name}.`);
+    };
     setWon(null);
     if (still) { show(); return; }
     setSpinning(true);
@@ -41,7 +47,23 @@ export function Wheel() {
       <div className="stack">
         <div className="wheel-box">
           <span className="pointer" aria-hidden="true">▼</span>
-          <div className="wheel" style={{ transform: `rotate(${turn}deg)` }} aria-hidden="true" />
+          <div className="wheel" style={{ transform: `rotate(${turn}deg)` }} role="img" aria-label="Ruleta mágica con dibujos de ocho animalitos">
+            {wheelAnimals.map((animal, index) => {
+              const angle = (index * Math.PI) / 4;
+              return (
+                <span
+                  className="wheel-animal"
+                  data-testid="wheel-animal"
+                  key={animal}
+                  style={{ left: `${50 + 34 * Math.sin(angle)}%`, top: `${50 - 34 * Math.cos(angle)}%` }}
+                  aria-hidden="true"
+                >
+                  <Art id={animal} size={42} />
+                </span>
+              );
+            })}
+            <span className="wheel-hub" aria-hidden="true"><Art id="estrella" size={38} /></span>
+          </div>
           <Pipo size={96} mood={spinning ? 'think' : won ? 'cheer' : 'happy'} />
         </div>
         <p className="hint-line" data-testid="spins">Tiradas disponibles: {left}</p>

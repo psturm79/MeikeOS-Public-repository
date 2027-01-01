@@ -13,7 +13,10 @@ function rank(v: SpeechSynthesisVoice): number {
   const name = v.name.toLowerCase();
   let score = lang === 'es-mx' ? 140 : lang === 'es-us' ? 125 : lang === 'es-419' ? 120
     : /^es-(co|ar|cl|pe|ve|ec|do|pr)/.test(lang) ? 110 : 80;
-  if (/paulina|m[oó]nica|luciana|camila|sof[ií]a|valentina|sabina|helena|female|mujer/.test(name)) score += 55;
+  // Prefer a warm, youthful-sounding masculine Spanish voice when the device has one.
+  // Voice inventories vary by browser/OS; pitch and pacing below provide a cheerful fallback.
+  if (/diego|jorge|pablo|carlos|juan|miguel|andres|andrés|male|masculin|hombre/.test(name)) score += 65;
+  if (/paulina|m[oó]nica|luciana|camila|sof[ií]a|valentina|sabina|helena|female|mujer/.test(name)) score -= 15;
   if (/enhanced|premium|natural|neural/.test(name)) score += 20;
   if (/compact|novelty/.test(name)) score -= 30;
   return score;
@@ -28,8 +31,9 @@ export function say(text: string, rate = 0.92) {
   const voice = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith('es')).sort((a, b) => rank(b) - rank(a))[0];
   if (voice) u.voice = voice;
   u.lang = voice?.lang ?? 'es-MX';
-  u.rate = rate;
-  u.pitch = 1.2;
+  u.rate = Math.max(0.98, rate);
+  u.pitch = 1.48;
+  u.volume = 1;
   synth.speak(u);
 }
 
@@ -58,5 +62,44 @@ export function sfx(name: keyof typeof tunes) {
     osc.connect(gain).connect(ctx.destination);
     osc.start(t);
     osc.stop(t + 0.25);
+  }
+
+  // A short, family-friendly applause burst layered over the victory fanfare.
+  // It is generated locally with filtered noise, so it needs no remote audio asset.
+  if (name === 'win') {
+    for (let i = 0; i < 22; i++) {
+      const length = Math.floor(ctx.sampleRate * 0.055);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const channel = buffer.getChannelData(0);
+      for (let j = 0; j < length; j++) channel[j] = (Math.random() * 2 - 1) * (1 - j / length);
+      const clap = ctx.createBufferSource();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      const at = ctx.currentTime + 0.34 + i * 0.055;
+      clap.buffer = buffer;
+      filter.type = 'highpass';
+      filter.frequency.value = 850;
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.11, at + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.052);
+      clap.connect(filter).connect(gain).connect(ctx.destination);
+      clap.start(at);
+      clap.stop(at + 0.056);
+    }
+    // Bright rising "woo!" tones add a playful crowd-cheer cue.
+    [520, 660, 790].forEach((frequency, index) => {
+      const cheer = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const at = ctx.currentTime + 0.42 + index * 0.07;
+      cheer.type = 'sine';
+      cheer.frequency.setValueAtTime(frequency, at);
+      cheer.frequency.exponentialRampToValueAtTime(frequency * 1.35, at + 0.24);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.exponentialRampToValueAtTime(0.035, at + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
+      cheer.connect(gain).connect(ctx.destination);
+      cheer.start(at);
+      cheer.stop(at + 0.3);
+    });
   }
 }

@@ -12,6 +12,8 @@ const oneLevel = JSON.stringify({ stars: 3, games: { reto: { unlocked: 2, plays:
 test('wheel: one spin per new level, survives a reload, cannot be repeated', async ({ page }) => {
   await seed(page, { meikeProgress: oneLevel });
   await page.goto('/#/ruleta');
+  await expect(page.getByTestId('wheel-animal')).toHaveCount(8);
+  await expect(page.locator('.wheel[role="img"]')).toHaveAttribute('aria-label', /ocho animalitos/);
   await expect(page.getByTestId('spins')).toContainText('1');
   await page.getByRole('button', { name: 'Girar la ruleta' }).click();
   await expect(page.getByTestId('won')).toBeVisible();

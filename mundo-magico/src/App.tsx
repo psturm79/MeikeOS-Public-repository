@@ -118,7 +118,13 @@ function GameScreen({ game }: { game: Game }) {
   useEffect(() => { title.current?.focus(); }, []);
 
   const start = (l: number) => { setLevel(l); setResult(null); setRun((r) => r + 1); };
-  const done = (stars: number) => { finish(game.id, level, stars); setResult(stars); sfx('win'); window.scrollTo(0, 0); };
+  const done = (stars: number) => {
+    finish(game.id, level, stars);
+    setResult(stars);
+    sfx('win');
+    say('¡Hurra! ¡Muy bien! ¡Lo has conseguido!');
+    window.scrollTo(0, 0);
+  };
   const { Play } = game;
 
   return (

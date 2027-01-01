@@ -101,17 +101,45 @@ export function Retro({ level, onDone }: GameProps) {
 
   return (
     <div className="stack retro">
-      <p className="hint-line">Mundo {world + 1}: {WORLDS[world]} · Nivel {((level - 1) % 3) + 1}</p>
+      <section className="retro-hud" aria-label="Progreso de la aventura">
+        <div className="retro-worldline">
+          <span className="retro-world-chip">MUNDO {world + 1}</span>
+          <strong>{WORLDS[world]}</strong>
+          <span className="retro-level-chip">NIVEL {((level - 1) % 3) + 1} / 3</span>
+        </div>
       <div className="slots" role="img" aria-label={`Palabra ${map.word}: ${state.letters.length} de ${map.letters.length} encontradas`} data-testid="word">
         {map.letters.map((letter, i) => <span key={i} className={`slot ${state.letters.includes(i) ? 'filled' : ''}`}>{state.letters.includes(i) ? letter : ''}</span>)}
       </div>
-      <p className="hint-line" data-testid="retro-score">★ {state.stars} · Caídas: {state.falls}</p>
-      <div className="retro-stage" ref={stage} tabIndex={0} role="application" aria-label="Juego de saltos. Flechas o A y D para moverte, espacio para saltar, P para pausar." data-testid="stage" data-view={JSON.stringify(view)}>
+            <div className="retro-stats">
+        <p className="hint-line" data-testid="retro-score">✦ {state.stars} tesoros <span aria-hidden="true">·</span> {state.falls} intentos</p>
+        <div className="retro-progress" role="progressbar" aria-label="Letras encontradas" aria-valuemin={0} aria-valuemax={map.letters.length} aria-valuenow={state.letters.length}>
+          <span style={{ width: `${(state.letters.length / map.letters.length) * 100}%` }} />
+        </div>
+      </div>
+      </section>
+      <div className={`retro-stage world-${world + 1}`} ref={stage} tabIndex={0} role="application" aria-label="Juego de saltos. Flechas o A y D para moverte, espacio para saltar, P para pausar." data-testid="stage" data-view={JSON.stringify(view)}>
         <svg viewBox={`${camera} 0 ${VIEW} 9`} aria-hidden="true" style={{ background: `linear-gradient(${sky},${low})` }}>
+          <defs>
+            <linearGradient id="retro-ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor={ground} />
+              <stop offset="1" stopColor="#704a9d" />
+            </linearGradient>
+            <linearGradient id="retro-platform" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#fff8d9" />
+              <stop offset="1" stopColor="#ffc2e2" />
+            </linearGradient>
+          </defs>
+          <g className="retro-sky-art">
+            <circle cx={camera + 2.2} cy="1.15" r=".55" fill="#fff" opacity=".8" />
+            <circle cx={camera + 2.8} cy="1.25" r=".72" fill="#fff" opacity=".8" />
+            <circle cx={camera + 3.4} cy="1.12" r=".5" fill="#fff" opacity=".8" />
+            <circle cx={camera + 9.5} cy="2.1" r=".38" fill="#fff" opacity=".75" />
+            <path d={`M${camera + 5} 2.5l.12.28.3.04-.22.2.06.3-.26-.15-.26.15.06-.3-.22-.2.3-.04z`} fill="#fff" />
+          </g>
           {map.rows.flatMap((row, y) => [...row].map((t, x) => {
             if (x < camera - 1 || x > camera + VIEW + 1) return null;
             const key = `${x},${y}`;
-            if (t === '#') return <g key={key}><rect x={x} y={y} width="1.02" height="1.02" fill={ground} /><rect x={x} y={y} width="1.02" height="0.18" fill="#fff" opacity=".6" /></g>;
+            if (t === '#') return <g key={key}><rect x={x} y={y} width="1.02" height="1.02" fill="url(#retro-ground)" stroke="#fff" strokeOpacity=".32" strokeWidth=".035" /><rect x={x} y={y} width="1.02" height="0.18" rx=".08" fill="#fff" opacity=".72" /></g>;
             if (t === 'B') return <g key={key}><rect x={x + 0.04} y={y + 0.04} width=".92" height=".92" rx=".2" fill={state.used.includes(key) ? '#e8d3e0' : '#ffd54a'} /><text x={x + 0.5} y={y + 0.75} fontSize=".7" textAnchor="middle" fill="#45183f">{state.used.includes(key) ? '·' : '✦'}</text></g>;
             if (t === 'H') return state.used.includes(key) ? <rect key={key} x={x + 0.04} y={y + 0.04} width=".92" height=".92" rx=".2" fill="#b98cff" /> : null;
             if (t === 'o') return state.taken.includes(key) ? null : <g key={key} transform={`translate(${x + 0.1} ${y + 0.1})`}><Art id="estrella" size={0.8} /></g>;
@@ -123,15 +151,21 @@ export function Retro({ level, onDone }: GameProps) {
           }))}
           {state.enemies.map((f, i) => f.alive && (
             <g key={i} transform={`translate(${f.x} 7.3)`}>
-              <path d="M0 .7Q0 0 .4 0T.8 .7z" fill="#ff9c2e" />
-              <circle cx=".27" cy=".35" r=".08" fill="#40224f" /><circle cx=".53" cy=".35" r=".08" fill="#40224f" />
+              <ellipse cx=".4" cy=".69" rx=".46" ry=".12" fill="#54366d" opacity=".2" />
+              <path d="M0 .68Q-.04 .12 .4 .02T.8 .68Q.4 .9 0 .68Z" fill="#ff9c2e" stroke="#fff" strokeWidth=".045" />
+              <path d="M.12 .22l.08-.2.1.2M.54 .22l.08-.2.1.2" fill="#ffd54a" />
+              <circle cx=".27" cy=".37" r=".075" fill="#40224f" /><circle cx=".54" cy=".37" r=".075" fill="#40224f" />
+              <path d="M.3 .52q.12.12.24 0" fill="none" stroke="#fff" strokeWidth=".05" strokeLinecap="round" />
             </g>
           ))}
           {state.guardian && (
             <g transform={`translate(${state.guardian.x} 6.8)`} data-testid="guardian">
-              <ellipse cx=".7" cy=".65" rx=".7" ry=".55" fill={state.guardian.alive ? '#7b3fd1' : '#8fdc8a'} />
-              <path d="M.2 .2l.15-.3.2.25M.85 .15l.2-.25.15.3" fill="#ffd54a" />
-              <path d={state.guardian.alive ? 'M.35 .55h.22M.83 .55h.22' : 'M.35 .6q.11-.16.22 0M.83 .6q.11-.16.22 0'} stroke="#fff" strokeWidth=".08" fill="none" />
+              <ellipse cx=".7" cy="1.02" rx=".7" ry=".14" fill="#54366d" opacity=".2" />
+              <path d="M0 .9Q-.1 .15 .45 .05T1.4 .9Q.7 1.5 0 .9Z" fill={state.guardian.alive ? '#7b3fd1' : '#8fdc8a'} stroke="#fff" strokeWidth=".06" />
+              <path d="M.18 .25l.05-.42.28.28M.92 .22l.28-.3.08.45" fill="#ffd54a" stroke="#a56a24" strokeWidth=".035" />
+              <circle cx=".46" cy=".57" r=".075" fill="#fff" /><circle cx=".94" cy=".57" r=".075" fill="#fff" />
+              <circle cx=".48" cy=".58" r=".035" fill="#45183f" /><circle cx=".96" cy=".58" r=".035" fill="#45183f" />
+              <path d={state.guardian.alive ? 'M.56 .84q.14-.1.28 0' : 'M.56 .78q.14.16.28 0'} stroke="#45183f" strokeWidth=".06" fill="none" />
             </g>
           )}
           <svg x={state.x - 0.35} y={state.y + PLAYER.h - 1.3} width="1.4" height="1.4" viewBox="0 0 320 320" overflow="visible">
@@ -140,7 +174,9 @@ export function Retro({ level, onDone }: GameProps) {
         </svg>
         {mode !== 'play' && (
           <div className="retro-cover">
-            <p>{mode === 'intro' ? <><Art id="saltar" size={56} />Reúne las letras y entra por la puerta.<br />◀ ▶ para caminar, ⤒ para saltar.</> : 'En pausa'}</p>
+            <div className="retro-cover-badge"><Art id="estrella" size={32} /> AVENTURA DE PIPO</div>
+            <p>{mode === 'intro' ? <><Art id="saltar" size={64} />Reúne las letras, esquiva los obstáculos y abre el portal mágico.</> : <><Art id="corazón" size={54} />¡Pausa de explorador!</>}</p>
+            {mode === 'intro' && <small className="retro-controls-hint">◀ ▶ para correr · ⤒ para saltar</small>}
             <button type="button" className="btn primary big-btn" onClick={play}>{mode === 'intro' ? '¡Empezar!' : 'Seguir'}</button>
           </div>
         )}
@@ -150,7 +186,7 @@ export function Retro({ level, onDone }: GameProps) {
         <button type="button" className="btn" aria-label="Derecha" {...hold('right')}>▶</button>
         <button type="button" className="btn primary jump" aria-label="Saltar" {...hold('jump')}>⤒ Saltar</button>
       </div>
-      <button type="button" className="btn small" disabled={mode !== 'play'} onClick={() => setMode('pause')}>Pausa</button>
+      <button type="button" className="btn small retro-pause" disabled={mode !== 'play'} onClick={() => setMode('pause')}>Ⅱ Pausa</button>
       <Coach note={note} />
     </div>
   );
