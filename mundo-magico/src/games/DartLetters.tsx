@@ -5,14 +5,14 @@ import { starsFor } from '../lib/logic.ts';
 import { Fireworks } from './effects.tsx';
 
 const ROUNDS = [
-  [['SOL', 'LUNA', 'GATO'], ['PAN', 'FLOR', 'MESA'], ['PATO', 'CASA', 'PEZ']],
-  [['PERRO', 'QUESO', 'NUBE'], ['BARCO', 'LIBRO', 'PLUMA'], ['CAMINO', 'AMIGOS', 'JARDÍN']],
-  [['MARIPOSA', 'ESTRELLA', 'TORTUGA'], ['CHOCOLATE', 'AVENTURA', 'DINOSAURIO'], ['ARCOÍRIS', 'BICICLETA', 'ELEFANTE']],
+  ['SOL', 'LUNA', 'GATO'],
+  ['PERRO', 'QUESO', 'NUBE'],
+  ['MARIPOSA', 'ESTRELLA', 'TORTUGA'],
 ] as const;
 const mix = (word: string) => [...word].map((letter, id) => ({ letter, id })).sort((a, b) => ((a.id * 7 + word.length * 3) % 11) - ((b.id * 7 + word.length * 3) % 11));
 
 export function DartLetters({ level, onDone }: GameProps) {
-  const words = ROUNDS[level - 1]! as readonly (readonly string[])[];
+  const words = ROUNDS[level - 1]!;
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [usedIds, setUsedIds] = useState<number[]>([]);
