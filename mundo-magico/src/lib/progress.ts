@@ -2,7 +2,7 @@ export interface GameProgress { unlocked: number; best: Record<string, number>; 
 export interface Progress { stars: number; games: Record<string, GameProgress> }
 
 export const LEVELS = 3;
-/** The retro platformer has three worlds of three levels; every other game has three levels. */
+/** The retro platformer has three worlds of three levels; all other games have three levels. */
 export const levelsOf = (id: string) => (id === 'retro' ? 9 : LEVELS);
 export const emptyProgress = (): Progress => ({ stars: 0, games: {} });
 export const gameProgress = (p: Progress, id: string): GameProgress =>
