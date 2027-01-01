@@ -402,7 +402,10 @@ export function startAppAmbientMusic() {
   unlockAudio();
   if (!ctx) return;
   const audioContext = ctx;
-  if (ambientTimer) return;
+  // Always restart the loop after an unlock gesture; an earlier autoplay attempt
+  // may have created a timer while Safari still kept the AudioContext suspended.
+  if (ambientTimer) clearInterval(ambientTimer);
+  ambientTimer = undefined;
   ambientIndex = 0;
   const play = () => {
     if (!enabled || audioContext.state !== 'running') return;
