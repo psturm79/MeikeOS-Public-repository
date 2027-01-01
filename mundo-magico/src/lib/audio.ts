@@ -201,3 +201,54 @@ export function startRetroMusic() {
     retroTimer = undefined;
   };
 }
+
+
+const adventureNotes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
+let adventureTimer: ReturnType<typeof setInterval> | undefined;
+let adventureIndex = 0;
+
+/** Gentle, original storybook-style background music; starts from the player's tap for iOS Safari. */
+export function startAdventureMusic() {
+  if (!enabled || typeof AudioContext === 'undefined') return () => {};
+  unlockAudio();
+  if (!ctx) return () => {};
+  const audioContext = ctx;
+  if (adventureTimer) clearInterval(adventureTimer);
+  adventureIndex = 0;
+  const playNote = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    const freq = adventureNotes[adventureIndex % adventureNotes.length]!;
+    const melody = audioContext.createOscillator();
+    const melodyGain = audioContext.createGain();
+    melody.type = 'sine';
+    melody.frequency.setValueAtTime(freq, now);
+    melodyGain.gain.setValueAtTime(0.0001, now);
+    melodyGain.gain.linearRampToValueAtTime(0.027, now + 0.08);
+    melodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+    melody.connect(melodyGain).connect(audioContext.destination);
+    melody.start(now);
+    melody.stop(now + 0.64);
+    if (adventureIndex % 2 === 0) {
+      const harmony = audioContext.createOscillator();
+      const harmonyGain = audioContext.createGain();
+      harmony.type = 'triangle';
+      harmony.frequency.setValueAtTime(freq / 2, now);
+      harmonyGain.gain.setValueAtTime(0.0001, now);
+      harmonyGain.gain.linearRampToValueAtTime(0.012, now + 0.1);
+      harmonyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+      harmony.connect(harmonyGain).connect(audioContext.destination);
+      harmony.start(now);
+      harmony.stop(now + 0.74);
+    }
+    adventureIndex++;
+  };
+  void audioContext.resume().then(() => {
+    if (enabled && audioContext.state === 'running') playNote();
+  }).catch(() => {});
+  adventureTimer = setInterval(playNote, 650);
+  return () => {
+    if (adventureTimer) clearInterval(adventureTimer);
+    adventureTimer = undefined;
+  };
+}
