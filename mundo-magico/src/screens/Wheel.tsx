@@ -70,7 +70,7 @@ export function Wheel() {
           <Pipo size={96} mood={spinning ? 'think' : won ? 'cheer' : 'happy'} />
         </div>
         <p className="hint-line" data-testid="spins">Tiradas disponibles: {left}</p>
-        <button type="button" className="btn primary big-btn" disabled={!left || spinning || full} onClick={() => go(true)}>Girar la ruleta</button>
+        <button type="button" className="btn primary big-btn" disabled={!left || spinning || full} onPointerDown={unlockAudio} onClick={() => go(true)}>Girar la ruleta</button>
         <button type="button" className="btn small" disabled={!left || spinning || full} onClick={() => go(false)}>Abrir premio sin animación</button>
         <div role="status" className="prize-result">
           {won ? <div className="card flash" data-testid="won"><PrizeArt prize={won} size={110} /><strong>¡{won.name}!</strong></div>
