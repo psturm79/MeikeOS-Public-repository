@@ -3,7 +3,7 @@ import { Art } from '../art/Art.tsx';
 import { Pipo } from '../art/Pipo.tsx';
 import { useStore } from '../components/store.tsx';
 import { useLater } from '../components/ui.tsx';
-import { say, sfx } from '../lib/audio.ts';
+import { say, sfx, unlockAudio } from '../lib/audio.ts';
 import { PRIZES, spinsAvailable, type Prize } from '../lib/rewards.ts';
 
 export const PrizeArt = ({ prize, size }: { prize: Prize; size: number }) => (
@@ -22,6 +22,9 @@ export function Wheel() {
 
   const go = (animate: boolean) => {
     if (spinning) return;
+    // iOS Safari only permits Web Audio after a direct user gesture.
+    unlockAudio();
+    sfx('spin');
     const id = spin();
     const prize = PRIZES.find((x) => x.id === id);
     if (!prize) return;
@@ -30,7 +33,7 @@ export function Wheel() {
       setSpinning(false);
       setWon(prize);
       sfx('win');
-      say(`¡Hurra! ¡Qué premio tan genial! Has ganado ${prize.name}.`);
+      say(`¡Bieeen! ¡Bravo! ¡Todos celebramos contigo! Has ganado ${prize.name}.`);
     };
     setWon(null);
     if (still) { show(); return; }
