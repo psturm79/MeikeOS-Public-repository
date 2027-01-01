@@ -20,18 +20,18 @@ export function Videos() {
       <h1>Vídeos para aprender</h1>
       {shelf.hidden ? <p>Esta sección está escondida. Un adulto puede activarla.</p> : (
         <div className="stack">
-          <p className="goal">Se abren fuera de la aplicación, en YouTube Kids, y necesitan internet.</p>
+          <p className="goal">Se abren fuera de la aplicación, en YouTube, y necesitan internet.</p>
           {!shelf.items.length && <div className="card flash"><Pipo size={120} mood="think" /><p>Todavía no hay vídeos aprobados. Pide a un adulto que elija algunos.</p></div>}
           {leaving ? (
             <div className="card flash" role="alertdialog" aria-labelledby="leave-title">
               <h2 id="leave-title">Vas a salir de Mundo Mágico</h2>
-              <p>Se abrirá «{leaving.title}» en YouTube Kids. ¿Hay un adulto contigo?</p>
+              <p>Se abrirá «{leaving.title}» en YouTube. ¿Hay un adulto contigo?</p>
               <a className="btn primary" href={videoUrl(leaving.id)} target="_blank" rel="noopener noreferrer" onClick={() => setLeaving(null)}>Sí, abrir vídeo</a>
               <button type="button" className="btn" onClick={() => setLeaving(null)}>Quedarme aquí</button>
             </div>
           ) : shelf.items.map((v) => (
             <button type="button" key={v.id} className="option video" onClick={() => setLeaving(v)}>
-              <strong>{v.title}</strong><small>{v.topic} · {v.lang} · {v.age} · YouTube Kids</small>
+              <strong>{v.title}</strong><small>{v.topic} · {v.lang} · {v.age} · YouTube</small>
             </button>
           ))}
         </div>
@@ -56,7 +56,7 @@ export function Adults() {
     const form = e.currentTarget, data = new FormData(form);
     const id = kidsVideoId(String(data.get('url')));
     const title = String(data.get('title')).trim();
-    if (!id) { setError('Solo se admiten enlaces https://www.youtubekids.com/watch?v=…'); return; }
+    if (!id) { setError('Pega un enlace de YouTube válido (youtube.com/watch o youtu.be).'); return; }
     if (!title) { setError('Escribe un título.'); return; }
     const video = { id, title, topic: String(data.get('topic')), lang: 'Español', age: String(data.get('age')).trim() || '9 años' };
     save({ ...shelf, items: [...shelf.items.filter((v) => v.id !== id), video] });
@@ -74,9 +74,9 @@ export function Adults() {
         </form>
       ) : (
         <div className="stack">
-          <p className="goal">Mira cada vídeo completo antes de aprobarlo y comprueba que se abre en YouTube Kids. Esta lista se guarda solo en este dispositivo y no sustituye los controles parentales.</p>
+          <p className="goal">Mira cada vídeo completo antes de aprobarlo y comprueba que el contenido es apropiado para Meike. Esta lista se guarda solo en este dispositivo y no sustituye los controles parentales.</p>
           <form className="stack card" onSubmit={add}>
-            <label className="field">Enlace de YouTube Kids <input name="url" type="url" required /></label>
+            <label className="field">Enlace de YouTube <input name="url" type="url" required /></label>
             <label className="field">Título <input name="title" required maxLength={80} /></label>
             <label className="field">Tema <select name="topic">{TOPICS.map((t) => <option key={t}>{t}</option>)}</select></label>
             <label className="field">Edad recomendada <input name="age" defaultValue="9 años" maxLength={20} /></label>
