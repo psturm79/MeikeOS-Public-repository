@@ -21,30 +21,34 @@ const onRoute = (notify: () => void) => {
 export function App() {
   const id = useSyncExternalStore(onRoute, route);
   const [showIntro, setShowIntro] = useState(true);
+  const [introStarted, setIntroStarted] = useState(false);
   const { background, sound } = useStore();
-  const closeIntro = () => {
+  const beginIntro = () => {
+    // The first deliberate tap is required by iOS Safari to unlock audible playback.
     unlockAudio();
+    introMagicSfx();
+    if (sound) startAppAmbientMusic();
+    setIntroStarted(true);
+  };
+  const closeIntro = () => {
     introFinishSfx();
     setShowIntro(false);
-    if (sound) startAppAmbientMusic();
   };
   useEffect(() => {
-    if (!sound) { stopAppAmbientMusic(); return; }
-    if (showIntro) introMagicSfx();
-    startAppAmbientMusic();
-    return () => { if (!sound) stopAppAmbientMusic(); };
-  }, [sound, showIntro]);
-  useEffect(() => {
-    if (!showIntro) return;
-    const timer = window.setTimeout(() => setShowIntro(false), 4800);
+    if (!showIntro || !introStarted) return;
+    const timer = window.setTimeout(closeIntro, 4800);
     return () => window.clearTimeout(timer);
-  }, [showIntro]);
+  }, [showIntro, introStarted]);
+  useEffect(() => {
+    if (!sound) stopAppAmbientMusic();
+    else if (introStarted) startAppAmbientMusic();
+  }, [sound, introStarted]);
   useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
   const game = GAMES.find((x) => x.id === id);
   useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
   return (
     <div className="app">
-      {showIntro && <WelcomeIntro onClose={closeIntro} />}
+      {showIntro && <WelcomeIntro started={introStarted} onStart={beginIntro} onClose={closeIntro} />}
       <TopBar />
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />
@@ -55,7 +59,7 @@ export function App() {
 }
 
 
-function WelcomeIntro({ onClose }: { onClose: () => void }) {
+function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart: () => void; onClose: () => void }) {
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className="welcome-sparkles" aria-hidden="true">
@@ -65,7 +69,7 @@ function WelcomeIntro({ onClose }: { onClose: () => void }) {
       <div className="welcome-pipo"><Pipo size={190} mood="cheer" /></div>
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
-      <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>
+      {!started ? <button type="button" className="btn primary welcome-start" onClick={onStart}>🎵 ¡Comenzar la magia!</button> : <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>}
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
   );
