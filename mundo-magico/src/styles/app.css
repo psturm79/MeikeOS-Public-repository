@@ -400,3 +400,27 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 @media (prefers-reduced-motion: reduce) {
   .scene > * { animation: none; will-change: auto; }
 }
+
+
+/* Magical first-open welcome: Pipo materialises in a full-screen pink sparkle intro. */
+.welcome-intro{position:fixed;z-index:10000;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,#fff 0,#ffe0f2 34%,#f7c4f0 70%,#dcb8ff 100%);text-align:center;animation:welcome-backdrop .55s ease-out both}
+.welcome-intro:before,.welcome-intro:after{content:"";position:absolute;width:75vmin;height:75vmin;border:2px solid rgba(255,255,255,.55);border-radius:50%;box-shadow:0 0 45px rgba(255,255,255,.65),inset 0 0 45px rgba(255,255,255,.45);animation:welcome-orbit 12s linear infinite;pointer-events:none}
+.welcome-intro:after{width:105vmin;height:105vmin;animation-direction:reverse;animation-duration:18s;opacity:.5}
+.welcome-glow{position:absolute;width:min(70vw,340px);aspect-ratio:1;border-radius:50%;background:#fff;filter:blur(42px);opacity:.7;animation:welcome-glow 2.4s ease-in-out infinite alternate}
+.welcome-pipo{position:relative;z-index:1;display:grid;place-items:center;animation:pipo-magical-entrance 1.15s cubic-bezier(.16,1.3,.35,1) both;filter:drop-shadow(0 13px 22px rgba(178,52,135,.25))}
+.welcome-pipo .pipo{width:min(48vw,190px);height:auto;animation:welcome-pipo-float 2.8s ease-in-out 1.15s infinite}
+.welcome-intro h1{position:relative;z-index:1;color:#c51b7c;font-size:clamp(34px,9vw,62px);font-weight:1000;text-shadow:0 3px 0 #fff,0 8px 22px rgba(216,27,127,.18);animation:welcome-title-in .75s .35s both}
+.welcome-intro>p{position:relative;z-index:1;margin:0;color:#71336c;font-size:clamp(21px,5.5vw,34px);font-weight:900;animation:welcome-title-in .75s .62s both}
+.welcome-start{position:relative;z-index:1;min-width:150px;margin-top:12px;font-size:20px;animation:welcome-title-in .7s .9s both, welcome-button-pulse 1.5s 1.8s ease-in-out infinite}
+.welcome-subtitle{position:relative;z-index:1;color:#784d80;font-weight:800;font-size:14px;animation:welcome-title-in .7s 1.1s both}
+.welcome-sparkles{position:absolute;inset:0;pointer-events:none}
+.welcome-sparkles i{position:absolute;left:calc((var(--sparkle) * 37 + 8) % 97 * 1%);top:calc((var(--sparkle) * 53 + 7) % 91 * 1%);color:#fff;font-style:normal;font-size:clamp(16px,4vw,30px);text-shadow:0 0 12px #fff,0 0 22px #ff5cb3;animation:welcome-twinkle calc(1.2s + (var(--sparkle) % 5) * .35s) ease-in-out infinite alternate;animation-delay:calc(var(--sparkle) * -.19s)}
+@keyframes welcome-backdrop{from{opacity:0}to{opacity:1}}
+@keyframes pipo-magical-entrance{0%{opacity:0;transform:translateY(45px) scale(.15) rotate(-35deg);filter:blur(12px)}65%{opacity:1;filter:blur(0)}82%{transform:translateY(-10px) scale(1.08) rotate(5deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes welcome-pipo-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@keyframes welcome-title-in{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes welcome-glow{from{transform:scale(.85);opacity:.45}to{transform:scale(1.15);opacity:.85}}
+@keyframes welcome-orbit{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes welcome-twinkle{from{opacity:.25;transform:scale(.55) rotate(0)}to{opacity:1;transform:scale(1.25) rotate(35deg)}}
+@keyframes welcome-button-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.welcome-intro,.welcome-intro:before,.welcome-intro:after,.welcome-glow,.welcome-pipo,.welcome-pipo .pipo,.welcome-intro h1,.welcome-intro>p,.welcome-start,.welcome-subtitle,.welcome-sparkles i{animation:none!important}.welcome-pipo{opacity:1}}
