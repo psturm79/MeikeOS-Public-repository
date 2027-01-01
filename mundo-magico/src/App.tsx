@@ -85,6 +85,7 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <strong>¡La magia empieza juntos!</strong>
         <small>Pipo y sus amigos te acompañan en cada aventura</small>
       </div>
+      <span className="cinema-moon" aria-hidden="true">🌙</span>
       <div className="cinema-space-decor" aria-hidden="true">
         <span className="space-star space-star-one">✦</span>
         <span className="space-star space-star-two">✧</span>
