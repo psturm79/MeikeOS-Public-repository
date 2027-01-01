@@ -71,13 +71,18 @@ export function DartLetters({ level, onDone }: GameProps) {
         <div className="dart-ring ring-middle"><span>✧</span></div>
         <div className="dart-ring ring-inner"><span>★</span></div>
         <div className="dart-bull"><span>🎯</span></div>
+        <div className="dart-letter-rack" aria-label="Letras objetivo de la diana">{tiles.map(({ letter, id }) => {
+          const angle = (id / tiles.length) * Math.PI * 2 - Math.PI / 2;
+          const left = 50 + 36 * Math.cos(angle);
+          const top = 50 + 36 * Math.sin(angle);
+          return <button type="button" key={id} data-letter={letter} data-letter-id={id} className={usedIds.includes(id) ? 'dart-letter used' : 'dart-letter'} style={{ left: `${left}%`, top: `${top}%` }} disabled={throwing || usedIds.includes(id)} onClick={() => throwDart(letter, id)} aria-label={`Lanzar dardo a la letra ${letter}`}>{letter}</button>;
+        })}</div>
         {dartAt !== null && <div className="dart-projectile" key={dartAt}>➤</div>}
       </div>
       <div className="dart-stand"><span>★</span><b>DIANA MÁGICA</b><span>★</span></div>
     </section>
     <div className="dart-slots" aria-label={`Letras acertadas: ${picked.join(' ')}`}>{[...word].map((_, i) => <span className={picked[i] ? 'hit' : ''} key={i}>{picked[i] || '·'}</span>)}</div>
     <p className="hint-line">Toca la letra correcta y lanza tu dardo. ¡La diana te espera!</p>
-    <div className="dart-letter-rack">{tiles.map(({ letter, id }) => <button type="button" key={id} data-letter={letter} data-letter-id={id} className={usedIds.includes(id) ? 'dart-letter used' : 'dart-letter'} disabled={throwing || usedIds.includes(id)} onClick={() => throwDart(letter, id)}>{letter}</button>)}</div>
     <Coach note={note} />
     {celebrate && <Fireworks onComplete={finish} />}
   </div>;
