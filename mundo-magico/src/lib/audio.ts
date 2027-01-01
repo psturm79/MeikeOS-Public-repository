@@ -339,3 +339,117 @@ export function craneMotorSfx(grab = false) {
   if (audioContext.state === 'running') play();
   else void audioContext.resume().then(play).catch(() => {});
 }
+
+
+/** Sparkling rising chime for the magical welcome animation. */
+export function introMagicSfx() {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  unlockAudio();
+  if (!ctx) return;
+  const audioContext = ctx;
+  const play = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
+      const at = audioContext.currentTime + i * 0.105;
+      const tone = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      tone.type = 'sine'; tone.frequency.setValueAtTime(freq, at);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.linearRampToValueAtTime(0.075, at + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.48);
+      tone.connect(gain).connect(audioContext.destination);
+      tone.start(at); tone.stop(at + 0.5);
+    });
+  };
+  if (audioContext.state === 'running') play();
+  else void audioContext.resume().then(play).catch(() => {});
+}
+
+/** Short celebratory sparkle/fanfare when Pipo's intro closes. */
+export function introFinishSfx() {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  unlockAudio();
+  if (!ctx) return;
+  const audioContext = ctx;
+  const play = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    [659.25, 880, 1046.5, 1318.5, 1568].forEach((freq, i) => {
+      const at = now + i * 0.075;
+      const tone = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      tone.type = i < 2 ? 'triangle' : 'sine';
+      tone.frequency.setValueAtTime(freq, at);
+      gain.gain.setValueAtTime(0.0001, at);
+      gain.gain.linearRampToValueAtTime(0.09, at + 0.018);
+      gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.38);
+      tone.connect(gain).connect(audioContext.destination);
+      tone.start(at); tone.stop(at + 0.4);
+    });
+  };
+  if (audioContext.state === 'running') play();
+  else void audioContext.resume().then(play).catch(() => {});
+}
+
+const ambientMelody = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,587.33,659.25,783.99,880,783.99,659.25,587.33,523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33,440,523.25,659.25,587.33,523.25,440,392,440];
+const ambientBass = [130.81,130.81,164.81,164.81,146.83,146.83,174.61,174.61,130.81,130.81,146.83,146.83,164.81,164.81,146.83,146.83];
+let ambientTimer: ReturnType<typeof setInterval> | undefined;
+let ambientIndex = 0;
+
+/** Soft, original chiptune soundtrack for the whole app: warm melody, gentle bass and arpeggio. */
+export function startAppAmbientMusic() {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  unlockAudio();
+  if (!ctx) return;
+  const audioContext = ctx;
+  if (ambientTimer) return;
+  ambientIndex = 0;
+  const play = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    const note = ambientMelody[ambientIndex % ambientMelody.length]!;
+    const bassFreq = ambientBass[Math.floor(ambientIndex / 2) % ambientBass.length]!;
+    const lead = audioContext.createOscillator();
+    const leadGain = audioContext.createGain();
+    lead.type = 'triangle';
+    lead.frequency.setValueAtTime(note, now);
+    leadGain.gain.setValueAtTime(0.0001, now);
+    leadGain.gain.linearRampToValueAtTime(0.018, now + 0.025);
+    leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.31);
+    lead.connect(leadGain).connect(audioContext.destination);
+    lead.start(now); lead.stop(now + 0.33);
+
+    if (ambientIndex % 2 === 0) {
+      const bass = audioContext.createOscillator();
+      const bassGain = audioContext.createGain();
+      bass.type = 'sine';
+      bass.frequency.setValueAtTime(bassFreq, now);
+      bassGain.gain.setValueAtTime(0.0001, now);
+      bassGain.gain.linearRampToValueAtTime(0.028, now + 0.035);
+      bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      bass.connect(bassGain).connect(audioContext.destination);
+      bass.start(now); bass.stop(now + 0.44);
+    }
+
+    if (ambientIndex % 4 === 0) {
+      const sparkle = audioContext.createOscillator();
+      const sparkleGain = audioContext.createGain();
+      sparkle.type = 'sine';
+      sparkle.frequency.setValueAtTime(note * 2, now + 0.04);
+      sparkleGain.gain.setValueAtTime(0.0001, now + 0.04);
+      sparkleGain.gain.linearRampToValueAtTime(0.009, now + 0.07);
+      sparkleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      sparkle.connect(sparkleGain).connect(audioContext.destination);
+      sparkle.start(now + 0.04); sparkle.stop(now + 0.25);
+    }
+    ambientIndex++;
+  };
+  if (audioContext.state === 'running') play();
+  else void audioContext.resume().then(() => { if (enabled && audioContext.state === 'running') play(); }).catch(() => {});
+  ambientTimer = setInterval(play, 260);
+}
+
+export function stopAppAmbientMusic() {
+  if (ambientTimer) clearInterval(ambientTimer);
+  ambientTimer = undefined;
+}
