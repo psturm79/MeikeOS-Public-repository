@@ -383,3 +383,20 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 .dart-letter{position:absolute;display:grid;place-items:center;width:clamp(34px,9vw,49px);height:clamp(34px,9vw,49px);min-width:0;padding:0;border:2px solid #fff;border-radius:50%;background:linear-gradient(145deg,#fff,#ffb1d9);box-shadow:0 3px 0 #a83282,0 0 12px rgba(255,255,255,.55);font-size:clamp(16px,4vw,23px);transform:translate(-50%,-50%) translateZ(8px);pointer-events:auto}
 .dart-letter:active:not(:disabled){transform:translate(-50%,-50%) translateZ(8px) translateY(3px);box-shadow:0 1px 0 #a83282}
 .dart-letter.used{opacity:.2;filter:grayscale(1)}
+
+
+/* Pipo's Adventure: every character and story prop gently floats in the scene. */
+.scene > * {
+  transform-origin: 50% 70%;
+  animation: adventure-float 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+.scene > *:nth-child(2n) { animation-delay: -.8s; animation-duration: 3.7s; }
+.scene > *:nth-child(3n) { animation-delay: -1.5s; animation-duration: 4.1s; }
+@keyframes adventure-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-13px) rotate(1.5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene > * { animation: none; will-change: auto; }
+}
