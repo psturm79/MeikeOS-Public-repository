@@ -4,7 +4,7 @@ import { Pipo } from './art/Pipo.tsx';
 import { useStore } from './components/store.tsx';
 import { Speaker } from './components/ui.tsx';
 import { GAMES, type Game } from './games/index.ts';
-import { say, sfx, unlockAudio, introMagicSfx, introFinishSfx, startAppAmbientMusic, stopAppAmbientMusic } from './lib/audio.ts';
+import { say, sfx, unlockAudio, introMagicSfx, introFinishSfx, startAppAmbientMusic } from './lib/audio.ts';
 import { gameProgress, levelsOf } from './lib/progress.ts';
 import { PRIZES, spinsAvailable } from './lib/rewards.ts';
 import { Adults, useShelf, Videos } from './screens/Videos.tsx';
@@ -22,7 +22,7 @@ export function App() {
   const id = useSyncExternalStore(onRoute, route);
   const [showIntro, setShowIntro] = useState(true);
   const [introStarted, setIntroStarted] = useState(false);
-  const { background, sound } = useStore();
+  const { background } = useStore();
   const beginIntro = () => {
     // The first deliberate tap is required by iOS Safari to unlock audible playback.
     unlockAudio();
