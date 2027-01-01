@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Art } from '../art/Art.tsx';
 import { Coach, useNote, type GameProps } from '../components/ui.tsx';
 import { say, sfx } from '../lib/audio.ts';
-import { shuffle, starsFor } from '../lib/logic.ts';
+import { starsFor } from '../lib/logic.ts';
 
 const WORDS = [
   [['SOL', 'sol'], ['GATO', 'gato'], ['LUNA', 'luna'], ['FLOR', 'flor']],
@@ -11,117 +11,112 @@ const WORDS = [
 ] as const;
 const ROWS = 8;
 const COLS = 9;
-
-type Falling = { letter: string; col: number; row: number };
+type Piece = { col: number; row: number };
 
 export function WordTetris({ level, onDone }: GameProps) {
   const words = WORDS[level - 1]!;
   const [round, setRound] = useState(0);
-  const [board, setBoard] = useState<(string | null)[]>(() => Array(ROWS * COLS).fill(null));
-  const [falling, setFalling] = useState<Falling | null>(null);
-  const [bag, setBag] = useState<string[]>([]);
-  const [misses, setMisses] = useState(0);
   const [placed, setPlaced] = useState(0);
-  const [note, tell] = useNote('Mueve cada letra y déjala caer para construir la palabra.');
-  const current = words[round];
-  const target = current?.[0] ?? '';
-  const art = current?.[1] ?? 'estrella';
+  const [piece, setPiece] = useState<Piece>({ col: 4, row: 0 });
+  const [misses, setMisses] = useState(0);
+  const [board, setBoard] = useState<(string | null)[]>(Array(ROWS * COLS).fill(null));
+  const [note, tell] = useNote('Mueve el bloque y suéltalo en la columna que sigue para formar la palabra.');
+  const [paused, setPaused] = useState(false);
+  const [roundKey, setRoundKey] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [word, art] = words[round]!;
+  const letter = word[placed]!;
+  const expectedCol = placed;
 
-  const nextLetter = useCallback(() => {
-    const letters = [...target, ...shuffle(['A','E','I','O','U','M','P','S']).slice(0, 3)];
-    setBag(shuffle(letters));
-    setFalling({ letter: letters[0]!, col: Math.floor(COLS / 2), row: 0 });
-  }, [target]);
+  const resetWord = useCallback(() => {
+    setPlaced(0);
+    setBoard(Array(ROWS * COLS).fill(null));
+    setPiece({ col: 4, row: 0 });
+    setRoundKey((n) => n + 1);
+  }, []);
 
-  useEffect(() => { nextLetter(); }, [nextLetter]);
-
-  const lock = useCallback((piece: Falling) => {
-    let row = ROWS - 1;
-    while (row > 0 && !board[row * COLS + piece.col]) row--;
-    if (board[row * COLS + piece.col]) row++;
-    if (row >= ROWS) {
-      setBoard(Array(ROWS * COLS).fill(null));
-      setMisses((m) => m + 1);
-      tell('¡Uy! La torre llegó arriba. Empezamos otra vez.', 'try');
-      nextLetter();
+  const land = useCallback((at: Piece) => {
+    if (at.col !== expectedCol) {
+      setMisses((n) => n + 1);
+      tell('¡Casi! Coloca las letras de izquierda a derecha. Inténtalo otra vez.', 'try');
+      resetWord();
       return;
     }
     const next = [...board];
-    next[row * COLS + piece.col] = piece.letter;
+    next[(ROWS - 1) * COLS + at.col] = letter;
     setBoard(next);
-    const word = next.slice((ROWS - 1) * COLS, ROWS * COLS).filter(Boolean).join('');
-    if (word === target) {
-      sfx('good'); say(target.toLowerCase());
-      tell(`¡Palabra formada: ${target.toLowerCase()}!`, 'good');
-      setPlaced((n) => n + 1);
-      if (round + 1 >= words.length) onDone(starsFor(misses, words.length));
-      else {
-        setRound((n) => n + 1);
-        setBoard(Array(ROWS * COLS).fill(null));
+    sfx('good');
+    say(letter.toLowerCase());
+    if (placed + 1 === word.length) {
+      tell(`¡Formaste «${word.toLowerCase()}»! ¡Muy bien!`, 'good');
+      say(word.toLowerCase());
+      if (round + 1 === words.length) {
+        setFinished(true);
+        window.setTimeout(() => onDone(starsFor(misses, words.length)), 850);
+      } else {
+        window.setTimeout(() => {
+          setRound((n) => n + 1);
+          setPlaced(0);
+          setBoard(Array(ROWS * COLS).fill(null));
+          setPiece({ col: 4, row: 0 });
+          setRoundKey((n) => n + 1);
+        }, 850);
       }
-      return;
-    }
-    const remaining = bag.slice(1);
-    if (!remaining.length) {
-      setMisses((m) => m + 1);
-      setBoard(Array(ROWS * COLS).fill(null));
-      tell('Vamos a probar otra vez. Mira las letras de la palabra.', 'try');
-      nextLetter();
     } else {
-      setBag(remaining);
-      setFalling({ letter: remaining[0]!, col: Math.floor(COLS / 2), row: 0 });
+      setPlaced((n) => n + 1);
+      setPiece({ col: 4, row: 0 });
     }
-  }, [board, bag, misses, nextLetter, onDone, round, target, tell, words.length]);
+  }, [board, expectedCol, letter, misses, onDone, placed, resetWord, round, tell, word, words.length]);
 
   useEffect(() => {
-    if (!falling) return;
+    if (paused || finished) return;
     const timer = window.setInterval(() => {
-      setFalling((piece) => {
-        if (!piece) return null;
-        if (piece.row >= ROWS - 1 || board[(piece.row + 1) * COLS + piece.col]) {
-          window.setTimeout(() => lock(piece), 0);
-          return null;
+      setPiece((p) => {
+        if (p.row >= ROWS - 1) {
+          window.setTimeout(() => land(p), 0);
+          return p;
         }
-        return { ...piece, row: piece.row + 1 };
+        return { ...p, row: p.row + 1 };
       });
     }, 850);
     return () => clearInterval(timer);
-  }, [falling, board, lock]);
+  }, [land, paused, finished, roundKey]);
 
-  const move = (delta: number) => setFalling((p) => p ? { ...p, col: Math.max(0, Math.min(COLS - 1, p.col + delta)) } : p);
+  const move = (delta: number) => setPiece((p) => ({ ...p, col: Math.max(0, Math.min(COLS - 1, p.col + delta)) }));
   const drop = () => {
-    if (!falling) return;
-    const piece = { ...falling };
-    let row = piece.row;
-    while (row < ROWS - 1 && !board[(row + 1) * COLS + piece.col]) row++;
-    lock({ ...piece, row });
-    setFalling(null);
+    if (paused || finished) return;
+    land({ ...piece, row: ROWS - 1 });
   };
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
       if (e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); drop(); }
+      if (e.key === 'Escape') setPaused((p) => !p);
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   });
-  const cells = useMemo(() => board.map((letter, i) => ({ letter, active: !!falling && i === falling.row * COLS + falling.col })), [board, falling]);
 
   return (
     <div className="stack word-tetris">
       <div className="card flash word-tetris-prompt">
-        <Art id={art} size={76} />
-        <div><p className="hint-line">Palabra {round + 1} de {words.length}</p><h2>{target.split('').join(' ')}</h2><p>¡Construye la palabra con bloques que caen!</p></div>
+        <Art id={art} size={72} />
+        <div><p className="hint-line">Palabra {round + 1} de {words.length}</p><h2>{word.split('').join(' ')}</h2><p>¡Encaja las letras en orden!</p></div>
       </div>
-      <div className="word-tetris-board" role="grid" aria-label="Tablero de letras">
-        {cells.map((cell, i) => <div key={i} role="gridcell" className={`word-tetris-cell ${cell.active ? 'active' : ''} ${cell.letter ? 'filled' : ''}`}>{cell.active ? falling?.letter : cell.letter}</div>)}
+      <div className="word-tetris-board" role="grid" aria-label="Tablero de bloques de letras">
+        {Array.from({ length: ROWS }, (_, row) => Array.from({ length: COLS }, (_, col) => {
+          const index = row * COLS + col;
+          const active = piece.row === row && piece.col === col;
+          return <div key={index} role="gridcell" className={`word-tetris-cell ${active ? 'active' : ''} ${board[index] ? 'filled' : ''}`}>{board[index] ?? (active ? letter : '')}</div>;
+        }))}
       </div>
-      <p className="hint-line">Coloca las letras de izquierda a derecha en la fila inferior.</p>
+      <p className="hint-line">Siguiente letra: <strong>{letter}</strong> · Bloques colocados: {placed}/{word.length}</p>
       <div className="row word-tetris-controls">
-        <button type="button" className="btn" onClick={() => move(-1)} aria-label="Mover izquierda">◀</button>
-        <button type="button" className="btn primary" onClick={drop}>⬇ Soltar</button>
-        <button type="button" className="btn" onClick={() => move(1)} aria-label="Mover derecha">▶</button>
+        <button type="button" className="btn" onClick={() => move(-1)} disabled={paused || finished} aria-label="Mover izquierda">◀</button>
+        <button type="button" className="btn primary" onClick={drop} disabled={paused || finished}>⬇ Soltar</button>
+        <button type="button" className="btn" onClick={() => move(1)} disabled={paused || finished} aria-label="Mover derecha">▶</button>
+        <button type="button" className="btn small" onClick={() => setPaused((p) => !p)}>{paused ? 'Continuar' : 'Pausa'}</button>
       </div>
       <Coach note={note} />
     </div>
