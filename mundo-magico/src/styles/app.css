@@ -1714,3 +1714,6 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 .podcast-extra strong,.podcast-extra small{color:white!important}
 .podcast-extra-icon{font-size:42px;filter:drop-shadow(0 0 8px #fff)}
 @media(max-width:650px){.podcast-page{padding:12px 12px 32px}.podcast-hero{min-height:360px;align-items:flex-start;padding:24px 20px 170px}.podcast-hero-copy{max-width:100%}.podcast-hero h1{font-size:52px}.podcast-pipo{right:4%;bottom:-32px;transform:scale(.78) rotate(5deg);transform-origin:bottom right}.podcast-planet.planet-a{right:8%;top:12%}.podcast-planet.planet-b{right:4%;top:38%}.podcast-planet.planet-c{right:38%;bottom:18%}.podcast-feature{margin-top:24px}.podcast-filters{width:100%}.podcast-filters button{font-size:12px;padding:8px 11px}.podcast-grid{grid-template-columns:1fr;gap:17px}.podcast-cover{height:150px}}
+
+/* Make room for the new third home destination without squeezing the cards. */
+.extras{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
