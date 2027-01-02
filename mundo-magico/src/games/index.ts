@@ -29,7 +29,7 @@ const g = (id: string, title: string, goal: string, art: string, tint: string, P
 export const GAMES: Game[] = [
   g('abecedario', 'Abecedario mágico', 'Reconoce letras y sus sonidos', 'bloques', 'pink', Alphabet),
   g('palabras', 'Palabras mágicas', 'Ordena letras y forma palabras', 'poción', 'lila', Builder),
-  g('ahorcado', 'Ahorcado feliz', 'Adivina antes de que vuelen los globos', 'nube', 'blush', Hangman),
+  g('ahorcado', 'El ahorcado', 'Adivina la palabra antes de completar el dibujo', 'nube', 'blush', Hangman),
   g('parejas', 'Parejas mágicas', 'Une dibujos y palabras', 'parejas', 'lila', Memory),
   g('arte', 'Estudio de arte', 'Cumple misiones pintando', 'paleta', 'berry', Paint),
   g('reto', 'Reto del español', 'Responde y aprende el porqué', 'trofeo', 'blush', Quiz),
