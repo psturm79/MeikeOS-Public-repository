@@ -6,7 +6,7 @@ import { Pipo } from './art/Pipo.tsx';
 import { useStore } from './components/store.tsx';
 import { Speaker } from './components/ui.tsx';
 import { GAMES, type Game } from './games/index.ts';
-import { say, sfx, unlockAudio, introMagicSfx, introFinishSfx, startAppAmbientMusic } from './lib/audio.ts';
+import { say, sfx, unlockAudio, introMagicSfx, introFinishSfx, startAppAmbientMusic, startBiplaneMotorSfx } from './lib/audio.ts';
 import { gameProgress, levelsOf } from './lib/progress.ts';
 import { PRIZES, spinsAvailable } from './lib/rewards.ts';
 import { Adults, useShelf, Videos } from './screens/Videos.tsx';
@@ -34,7 +34,7 @@ export function App() {
     try {
       unlockAudio();
       introMagicSfx();
-      if (sound) startAppAmbientMusic();
+      if (sound) { startAppAmbientMusic(); startBiplaneMotorSfx(); }
     } catch {
       // Keep the visual welcome flow usable if Web Audio is unavailable.
     }
@@ -82,23 +82,47 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <FireworksCanvas burst={fireworkBurst} />
-      <div className="welcome-biplane-flight" aria-hidden="true">
-        <svg className="welcome-biplane" viewBox="0 0 520 150" role="presentation">
-          <path d="M12 73 Q6 66 16 58 L293 58 Q309 58 317 70 L293 84 L17 84 Q6 82 12 73Z" fill="#fff0f8" stroke="#d52c86" strokeWidth="4"/>
-          <path d="M28 62 L280 62 L291 80 L28 80Z" fill="#f52e91" opacity=".92"/>
-          <text x="155" y="77" textAnchor="middle" fontSize="30" fontWeight="900" fontFamily="system-ui,sans-serif" fill="#fff">Meike ♥</text>
-          <path d="M318 71 Q334 72 345 67" fill="none" stroke="#8b536c" strokeWidth="3" strokeDasharray="5 5"/>
-          <g transform="translate(340 14)">
-            <path d="M31 58 L65 58 L87 72 L53 76 L20 70Z" fill="#f8a7c8" stroke="#8c4774" strokeWidth="4" strokeLinejoin="round"/>
-            <path d="M32 46 L79 46 L99 56 L23 56Z" fill="#ffda65" stroke="#8c4774" strokeWidth="4" strokeLinejoin="round"/>
-            <path d="M40 77 L83 77 L103 88 L34 88Z" fill="#ffda65" stroke="#8c4774" strokeWidth="4" strokeLinejoin="round"/>
-            <path d="M55 58 L66 24 L78 58Z" fill="#8ed9ef" stroke="#8c4774" strokeWidth="3"/>
-            <path d="M20 70 L4 87 L31 81 L43 70" fill="#f36aa8" stroke="#8c4774" strokeWidth="3" strokeLinejoin="round"/>
-            <path d="M88 70 L111 61 L101 78 L83 81" fill="#f36aa8" stroke="#8c4774" strokeWidth="3" strokeLinejoin="round"/>
-            <circle cx="69" cy="65" r="5" fill="#fff"/>
-            <path d="M68 64 Q75 68 80 64" fill="none" stroke="#8c4774" strokeWidth="2"/>
-            <path d="M8 92 Q1 99 10 104" fill="none" stroke="#ff9d31" strokeWidth="5" strokeLinecap="round"/>
+      <div className={`welcome-biplane-flight ${started ? 'is-flying' : ''}`} aria-hidden="true">
+        <svg className="welcome-biplane" viewBox="0 0 640 230" role="presentation">
+          <defs>
+            <linearGradient id="planeWing" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffdf8"/><stop offset="1" stopColor="#ffc5df"/></linearGradient>
+            <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset=".55" stopColor="#ff8fbd"/><stop offset="1" stopColor="#e94e96"/></linearGradient>
+            <linearGradient id="bannerPink" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff8fc4"/><stop offset="1" stopColor="#d92a86"/></linearGradient>
+            <filter id="planeSoftShadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="5"/></filter>
+          </defs>
+          <ellipse cx="288" cy="188" rx="270" ry="12" fill="#9d4b8a" opacity=".12" filter="url(#planeSoftShadow)"/>
+          <path d="M37 99 Q20 103 13 119 Q20 137 42 139 L353 139 Q371 137 385 123 L354 106Z" fill="url(#bannerPink)" stroke="#a72b70" strokeWidth="4" strokeLinejoin="round"/>
+          <path d="M42 110 Q190 105 350 115" fill="none" stroke="#ffd9ec" strokeWidth="3" opacity=".7"/>
+          <path d="M44 132 Q198 142 354 130" fill="none" stroke="#a72b70" strokeWidth="2" opacity=".35"/>
+          <text x="195" y="129" textAnchor="middle" fontSize="39" fontWeight="1000" fontFamily="system-ui, sans-serif" fill="#fff" stroke="#b52d78" strokeWidth="1.2" paintOrder="stroke" letterSpacing="1">Meike</text>
+          <path d="M276 108 C292 91 308 111 293 124 L276 139 L259 124 C244 111 260 91 276 108Z" fill="#ffeff8" stroke="#b52d78" strokeWidth="2.5"/>
+          <path d="M385 121 Q408 119 422 110" fill="none" stroke="#a65a7c" strokeWidth="4" strokeDasharray="7 7" strokeLinecap="round"/>
+          <g transform="translate(397 3)">
+            <path d="M74 83 L191 83 Q205 84 213 98 L191 109 L65 109 Q54 101 74 83Z" fill="url(#planeWing)" stroke="#a65383" strokeWidth="5" strokeLinejoin="round"/>
+            <path d="M77 88 L190 88" stroke="#f08bb8" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M96 105 L181 105" stroke="#f08bb8" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M88 128 L181 128 Q199 128 210 141 L190 151 L74 151 Q65 140 88 128Z" fill="url(#planeWing)" stroke="#a65383" strokeWidth="5" strokeLinejoin="round"/>
+            <path d="M91 135 L190 135" stroke="#f08bb8" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M105 105 L99 128 M180 108 L176 128" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
+            <path d="M119 113 Q129 89 153 89 Q177 89 185 113 L181 128 L112 128Z" fill="#8bdcf2" stroke="#8e4c78" strokeWidth="4"/>
+            <path d="M130 110 Q141 95 158 98" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/>
+            <path d="M46 111 Q67 97 91 105 L184 105 Q204 105 218 119 Q205 137 184 137 L88 137 Q58 137 46 123Z" fill="url(#planeBody)" stroke="#8e4c78" strokeWidth="5" strokeLinejoin="round"/>
+            <path d="M58 121 L200 121" stroke="#fff" strokeWidth="4" opacity=".85"/>
+            <path d="M63 113 L43 91 L55 89 L82 108" fill="#f46ca8" stroke="#8e4c78" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M71 135 L61 156 L82 151 L101 135" fill="#f46ca8" stroke="#8e4c78" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M196 113 L220 99 L215 124 L197 132" fill="#f46ca8" stroke="#8e4c78" strokeWidth="4" strokeLinejoin="round"/>
+            <circle cx="123" cy="139" r="13" fill="#fff" stroke="#8e4c78" strokeWidth="4"/>
+            <circle cx="123" cy="139" r="5" fill="#6c527c"/>
+            <circle cx="178" cy="139" r="13" fill="#fff" stroke="#8e4c78" strokeWidth="4"/>
+            <circle cx="178" cy="139" r="5" fill="#6c527c"/>
+            <path d="M216 112 Q236 119 216 130" fill="none" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
+            <path d="M229 86 Q245 120 229 154" fill="none" stroke="#8e4c78" strokeWidth="6" strokeLinecap="round"/>
+            <path d="M225 120 L240 120" stroke="#ffd45c" strokeWidth="5" strokeLinecap="round"/>
+            <path d="M24 122 L5 108 M24 122 L5 136" stroke="#f4a23a" strokeWidth="5" strokeLinecap="round"/>
+            <path d="M144 153 L137 167 M184 151 L192 166" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
+            <circle cx="148" cy="119" r="3" fill="#fff"/>
           </g>
+          <path d="M632 115 L616 96 M632 115 L616 134" stroke="#e9a1ca" strokeWidth="4" strokeLinecap="round" opacity=".75"/>
         </svg>
       </div>
       <div className="welcome-sparkles" aria-hidden="true">
