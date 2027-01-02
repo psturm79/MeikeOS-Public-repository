@@ -2,7 +2,7 @@
 
 ## Mission
 
-Review, stabilize, and professionally improve the existing **Mundo Mágico de Meike** Spanish-learning web app for a child. Preserve the existing product identity, Pipo mascot, pink/magical visual language, learning intent, and Cloudflare Pages hosting. The goal is **12 complete, polished, genuinely interactive learning games**.
+Review, stabilize, and professionally improve the existing **Mundo Mágico de Meike** Spanish-learning web app for a child. Preserve the existing product identity, Pipo mascot, pink/magical visual language, learning intent, and Cloudflare Pages hosting. The current owner-approved v2.0 scope is **18 complete, polished, genuinely interactive learning games across 60 levels**. The original 12-game specification below remains the foundation; the six-game extension is mandatory and supersedes any older 12-game-only wording.
 
 Repository: https://github.com/psturm79/MeikeOS-Public-repository
 Application directory: `mundo-magico/`
@@ -86,7 +86,7 @@ mundo-magico/
 5. **Estudio de arte** — drawing and coloring with touch-friendly controls.
 6. **Reto del español / Quiz** — varied questions, instant explanations, progressive difficulty.
 
-## Six new games — add exactly these six
+## Games 7–12 — original expansion
 
 7. **Escucha y encuentra** — play a Spanish word or short phrase using browser speech synthesis; child taps the matching illustration. Include replay, slower playback, and a mute/voice fallback. Do not depend on a particular voice being installed.
 8. **Construye la frase** — drag/tap word tiles into a correct sentence; support subject, verb, object, punctuation, and simple sentence patterns. Provide hints and gentle correction.
@@ -127,7 +127,7 @@ Aim for a premium, playful, child-friendly learning product:
 - `npm test` succeeds.
 - `npm run build` succeeds.
 - Add unit tests for game logic (especially memory matching, word building, sentence validation, scoring, and progress).
-- Add Playwright end-to-end smoke tests for all 12 games: open, play at least one interaction, see feedback, reset/return.
+- Add Playwright end-to-end smoke tests for all 18 games: open, play at least one interaction, see feedback, reset/return.
 - Test mobile viewport(s), including approximately 390×844 and 430×932.
 - Confirm all bundled images/assets resolve and are not zero-byte/blank.
 - Confirm no uncaught browser console errors.
@@ -139,12 +139,34 @@ Aim for a premium, playful, child-friendly learning product:
 
 1. A concise audit report of the current code, architecture, bugs, risks, and deployment configuration.
 2. A proposed migration plan that preserves hosting and domain.
-3. The complete React + TypeScript implementation with 12 games.
+3. The complete React + TypeScript implementation with all 18 games and 60 levels.
 4. Local illustrations and any necessary sound assets, with licensing noted.
 5. Tests, linting, type checks, and CI workflow.
 6. Updated README with setup, development, testing, build, and deployment instructions.
 7. A pull request from `claude/mundo-magico-review` to `main`, with screenshots or recordings of the real app at mobile and desktop sizes.
 8. A clear list of what was actually tested and what remains unverified.
+
+
+## Owner-approved v2.0 extension — games 13–18
+
+This section is the authoritative extension to the original 12-game brief. The complete catalogue is **18 games / 60 levels**. Do not treat the original 12-game target as the final scope.
+
+13. **Pipo: La aventura retro** — a polished side-scrolling platform adventure with 3 worlds and 9 levels. Keep Pipo recognizable and consistent with the canonical mascot. Include responsive controls, obstacles, collectibles, clear level progression, original background ambience and effects, and accessible touch controls.
+14. **Tetris de palabras** — a falling-block-inspired vocabulary puzzle. Letters or word pieces descend into a playfield; the child arranges them to complete Spanish words. Include three difficulty levels, clear preview/feedback, pause/restart, keyboard and touch controls, and a relaxed mode that does not punish younger learners.
+15. **Supermercado mágico 3D** — a friendly 3D-style supermarket exploration game. The child finds requested items such as milk, meat, vegetables, cheese, chocolate and ice cream, places them in a basket, interacts with the cashier, answers simple vocabulary/quantity prompts and completes checkout. Use locally bundled artwork, clear navigation, touch-friendly interaction and no real payments or personal data.
+16. **La grúa de letras de Pipo** — a pink 3D-style mechanical claw machine with Pipo's face. Collect letters in the correct order to build Spanish words. Make the claw's movement and collision/selection feedback understandable and reliable on touch screens.
+17. **Dardos mágicos 3D** — a dimensional/neon dart arena. Launch darts at letter choices in order to complete Spanish words. Include three difficulty levels, gentle corrective feedback, touch-friendly controls, original synthesized dart/impact sounds, and a full-viewport victory celebration.
+18. **Space Invaders: Oraciones galácticas** — a child-friendly space-invaders-inspired game. Shoot/select alien ships carrying words in the correct order to build complete Spanish sentences. Include three difficulty levels, laser/impact sounds, a responsive playfield and a full-viewport victory celebration.
+
+### Shared v2.0 quality requirements
+- Preserve the canonical Pipo image and character design; do not redraw, replace or distort the mascot.
+- Keep the established pink magical identity while maintaining readable contrast.
+- All games need a real playable loop, understandable objective, meaningful feedback, replay/reset and working progress.
+- Use local assets for essential artwork and sounds. No remote dependencies for core gameplay.
+- Sound must not autoplay before a user gesture and must respect the global sound control.
+- Victory effects must be rendered in a viewport-level fixed overlay, not clipped by a game card; decorative layers should not block interaction.
+- Respect reduced-motion preferences and support iPhone Safari, Android and desktop layouts.
+- Tests must cover all 18 games, not just the original 12. Report any browser/device checks that were not actually performed.
 
 ## Deployment safety
 
