@@ -11,6 +11,7 @@ import { PRIZES, spinsAvailable } from './lib/rewards.ts';
 import { Adults, useShelf, Videos } from './screens/Videos.tsx';
 import { Wheel } from './screens/Wheel.tsx';
 import { Podcasts } from './screens/Podcasts.tsx';
+import { MusicStudio } from './screens/MusicStudio.tsx';
 
 const route = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
 
@@ -63,7 +64,8 @@ export function App() {
         : id === 'ruleta' ? <Wheel />
           : id === 'videos' ? <Videos />
             : id === 'podcasts' ? <Podcasts />
-              : id === 'adultos' ? <Adults /> : <Home />}
+              : id === 'musica' ? <MusicStudio />
+                : id === 'adultos' ? <Adults /> : <Home />}
     </div>
   );
 }
@@ -246,6 +248,7 @@ function Home() {
           ? <a className="extra quiet" href="#/adultos"><Art id="libro" size={48} /><span><strong>Adultos</strong></span></a>
           : <a className="extra" href="#/videos"><Art id="oreja" size={48} /><span><strong>Vídeos</strong><small>para aprender</small></span></a>}
         <a className="extra podcast-extra" href="#/podcasts"><span className="podcast-extra-icon">🎧</span><span><strong>Radio Pipo</strong><small>Podcasts infantiles</small></span></a>
+        <a className="extra music-extra" href="#/musica"><span className="music-extra-icon">🎹</span><span><strong>Estudio musical</strong><small>6 juegos de música</small></span></a>
       </nav>
       <h2>Elige un juego</h2>
       <nav className="grid" aria-label="Juegos">
