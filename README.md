@@ -1,135 +1,153 @@
-# MeikeOS 🐧
+# MeikeOS & Mundo Mágico de Meike 🌸🐧
 
 <p align="center">
-  <img src="assets/meikeos-logo.svg" alt="MeikeOS — Learn, Create, Explore" width="900">
+  <img src="assets/meikeos-logo.svg" alt="MeikeOS — Learn, Create, Explore" width="760">
 </p>
 
 <p align="center">
-  <strong>Learn. Create. Explore.</strong><br>
-  A Debian-based learning desktop designed to help children explore technology safely and creatively.
+  <strong>Learn · Create · Explore</strong><br>
+  An open-source family learning project combining a Debian-based desktop and a playful Spanish-learning web experience.
 </p>
 
 <p align="center">
-  <a href="https://meikeos.polsia.io/">Official MeikeOS website</a> ·
-  <a href="https://github.com/psturm79/MeikeOS-Public-repository/actions">Builds & downloads</a> ·
-  <a href="https://github.com/psturm79/MeikeOS-Public-repository/issues">Report an issue</a>
+  <a href="https://meikeos.polsia.io/">MeikeOS website</a> ·
+  <a href="https://mundo-magico-meike.pages.dev/">Mundo Mágico web app</a> ·
+  <a href="https://github.com/psturm79/MeikeOS-Public-repository/actions">GitHub Actions</a> ·
+  <a href="https://github.com/psturm79/MeikeOS-Public-repository/issues">Issues</a> ·
+  <a href="https://github.com/psturm79/MeikeOS-Public-repository/pulls">Pull requests</a>
 </p>
 
-## Project overview
+> **Development repository.** MeikeOS desktop images and Mundo Mágico are evolving projects. Features, hardware support, and release readiness must be judged by the current CI results and the specific status notes below—not by roadmap items or screenshots alone.
 
-MeikeOS is an open-source Debian-based learning desktop project built with care for Meike and intended to be useful to families and schools.
+## What lives in this repository?
 
-| Field | Details |
+This repository contains two related but independently deployable projects:
+
+| Project | Purpose | Location | Current direction |
+|---|---|---|---|
+| **MeikeOS** | Debian-based learning desktop for children and families | Repository root, `profiles/`, `scripts/`, `assets/`, `docs/` | AMD64 KDE Plasma and lightweight XFCE builds; ARM64/Raspberry Pi targets are planned |
+| **Mundo Mágico de Meike** | Responsive Spanish-learning web app with games, stories, audio and Pipo | `mundo-magico/` | v2.0 development scope: 18 games and 60 levels |
+
+## MeikeOS — Debian-based learning desktop
+
+MeikeOS is an open-source Debian-based desktop project created for learning, creativity and exploration. It aims to provide approachable desktop editions for different computer capabilities.
+
+| Detail | Current project information |
 |---|---|
-| Project | MeikeOS |
+| Base system | Debian 13 (Trixie) |
+| AMD64 editions | KDE Plasma and lightweight XFCE |
+| Language choices | English, Dutch and Spanish locale/keyboard options |
+| Planned hardware | Generic ARM64, Raspberry Pi 4 and Raspberry Pi 5 |
+| License | MIT for original project code/configuration; third-party software retains its own licenses |
 | Website | [meikeos.polsia.io](https://meikeos.polsia.io/) |
-| Repository | [psturm79/MeikeOS-Public-repository](https://github.com/psturm79/MeikeOS-Public-repository) |
-| Visibility | Public |
-| License | MIT |
-| Base system | Debian 13 Trixie |
-| Current architecture | AMD64 (Intel / AMD x86-64) |
-| Desktop editions | KDE Plasma and XFCE |
-| Languages / locale choices | English, Dutch and Spanish |
-| Planned targets | Generic ARM64, Raspberry Pi 4 and Raspberry Pi 5 |
 
-> **Development status: early preview.** Both AMD64 profiles build in GitHub Actions and pass the configured QEMU BIOS and UEFI launch smoke checks. These checks do not certify compatibility with every physical computer or prove that all desktop features work correctly. ARM64 and Raspberry Pi targets are planned, not released.
+**Hardware status:** AMD64 build profiles and automated virtual-machine smoke checks are present. Passing a QEMU boot check does not establish compatibility with every physical computer. ARM64 and Raspberry Pi targets remain planned until dedicated images and device testing are available.
 
-## Desktop previews
+### Build artifacts
 
-**No verified desktop screenshots are currently published.** The previous images showed Linux boot-console messages, not KDE Plasma or XFCE desktops. They have been removed rather than misrepresented. The CI capture now requires recognizable desktop-shell labels before it can publish a preview.
+Use [GitHub Actions](https://github.com/psturm79/MeikeOS-Public-repository/actions) to find the latest successful workflow run and its downloadable artifacts. Workflow artifacts may require GitHub sign-in and expire according to GitHub's retention policy. Always verify an ISO against its accompanying SHA-256 checksum before use.
 
-## Download the latest AMD64 builds
+These are development builds unless a release is explicitly published under [GitHub Releases](https://github.com/psturm79/MeikeOS-Public-repository/releases). Back up important data and test in a disposable virtual machine or computer.
 
-Latest successful ISO build: [MeikeOS CI run #47](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52659771439), completed on 30 December 2026.
+### Build locally
 
-- **KDE:** [Download ISO artifact ZIP — approximately 4.17 GB](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52659771439/artifacts/18204402261)
-- **Light (XFCE):** [Download ISO artifact ZIP — approximately 2.79 GB](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52659771439/artifacts/18203634843)
-
-Each ZIP contains the ISO image and its SHA-256 checksum. GitHub requires you to sign in to download workflow artifacts; if you open an artifact link while signed out, GitHub may show a 404 page. These artifacts expire on 30 March 2027.
-
-The XFCE screenshot is also available directly without downloading a workflow artifact:
-[Open MeikeOS Light desktop PNG](https://raw.githubusercontent.com/psturm79/MeikeOS-Public-repository/main/docs/previews/MeikeOS-amd64-light-desktop.png)
-
-After extracting an ISO ZIP, verify the image using the supplied checksum file, for example:
-
-```bash
-sha256sum -c MeikeOS-amd64-kde-amd64.iso.sha256
-```
-
-These are development builds, not stable releases. Back up important data before testing and use a disposable computer or virtual machine where possible.
-
-## Editions
-
-- **MeikeOS KDE:** KDE Plasma desktop for modern AMD64 PCs and laptops.
-- **MeikeOS Light:** lightweight XFCE desktop intended for lower-resource AMD64 computers.
-
-Both profiles are based on Debian 13 Trixie amd64 and include the Debian Installer live launcher. The installer flow and resulting installed system still require further virtual-machine and physical-hardware testing.
-
-## Hardware targets
-
-| Profile | Hardware | Status |
-|---|---|---|
-| `amd64-kde` | Intel / AMD 64-bit PCs and laptops | CI build configured; physical hardware testing pending |
-| `amd64-light` | Lower-resource Intel / AMD 64-bit PCs | CI build configured; physical hardware testing pending |
-| `arm64-desktop` | Generic ARM64 UEFI computers | Planned; device-specific validation required |
-| `rpi4` | Raspberry Pi 4 | Planned; dedicated image workflow required |
-| `rpi5` | Raspberry Pi 5 | Planned; dedicated image workflow required |
-
-There is no single image that supports every computer. Firmware, bootloaders, graphics, Wi-Fi and audio vary by device. A profile is not considered hardware-supported until it boots and passes tests on named reference devices.
-
-## Build and CI
-
-GitHub Actions validates the profile configuration, builds the two AMD64 live images, checks ISO boot metadata, runs QEMU BIOS and UEFI launch smoke tests, captures graphical boot previews and uploads the resulting artifacts.
-
-- [Latest successful CI run #41](https://github.com/psturm79/MeikeOS-Public-repository/actions/runs/52652027771)
-- [All GitHub Actions runs](https://github.com/psturm79/MeikeOS-Public-repository/actions)
-
-To build locally on a clean Debian 13 (Trixie) AMD64 build host:
+On a clean Debian 13 AMD64 build host, install the required tools:
 
 ```bash
 sudo apt update
 sudo apt install -y live-build debootstrap squashfs-tools xorriso \
   isolinux syslinux-common grub-pc-bin grub-efi-amd64-bin \
   dosfstools mtools rsync
+```
 
+Then enter the profile you want to build:
+
+```bash
 cd profiles/amd64-kde   # or profiles/amd64-light
 sudo lb config
 sudo lb build
 ```
 
-The generated ISO is placed in the profile directory. Use a disposable build VM with sufficient disk space.
+The generated ISO is placed in the profile directory. Follow the profile-specific documentation and workflow for the authoritative build procedure.
 
-## Languages
+## Mundo Mágico de Meike — Spanish learning through play
 
-Dutch, English and Spanish locale and keyboard choices are configured. This does not guarantee that every installer screen and application is translated.
+<https://mundo-magico-meike.pages.dev/>
 
-## Project structure
+Mundo Mágico is a child-friendly Spanish-learning web app built around the Pipo mascot, a pink magical visual identity, short activities and encouraging feedback. The app is designed for touch as well as desktop use.
 
-- `profiles/amd64-kde`: KDE Plasma AMD64 profile.
-- `profiles/amd64-light`: lightweight XFCE AMD64 profile.
-- `profiles/arm64-desktop`: planned generic ARM64 UEFI target.
-- `profiles/rpi4`: planned Raspberry Pi 4 target.
-- `profiles/rpi5`: planned Raspberry Pi 5 target.
-- `assets/`: project logo and icon.
-- `docs/`: build matrix, security model, roadmap and generated desktop previews.
+### v2.0 catalogue — 18 games, 60 levels
 
-## Child safety — read before use
+| Games | Activity |
+|---|---|
+| 1–12 | Original educational catalogue: alphabet, vocabulary, spelling, memory, drawing, quiz, listening, sentence building, stories, verbs, sorting and reading |
+| 13 | **Pipo: La aventura retro** — platform adventure with 3 worlds and 9 levels |
+| 14 | **Tetris de palabras** — word-building puzzle inspired by falling-block games |
+| 15 | **Supermercado mágico 3D** — find products, learn food vocabulary and complete a checkout |
+| 16 | **La grúa de letras de Pipo** — collect letters with a pink mechanical claw to form words |
+| 17 | **Dardos mágicos 3D** — hit letter targets in the correct order to complete words |
+| 18 | **Space Invaders: Oraciones galácticas** — select word-carrying invaders in order to build sentences |
 
-MeikeOS is **not yet a finished child-safe operating system**. The current images are development previews. A complete parent administrator / standard child account setup, robust application restrictions, screen-time enforcement and tested web filtering are not implemented. DNS filtering, browser SafeSearch and ordinary desktop restrictions can be bypassed and do not replace adult supervision.
+The current PR scope documents 60 levels in total. Game implementation and tests are still subject to the live branch and CI status; a catalogue entry is not, by itself, proof that a game is finished or validated.
 
-Do not use the preview as a child's unsupervised daily computer. Do not store sensitive child data in the system. Keep administrator credentials private, apply updates and test controls on actual hardware before use.
+### Product and accessibility principles
 
-## Documentation and community
+- Preserve the established Pipo mascot and recognizable pink/turquoise identity.
+- Use natural, encouraging Latin American Spanish.
+- Make the experience responsive for phones, tablets and desktop browsers.
+- Provide touch-friendly controls, clear instructions, hints and supportive feedback.
+- Respect `prefers-reduced-motion`; avoid autoplay and respect the global sound control.
+- Keep essential artwork and sounds local to the app where practical.
+- Keep child progress local and non-sensitive. Do not add advertising, behavioral tracking, public leaderboards or child accounts without an explicit, reviewed requirement.
+- Do not claim physical iPhone/iPad validation unless it has actually been performed.
 
-- [Official website](https://meikeos.polsia.io/)
-- [Project roadmap](docs/ROADMAP.md)
-- [Security notes](docs/SECURITY.md)
-- [Build matrix](docs/BUILD-MATRIX.md)
-- [GitHub issues](https://github.com/psturm79/MeikeOS-Public-repository/issues)
-- [Contributing](https://github.com/psturm79/MeikeOS-Public-repository)
+### Development
 
-Issues and pull requests are welcome. Do not submit personal information about children, credentials, private browsing data or identifying screenshots.
+The web app is in `mundo-magico/`. Its current stack and scripts are defined by that directory's `package.json` and TypeScript/Vite configuration. From the app directory:
+
+```bash
+cd mundo-magico
+npm ci
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Run the commands supported by the current package scripts; if a script is absent or named differently, inspect `package.json` rather than assuming. Playwright browser tests and any additional CI checks are documented in the app and workflow files.
+
+The app is hosted as a static site on Cloudflare Pages. The existing project and domain should be preserved. A successful deployment status alone is not proof that the app renders correctly: check the page, assets, browser console and responsive layouts.
+
+## Repository layout
+
+- `profiles/` — MeikeOS build profiles.
+- `scripts/` — build and maintenance scripts.
+- `assets/` — MeikeOS branding and shared repository assets.
+- `docs/` — operating-system build, security, roadmap and preview documentation.
+- `mundo-magico/` — Spanish-learning web app, tests and handoff documentation.
+- `.github/workflows/` — automated build, validation and security workflows.
+
+## Child safety and limitations
+
+Neither project should be described as a fully certified child-safe environment. MeikeOS development images are not yet a finished supervised operating system; application restrictions, screen-time controls and robust web filtering require implementation and real-device validation. Ordinary DNS filtering and browser settings can be bypassed and do not replace adult supervision.
+
+Mundo Mágico is a learning app, not a child-monitoring or account platform. Keep personal information out of issues, logs, screenshots and test fixtures. Do not commit credentials, API tokens, private browsing data or identifying information about a child.
+
+## Contributing and project workflow
+
+1. Read the relevant project documentation before making changes.
+2. Keep changes scoped to the project being modified.
+3. Run the relevant lint, type-check, unit, build and end-to-end checks.
+4. Describe exactly what was tested and what remains unverified.
+5. Never commit secrets or personal data.
+
+For the active Mundo Mágico v2.0 work, use the review branch `claude/mundo-magico-review`. Do not modify `main`, merge the pull request, change production hosting, or bypass security checks without the repository owner's explicit authorization.
+
+- [Open issues](https://github.com/psturm79/MeikeOS-Public-repository/issues)
+- [Open pull requests](https://github.com/psturm79/MeikeOS-Public-repository/pulls)
+- [Actions and CI](https://github.com/psturm79/MeikeOS-Public-repository/actions)
+- [Releases](https://github.com/psturm79/MeikeOS-Public-repository/releases)
 
 ## License
 
-Original project configuration and code are MIT licensed. Third-party applications retain their own licenses; consult their respective projects and Debian package metadata.
+The repository's original project code and configuration are MIT licensed. Third-party applications, libraries, fonts, artwork and other bundled materials may have separate terms; consult their respective license notices. See [LICENSE](LICENSE).
