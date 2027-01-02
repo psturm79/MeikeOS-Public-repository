@@ -114,12 +114,12 @@ export function paint(g: CanvasRenderingContext2D, r: Race, level: number, steer
     // Twin rocket flames and a trail of smoke behind Pipo's kart.
     for (const x of [px - 24, px + 24]) {
       ([[13, 58, '#ff4f2e'], [9, 42, '#ffb02e'], [5, 24, '#fff7b0']] as const).forEach(([wide, long, color], i) => {
-        g.fillStyle = color; g.beginPath(); g.moveTo(x - wide, py - 26); g.lineTo(x + wide, py - 26); g.lineTo(x, py - 26 + long + (calm ? 0 : Math.sin(clock * 45 + i + x) * 9)); g.fill();
+        g.fillStyle = color; g.beginPath(); g.moveTo(x - wide, py - 46); g.lineTo(x + wide, py - 46); g.lineTo(x, py - 46 + long + (calm ? 0 : Math.sin(clock * 45 + i + x) * 9)); g.fill();
       });
-      if (!calm) for (let i = 0; i < 5; i++) { const age = (clock * 2.5 + i / 5) % 1; g.fillStyle = `rgba(255,255,255,${0.55 * (1 - age)})`; g.beginPath(); g.arc(x + Math.sin(i * 7 + clock * 9) * 22 * age, py - 4 + age * 18, 4 + age * 13, 0, 7); g.fill(); }
+      if (!calm) for (let i = 0; i < 5; i++) { const age = (clock * 2.5 + i / 5) % 1; g.fillStyle = `rgba(255,255,255,${0.55 * (1 - age)})`; g.beginPath(); g.arc(x + Math.sin(i * 7 + clock * 9) * 22 * age, py - 12 + age * 18, 4 + age * 13, 0, 7); g.fill(); }
     }
   }
-  kart(g, px, py + (calm ? 0 : Math.sin(clock * 30) * (r.speed > 5 ? 1.5 : 0)), 104, '#ff3f95', 'pipo', steer * 0.09);
+  kart(g, px, py - (r.boost > 0 ? 40 : 0) + (calm ? 0 : Math.sin(clock * 30) * (r.speed > 5 ? 1.5 : 0)), 104, '#ff3f95', 'pipo', steer * 0.09);
   if (r.finished && !calm) for (let i = 0; i < 90; i++) { g.fillStyle = `hsl(${i * 47} 90% 60%)`; g.fillRect((i * 67) % W, (i * 41 + clock * 130) % H, 6, 10); }
   g.restore();
 }
