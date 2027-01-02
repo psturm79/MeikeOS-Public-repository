@@ -283,7 +283,7 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <path d="M 94 230 C 148 97 352 97 406 230" />
       </svg>
       <div className="cinema-pipo-stage">
-        <button type="button" className="cinema-character cinema-pipo friend-vocal-button cinema-pipo-button" aria-label="Pipo cuenta un chiste" onClick={() => { sfx('tap'); say('¡Hola, Pupi! ¡Vamos a jugar!'); }}><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></button>
+        <button type="button" className="cinema-character cinema-pipo friend-vocal-button cinema-pipo-button" aria-label="Pipo cuenta un chiste" onClick={() => { sfx('tap'); say('¡Hola, Pupi! ¡Vamos a jugar!'); }}><div className="character-art"><Pipo size={300} mood={welcome ? "watch" : "cheer"} /></div><b>Pipo</b></button>
       </div>
       <div className="cinema-cast cinema-animal-row">
         <button type="button" className="cinema-character friend-giraffe friend-vocal-button" aria-label="Jirafa: escuchar la vocal a" onClick={() => { sfx('tap'); say('a'); }}><div className="character-art"><Art id="jirafa" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true" >a</span><b>Jirafa</b></button>
