@@ -1645,3 +1645,16 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 .game-card:nth-child(5n+2) .game-logo-art-wrap{transform:rotate(3deg)}
 .game-card:nth-child(3n) .game-logo-art-wrap{transform:rotate(0)}
 @media(hover:hover){.game-card:hover .game-logo-art-wrap{transform:translateY(-3px) rotate(0) scale(1.05);transition:transform .22s ease}}
+
+/* Cosmic candy edition — oversized, high-energy game art. */
+.game-logo{border-radius:30%!important;background:radial-gradient(circle at 50% 45%,#fff5ff 0%,#ff4fc7 32%,#8d35ef 68%,#28105e 100%)!important;box-shadow:0 0 0 3px #fff,0 0 18px #ff4fd8,0 0 34px #8b42ff,inset 0 0 22px #fff8!important;overflow:visible}
+.game-logo:before{inset:3%!important;border:2px solid #fff!important;border-radius:26%!important;box-shadow:0 0 18px #ff4fd8,inset 0 0 18px #fff8!important}
+.game-logo-halo{inset:0!important;border-radius:30%!important;background:conic-gradient(from 0deg,#ff4fc7,#ffda55,#61e9ff,#9a5bff,#ff4fc7)!important;opacity:.72!important;filter:blur(15px)!important}
+.game-logo-art-wrap{width:96%!important;height:96%!important;border:2px solid rgba(255,255,255,.9)!important;border-radius:27%!important;background:linear-gradient(145deg,#fff8ff 0%,#ffd1f4 38%,#b5a0ff 100%)!important;box-shadow:0 0 0 3px #ff7bdf,0 0 20px #ff52d5,0 12px 24px rgba(44,8,90,.38),inset 0 3px 7px #fff!important;transform:rotate(-2deg) scale(1.02)!important;overflow:visible!important}
+.game-logo-art{width:100%!important;height:100%!important;filter:drop-shadow(0 5px 3px rgba(52,0,95,.35)) drop-shadow(0 0 8px rgba(255,255,255,.75))!important}
+.game-logo-spark{font-size:clamp(20px,4vw,30px)!important;color:#fff!important;text-shadow:0 0 5px #fff,0 0 12px #ff38c7,0 0 20px #8c4cff!important}
+.game-logo-spark.spark-one{left:2%!important;top:0!important}.game-logo-spark.spark-two{right:1%!important;bottom:0!important}
+@keyframes cosmic-logo-pulse{0%,100%{filter:drop-shadow(0 0 5px #ff4acb)}50%{filter:drop-shadow(0 0 14px #51eaff)}}
+.game-logo-art-wrap{animation:cosmic-logo-pulse 2.8s ease-in-out infinite}
+@media(hover:hover){.game-card:hover .game-logo-art-wrap{transform:translateY(-5px) rotate(2deg) scale(1.1)!important}}
+@media(prefers-reduced-motion:reduce){.game-logo-art-wrap{animation:none!important}}
