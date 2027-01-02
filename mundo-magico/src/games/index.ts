@@ -18,6 +18,8 @@ import { Verbs } from './Verbs.tsx';
 import { WordTetris } from './WordTetris.tsx';
 import { DartLetters } from './DartLetters.tsx';
 import { SpaceSentences } from './SpaceSentences.tsx';
+import { MeteorRacing } from './MeteorRacing.tsx';
+import { PhraseScramble } from './PhraseScramble.tsx';
 
 export interface Game { id: string; title: string; goal: string; art: string; tint: string; Play: ComponentType<GameProps> }
 const g = (id: string, title: string, goal: string, art: string, tint: string, Play: Game['Play']): Game => ({ id, title, goal, art, tint, Play });
@@ -41,4 +43,6 @@ export const GAMES: Game[] = [
   g('grua-pipo', 'La grúa de letras de Pipo', 'Atrapa letras con el brazo mecánico y forma palabras', 'bloques', 'berry', PipoCrane),
   g('dardos-letras', 'Dardos mágicos 3D', 'Lanza dardos y acierta las letras para formar palabras', 'trofeo', 'pink', DartLetters),
   g('space-invaders-frases', 'Space Invaders: Oraciones galácticas', 'Dispara a los invasores en orden y construye oraciones', 'saltar', 'lila', SpaceSentences),
+  g('pipo-meteor-racing', 'Pipo Meteor: Carrera Extrema', 'Compite por ciudades, desiertos, autopistas y pistas cósmicas', 'correr', 'berry', MeteorRacing),
+  g('pipo-frase-scramble', 'Pipo Phrase Scramble', 'Ordena palabras y construye frases cada vez más brillantes', 'libro', 'pink', PhraseScramble),
 ];
