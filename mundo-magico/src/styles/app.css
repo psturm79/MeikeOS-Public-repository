@@ -2020,6 +2020,6 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   50%{translate:0 -11px;rotate:4deg}
 }
 @media(max-width:600px){
-  .cinema-space-decor .space-saturn{right:10%!important;top:8%!important;width:clamp(82px,22vw,112px)}
+  .cinema-space-decor .space-saturn{right:10%!important;top:1%!important;width:clamp(82px,22vw,112px)}
 }
 @media(prefers-reduced-motion:reduce){.cinema-space-decor .space-saturn{animation:none!important}}
