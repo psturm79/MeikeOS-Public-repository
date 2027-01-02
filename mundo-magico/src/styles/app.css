@@ -1552,3 +1552,76 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .welcome-intro .welcome-copy .welcome-new-year {font-size:clamp(22px,6vw,29px)!important}
   .welcome-intro .welcome-copy .welcome-subtitle {display:none!important}
 }
+
+
+/* v2.1 — Pipo Meteor Racing: vivid arcade tracks, readable mobile controls. */
+.meteor-racing{gap:12px}
+.race-hud{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:2px solid #fff;border-radius:24px;background:linear-gradient(125deg,#fff,#ffe0f1 52%,#e5dcff);box-shadow:var(--shadow);text-align:left}
+.race-hud h2{font-size:clamp(20px,5vw,28px);margin:5px 0}
+.race-hud p{margin:0;color:var(--muted);font-size:13px;font-weight:700}
+.race-hud>strong{display:grid;place-items:center;min-width:66px;padding:8px;border-radius:18px;background:#fff;color:var(--pink);font-size:23px}
+.race-hud>strong small{font-size:9px;letter-spacing:.1em;color:var(--muted)}
+.race-chip{display:inline-flex;padding:5px 10px;border-radius:999px;background:#fff;font-size:10px;font-weight:950;letter-spacing:.08em}
+.race-world{position:relative;isolation:isolate;width:100%;height:clamp(270px,52vw,390px);overflow:hidden;border:4px solid #fff;border-radius:28px;box-shadow:0 10px 0 rgba(87,42,128,.15),0 20px 34px rgba(87,42,128,.2);background:linear-gradient(#72d6ff 0 52%,#a7e8a2 52%);--road:#47445d}
+.race-sky{position:absolute;inset:0 0 43%;overflow:hidden}
+.race-sun{position:absolute;top:12px;right:18px;font-size:36px;filter:drop-shadow(0 5px 8px #fff)}
+.race-cloud{position:absolute;width:74px;height:24px;border-radius:30px;background:#fff;opacity:.85;box-shadow:20px -9px 0 -3px #fff,-17px -5px 0 -5px #fff;animation:race-cloud 8s ease-in-out infinite alternate}
+.race-cloud.cloud-a{left:10%;top:24%}.race-cloud.cloud-b{right:25%;top:50%;scale:.7;animation-duration:12s}
+.race-landmark{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);font-size:clamp(64px,18vw,130px);filter:drop-shadow(0 10px 5px #52375c44)}
+.race-road{position:absolute;left:0;right:0;bottom:0;height:53%;background:linear-gradient(90deg,#363247,#57536b 50%,#363247);border-top:8px solid #fff;overflow:hidden}
+.race-road:before,.race-road:after{content:"";position:absolute;top:0;bottom:0;width:8px;background:repeating-linear-gradient(to bottom,#fff 0 25px,transparent 25px 48px);opacity:.75}
+.race-road:before{left:4%}.race-road:after{right:4%}
+.race-lanes{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.race-lanes i{border-right:4px dashed rgba(255,255,255,.65);animation:race-road 0.6s linear infinite}
+.race-lanes i:last-child{border:0}
+.race-obstacle{position:absolute;top:15%;z-index:2;transform:translateX(-50%);font-size:clamp(27px,7vw,42px);filter:drop-shadow(0 5px 4px #0008);animation:race-bob .7s ease-in-out infinite alternate}
+.race-player{position:absolute;bottom:5%;z-index:3;display:grid;justify-items:center;transform:translateX(-50%);transition:left .2s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 8px 5px #0007)}
+.race-player span{font-size:clamp(42px,11vw,62px);line-height:1}
+.race-player b{padding:2px 8px;border-radius:99px;background:#ff4eaa;color:#fff;font-size:9px;letter-spacing:.1em}
+.race-speed-lines{position:absolute;inset:0;pointer-events:none}
+.race-speed-lines i{position:absolute;top:15%;width:3px;height:30px;background:#fff9;animation:race-speed .65s linear infinite}
+.race-speed-lines i:nth-child(1){left:22%}.race-speed-lines i:nth-child(2){left:43%;animation-delay:-.3s}.race-speed-lines i:nth-child(3){left:65%;animation-delay:-.15s}.race-speed-lines i:nth-child(4){left:82%;animation-delay:-.4s}.race-speed-lines i:nth-child(5){left:9%;animation-delay:-.2s}
+.race-track-label{position:absolute;top:10px;left:10px;z-index:4;padding:7px 10px;border:1px solid #fff9;border-radius:14px;background:#fffD;color:#4b275e;font-weight:950;letter-spacing:.06em}
+.race-track-label small{display:block;font-size:9px;color:#8a467c}
+.race-city{background:linear-gradient(#73d8ff 0 52%,#72bd8b 52%)}.race-desert{background:linear-gradient(#ffbd78 0 52%,#d99a52 52%)}.race-highway{background:linear-gradient(#a6d9ff 0 52%,#69ae8b 52%)}
+.race-night{background:linear-gradient(#171b58 0 52%,#34245d 52%);--road:#24213f}.race-night .race-sun{filter:drop-shadow(0 0 16px #b4a1ff)}
+.race-meteor{background:linear-gradient(#120c3e 0 52%,#3b286a 52%);--road:#25213f}.race-meteor .race-sun{filter:drop-shadow(0 0 20px #ff8cde)}
+.race-night .race-landmark,.race-meteor .race-landmark{filter:drop-shadow(0 0 14px #bfa5ff)}
+.race-progress{width:100%;height:14px;overflow:hidden;border:2px solid #fff;border-radius:99px;background:#e8d4ed;box-shadow:inset 0 2px 4px #6b3b6b22}
+.race-progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ff5cb3,#ffd54a,#53d9c8);box-shadow:0 0 14px #ff5cb3;transition:width .25s}
+.race-score{display:flex;justify-content:space-around;flex-wrap:wrap;gap:8px;width:100%;font-weight:900;color:#67345e}
+.race-score span{padding:8px 12px;border:2px solid #fff;border-radius:99px;background:#fff9}
+.race-controls{display:flex;align-items:center;gap:10px;width:100%}
+.race-controls .btn{flex:1;min-height:60px;font-size:22px}
+.race-controls .race-boost{flex:2;background:linear-gradient(135deg,#ff4ba6,#8d42dc);border-color:#fff;box-shadow:0 6px 0 #7b2c88,0 12px 20px #7b2c8833;letter-spacing:.04em}
+.race-lane-pick{display:flex;gap:8px;width:100%}
+.race-lane-pick button{flex:1;min-height:42px;border:2px solid #fff;border-radius:14px;background:#fff8;font-weight:800}
+.race-lane-pick button.selected{background:#7133a8;color:#fff;border-color:#fff}
+.race-finish{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:16px;border:3px solid #fff;border-radius:26px;background:linear-gradient(135deg,#fff,#ffe2f2,#e7dcff);box-shadow:var(--shadow)}
+.race-finish h2{font-size:32px;color:#c51b7c}.race-finish p{margin:0;font-weight:800}
+@keyframes race-road{to{transform:translateY(48px)}}@keyframes race-cloud{to{translate:26px 0}}@keyframes race-bob{to{translate:0 -8px}}@keyframes race-speed{from{transform:translateY(-40px);opacity:0}50%{opacity:1}to{transform:translateY(150px);opacity:0}}
+.race-meteor .race-road{box-shadow:inset 0 0 35px #ae6bff55}.race-meteor .race-road:before,.race-meteor .race-road:after{background:repeating-linear-gradient(to bottom,#ff85dd 0 22px,transparent 22px 48px)}
+@media(max-width:420px){.race-hud{padding:10px}.race-world{height:285px}.race-track-label{font-size:12px}.race-controls .btn{padding:8px 10px}.race-lane-pick button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.race-lanes i,.race-cloud,.race-obstacle,.race-speed-lines i{animation:none!important}}
+
+/* Pipo Phrase Scramble: luminous word laboratory and tactile sentence tiles. */
+.phrase-scramble{gap:13px}
+.phrase-banner{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%;padding:13px;border:2px solid #fff;border-radius:22px;background:linear-gradient(120deg,#ffb5dd,#e7c8ff 55%,#a9eaff);box-shadow:0 7px 0 #b46cba55,0 15px 25px #9c58a522;color:#52245e}
+.phrase-banner>span{font-size:11px;font-weight:950;letter-spacing:.13em}.phrase-banner>strong{font-size:14px}.phrase-stars{font-size:19px;letter-spacing:8px;filter:drop-shadow(0 2px 4px #fff)}
+.phrase-scene{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:hidden;width:100%;padding:16px 12px;border:2px solid #fff;border-radius:26px;background:radial-gradient(circle at 50% 20%,#fff 0 12%,transparent 40%),linear-gradient(145deg,#fbd0ed,#cfc1ff 55%,#9ee8f1);box-shadow:var(--shadow)}
+.phrase-scene:before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 14deg,#fff3 14deg 15deg,transparent 15deg 30deg);animation:phrase-spin 35s linear infinite;pointer-events:none}
+.phrase-scene>*{position:relative;z-index:1}.phrase-scene .art{filter:drop-shadow(0 8px 8px #714b9b44);animation:phrase-float 2.8s ease-in-out infinite}
+.phrase-scene h2{font-size:clamp(19px,5vw,25px);text-align:center}.phrase-scene p{margin:0;color:#633f79;font-weight:750;text-align:center}
+.phrase-orbit{position:absolute;color:#fff;font-size:30px;text-shadow:0 0 12px #fff;animation:phrase-orbit 4s ease-in-out infinite}.orbit-a{left:10%;top:18%}.orbit-b{right:12%;bottom:16%;animation-delay:-2s}
+.phrase-answer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;width:100%;min-height:92px;padding:13px;border:3px dashed #d65cae;border-radius:23px;background:linear-gradient(135deg,#fff,#fff0f8);box-shadow:inset 0 3px 12px #d65cae18}
+.phrase-answer>span{color:#8d6688;font-weight:750;text-align:center}
+.phrase-answer button{min-height:43px;padding:7px 12px;border:2px solid #fff;border-radius:14px;background:linear-gradient(145deg,#fff,#ffe0f2);box-shadow:0 4px 0 #d9a0c9;font-weight:900;font-size:17px}
+.phrase-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;width:100%;padding:14px;border:2px solid #fff;border-radius:22px;background:linear-gradient(145deg,#f8eaff,#ffe4f2);box-shadow:var(--shadow)}
+.phrase-bank button{min-height:50px;min-width:48px;padding:8px 13px;border:2px solid #fff;border-radius:16px;background:linear-gradient(145deg,#fff,#fff0b9);box-shadow:0 5px 0 #d6a64a,0 8px 14px #714b9b1c;font-size:18px;font-weight:950;transition:transform .16s,opacity .16s}
+.phrase-bank button:active:not(:disabled){transform:translateY(3px) scale(.96)}
+.phrase-bank button:disabled,.phrase-bank button.used{opacity:.22;filter:grayscale(.7);box-shadow:none}
+.phrase-win{display:grid;justify-items:center;gap:8px;width:100%;padding:14px;border:3px solid #fff;border-radius:24px;background:linear-gradient(135deg,#fff5bf,#ffc6e7,#d8c8ff);box-shadow:0 0 24px #ffb9e8}
+.phrase-win strong{font-size:25px;color:#a52381;text-shadow:0 2px #fff}.phrase-win p{margin:0;font-size:19px;font-weight:900}
+@keyframes phrase-spin{to{transform:rotate(360deg)}}@keyframes phrase-float{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes phrase-orbit{50%{transform:translateY(-12px) rotate(30deg);opacity:.65}}
+@media(max-width:420px){.phrase-scene{padding:12px 8px}.phrase-scene .art{width:82px;height:82px}.phrase-bank{gap:7px;padding:10px}.phrase-bank button{min-height:46px;padding:7px 10px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.phrase-scene:before,.phrase-scene .art,.phrase-orbit{animation:none!important}}
