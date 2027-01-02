@@ -48,6 +48,17 @@ test('memory: match stays, mismatch turns back, third card is ignored', () => {
   assert.equal(flip(s, at('sol', 'word')), s);
 });
 
+test('memory boards provide 12, 16 and 20 cards across the three levels', () => {
+  for (const pairCount of [6, 8, 10]) {
+    const state = newMemory(Array.from({ length: pairCount }, (_, i) => `pair-${i}`), () => 0.5);
+    assert.equal(state.cards.length, pairCount * 2);
+    assert.equal(new Set(state.cards.map((card) => card.pair)).size, pairCount);
+    for (const pair of state.cards.map((card) => card.pair)) {
+      assert.equal(state.cards.filter((card) => card.pair === pair).length, 2);
+    }
+  }
+});
+
 test('scoring always rewards finishing', () => {
   assert.equal(starsFor(0, 6), 3);
   assert.equal(starsFor(2, 6), 2);
