@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Art } from './art/Art.tsx';
+import { GameLogo } from './art/GameLogo.tsx';
 import { Pipo } from './art/Pipo.tsx';
 import { useStore } from './components/store.tsx';
 import { Speaker } from './components/ui.tsx';
@@ -254,7 +255,7 @@ function Home() {
             <a key={g.id} className={`game-card ${g.tint} ${state}`} href={`#/${g.id}`} data-testid="game-card" data-state={state}
               onClick={() => sfx('tap')}>
               {stars > 0 && <span className="badge">★ {stars}<span className="sr-only"> estrellas</span></span>}
-              <span className="tile-art"><Art id={g.art} size={96} /></span>
+              <span className="tile-art"><GameLogo id={g.id} title={g.title} /></span>
               <h3>{g.title}</h3>
               <p>{g.goal}</p>
               <span className="tile-levels" role="img" aria-label={`Nivel ${unlocked} de ${total} desbloqueado`}>
