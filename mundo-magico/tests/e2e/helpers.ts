@@ -9,7 +9,7 @@ export const test = base.extend<{ guard: void }>({
     const problems: string[] = [];
     page.on('pageerror', (e) => problems.push(e.message));
     // The offline test requests /not-cached.txt on purpose, so that one failure is expected.
-    page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('/not-cached.txt')) problems.push(m.text()); });
+    page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('/not-cached.txt') && !/Cookie .*youtube/s.test(m.text())) problems.push(m.text()); });
     page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
     // The welcome intro covers every fresh load; dismiss it the way a child would.
     await page.addLocatorHandler(page.locator('.welcome-intro'), async () => {
@@ -130,8 +130,15 @@ export const play: Record<string, (page: Page, level?: number) => Promise<void>>
     await next(page).click();
   },
   async 'pipo-meteor-racing'(page) {
-    for (let i = 0; i < 12; i++) await page.getByRole('button', { name: /ACELERAR/ }).click();
-    await page.getByRole('button', { name: '¡Recibir mi trofeo!' }).click();
+    await page.getByRole('button', { name: /Arrancar motor/ }).click();
+    await page.getByRole('button', { name: '¡Recibir mi trofeo!' }).click({ timeout: 60_000 });
+  },
+  async 'space-invaders-frases'(page) {
+    for (let i = 0; i < 60 && !(await finish(page).isVisible()); i++) {
+      const next = await page.locator('.space-controls button:enabled').first().getAttribute('data-word', { timeout: 500 }).catch(() => null);
+      if (next) await page.locator('.space-controls button:enabled').first().click({ timeout: 500 }).catch(() => {});
+      await page.waitForTimeout(700);
+    }
   },
   async 'pipo-frase-scramble'(page, level = 1) {
     for (const sentence of PHRASE_SETS[level - 1]!) {

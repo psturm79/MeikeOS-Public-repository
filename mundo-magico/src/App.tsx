@@ -1,3 +1,4 @@
+import { Juice } from './components/Juice.tsx';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Art } from './art/Art.tsx';
 import { GameLogo } from './art/GameLogo.tsx';
@@ -59,6 +60,7 @@ export function App() {
   return (
     <div className="app">
       {showIntro && <WelcomeIntro started={introStarted} onStart={beginIntro} onClose={closeIntro} />}
+      <Juice />
       <TopBar />
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />

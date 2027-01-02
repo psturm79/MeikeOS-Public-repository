@@ -70,6 +70,12 @@ const tunes = {
 
 /** Friendly tones synthesised in the browser: no audio files to download or license. */
 export function sfx(name: keyof typeof tunes) {
+  // The picture celebrates too (see components/Juice.tsx), even with the sound off.
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('juice', { detail: name }));
+  playTune(name);
+}
+
+function playTune(name: keyof typeof tunes) {
   if (!enabled || typeof AudioContext === 'undefined') return;
   unlockAudio();
   if (!ctx) return;
@@ -81,7 +87,7 @@ export function sfx(name: keyof typeof tunes) {
       resumePending = audioContext.resume().then(() => {}).catch(() => {}).finally(() => { resumePending = undefined; });
     }
     void resumePending.then(() => {
-      if (enabled && ctx === audioContext && audioContext.state === 'running') sfx(name);
+      if (enabled && ctx === audioContext && audioContext.state === 'running') playTune(name);
     });
     return;
   }

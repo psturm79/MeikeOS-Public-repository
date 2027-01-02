@@ -1,8 +1,9 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type CSSProperties } from 'react';
 import { Coach, useNote, type GameProps } from '../components/ui.tsx';
 import { say, sfx } from '../lib/audio.ts';
 import { starsFor } from '../lib/logic.ts';
 import { Fireworks } from './effects.tsx';
+import './arcade.css';
 
 const ROUNDS = [
   ['SOL', 'LUNA', 'GATO'],
@@ -18,7 +19,7 @@ export function DartLetters({ level, onDone }: GameProps) {
   const [usedIds, setUsedIds] = useState<number[]>([]);
   const [misses, setMisses] = useState(0);
   const [throwing, setThrowing] = useState(false);
-  const [dartAt, setDartAt] = useState<number | null>(null);
+  const [dartAt, setDartAt] = useState<{ x: number; y: number } | null>(null);
   const [celebrate, setCelebrate] = useState(false);
   const [note, tell] = useNote('¡Apunta al dardo correcto! Completa la palabra lanzando dardos a las letras.');
   const word = words[round]!;
@@ -26,10 +27,11 @@ export function DartLetters({ level, onDone }: GameProps) {
   const tiles = mix(word);
   const finish = useCallback(() => onDone(starsFor(misses, words.length)), [misses, onDone, words.length]);
 
-  const throwDart = (letter: string, id: number) => {
+  const throwDart = (letter: string, id: number, target: HTMLElement) => {
     if (throwing || celebrate) return;
     setThrowing(true);
-    setDartAt(id);
+    const box = target.getBoundingClientRect();
+    setDartAt({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
     sfx('dart');
     window.setTimeout(() => {
       setDartAt(null);
@@ -71,18 +73,18 @@ export function DartLetters({ level, onDone }: GameProps) {
         <div className="dart-ring ring-middle"><span>✧</span></div>
         <div className="dart-ring ring-inner"><span>★</span></div>
         <div className="dart-bull"><span>🎯</span></div>
-        <div className="dart-letter-rack" aria-label="Letras objetivo de la diana">{tiles.map(({ letter, id }) => {
+        <div className="dart-letter-rack spin" style={{ '--turn': `${16 - level * 3}s` } as CSSProperties} aria-label="Letras objetivo de la diana">{tiles.map(({ letter, id }) => {
           const angle = (id / tiles.length) * Math.PI * 2 - Math.PI / 2;
           const left = 50 + 36 * Math.cos(angle);
           const top = 50 + 36 * Math.sin(angle);
-          return <button type="button" key={id} data-letter={letter} data-letter-id={id} className={usedIds.includes(id) ? 'dart-letter used' : 'dart-letter'} style={{ left: `${left}%`, top: `${top}%` }} disabled={throwing || usedIds.includes(id)} onClick={() => throwDart(letter, id)} aria-label={`Lanzar dardo a la letra ${letter}`}>{letter}</button>;
+          return <button type="button" key={id} data-letter={letter} data-letter-id={id} className={usedIds.includes(id) ? 'dart-letter used' : 'dart-letter'} style={{ left: `${left}%`, top: `${top}%` }} disabled={throwing || usedIds.includes(id)} onClick={(e) => throwDart(letter, id, e.currentTarget)} aria-label={`Lanzar dardo a la letra ${letter}`}>{letter}</button>;
         })}</div>
-        {dartAt !== null && <div className="dart-projectile" key={dartAt}>➤</div>}
+        {dartAt && <div className="dart-flight" style={{ '--x': `${dartAt.x}px`, '--y': `${dartAt.y}px` } as CSSProperties}>➤</div>}
       </div>
       <div className="dart-stand"><span>★</span><b>DIANA MÁGICA</b><span>★</span></div>
     </section>
     <div className="dart-slots" aria-label={`Letras acertadas: ${picked.join(' ')}`}>{[...word].map((_, i) => <span className={picked[i] ? 'hit' : ''} key={i}>{picked[i] || '·'}</span>)}</div>
-    <p className="hint-line">Toca la letra correcta y lanza tu dardo. ¡La diana te espera!</p>
+    <p className="hint-line">¡La diana gira! Toca la letra correcta para clavar tu dardo.</p>
     <Coach note={note} />
     {celebrate && <Fireworks onComplete={finish} />}
   </div>;
