@@ -107,11 +107,11 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></div>
       </div>
       <div className="cinema-cast cinema-animal-row">
-        <button type="button" className="cinema-character friend-giraffe friend-vocal-button" aria-label="La jirafa pronuncia las cinco vocales" onClick={() => { sfx('tap'); say('A, E, I, O, U. ¡Soy la jirafa!'); }}><div className="character-art"><Art id="jirafa" size={260} /></div><b>Jirafa</b></button>
-        <button type="button" className="cinema-character friend-cat friend-vocal-button" aria-label="El gato pronuncia las cinco vocales" onClick={() => { sfx('tap'); say('A, E, I, O, U. ¡Soy el gato!'); }}><div className="character-art"><Art id="gato" size={260} /></div><b>Gato</b></button>
-        <button type="button" className="cinema-character friend-koala friend-vocal-button" aria-label="El koala pronuncia las cinco vocales" onClick={() => { sfx('tap'); say('A, E, I, O, U. ¡Soy el koala!'); }}><div className="character-art"><Art id="koala" size={260} /></div><b>Koala</b></button>
-        <button type="button" className="cinema-character friend-elephant friend-vocal-button" aria-label="El elefante pronuncia las cinco vocales" onClick={() => { sfx('tap'); say('A, E, I, O, U. ¡Soy el elefante!'); }}><div className="character-art"><Art id="elefante" size={260} /></div><b>Elefante</b></button>
-        <button type="button" className="cinema-character friend-dog friend-vocal-button" aria-label="El perrito pronuncia las cinco vocales" onClick={() => { sfx('tap'); say('A, E, I, O, U. ¡Soy el perrito!'); }}><div className="character-art"><Art id="perro" size={260} /></div><b>Perrito</b></button>
+        <button type="button" className="cinema-character friend-giraffe friend-vocal-button" aria-label="Jirafa: escuchar la vocal A" onClick={() => { sfx('tap'); say('A. A de jirafa. ¡Aaaaa!'); }}><div className="character-art"><Art id="jirafa" size={260} /></div><b>Jirafa</b></button>
+        <button type="button" className="cinema-character friend-cat friend-vocal-button" aria-label="Gato: escuchar la vocal E" onClick={() => { sfx('tap'); say('E. E de gato. ¡Eeeee!'); }}><div className="character-art"><Art id="gato" size={260} /></div><b>Gato</b></button>
+        <button type="button" className="cinema-character friend-koala friend-vocal-button" aria-label="Koala: escuchar la vocal I" onClick={() => { sfx('tap'); say('I. I de koala. ¡Iiiii!'); }}><div className="character-art"><Art id="koala" size={260} /></div><b>Koala</b></button>
+        <button type="button" className="cinema-character friend-elephant friend-vocal-button" aria-label="Elefante: escuchar la vocal O" onClick={() => { sfx('tap'); say('O. O de elefante. ¡Ooooo!'); }}><div className="character-art"><Art id="elefante" size={260} /></div><b>Elefante</b></button>
+        <button type="button" className="cinema-character friend-dog friend-vocal-button" aria-label="Perrito: escuchar la vocal U" onClick={() => { sfx('tap'); say('U. U de perrito. ¡Uuuuu!'); }}><div className="character-art"><Art id="perro" size={260} /></div><b>Perrito</b></button>
       </div>
       <div className="cinema-confetti" aria-hidden="true">✦ ✧ ♥ ✧ ✦</div>
     </section>
