@@ -83,7 +83,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
     <div className={`welcome-intro ${started ? "is-flying" : ""}`} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <FireworksCanvas burst={fireworkBurst} />
       <div className={`welcome-biplane-flight ${started ? 'is-flying' : ''}`} aria-hidden="true">
-        <svg className="welcome-biplane" viewBox="0 0 760 170" role="presentation">
+        <svg className="welcome-biplane" viewBox="300 0 370 170" role="presentation">
           <defs>
             <linearGradient id="bi-wing" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffefb"/><stop offset=".55" stopColor="#ffd5e8"/><stop offset="1" stopColor="#ed83b4"/></linearGradient>
             <linearGradient id="bi-fuselage" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffdf7"/><stop offset=".45" stopColor="#ff9bc6"/><stop offset="1" stopColor="#df4c91"/></linearGradient>
