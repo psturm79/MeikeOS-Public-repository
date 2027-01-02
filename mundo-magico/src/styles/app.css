@@ -2079,3 +2079,11 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @keyframes hangman-letter-pop{0%{transform:translateY(10px) scale(.7);opacity:.2}100%{transform:none;opacity:1}}
 @media(max-width:520px){.hangman-cinema{min-height:260px;padding:10px 8px}.hangman-drawing{max-height:190px}.hangman-keyboard{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.hangman-key{min-height:44px;border-radius:11px}.hangman-word{gap:5px}.hangman-stage-label>span{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.hangman-cinema:before,.hangman-star,.hangman-moon,.hangman-cloud,.hangman-lives .life-on{animation:none!important}.hm-part,.hangman-key,.hangman-word span{transition:none!important;animation:none!important}}
+
+
+/* Welcome flash: a vintage biplane flies across with Meike's heart banner. */
+.welcome-biplane-flight{position:absolute;z-index:6;top:clamp(92px,14vh,165px);left:0;width:min(78vw,520px);pointer-events:none;transform:translateX(-110%);animation:meike-biplane-fly 5.2s cubic-bezier(.2,.65,.25,1) .45s 1 both;filter:drop-shadow(0 7px 8px rgba(130,46,105,.2))}
+.welcome-biplane{display:block;width:100%;height:auto;overflow:visible}
+@keyframes meike-biplane-fly{0%{transform:translate3d(-110vw,12px,0) rotate(-3deg)}12%{transform:translate3d(-72vw,0,0) rotate(1deg)}35%{transform:translate3d(-25vw,-7px,0) rotate(-1deg)}58%{transform:translate3d(25vw,4px,0) rotate(1deg)}82%{transform:translate3d(78vw,-3px,0) rotate(-1deg)}100%{transform:translate3d(125vw,0,0) rotate(2deg)}}
+@media(max-width:650px){.welcome-biplane-flight{top:clamp(105px,15vh,155px);width:min(94vw,480px)}}
+@media(prefers-reduced-motion:reduce){.welcome-biplane-flight{animation:none!important;transform:translateX(0);left:50%;width:min(94vw,480px);translate:-50% 0}}
