@@ -111,8 +111,24 @@ export const play: Record<string, (page: Page, level?: number) => Promise<void>>
     }
     await next(page).click();
   },
-  async 'pipo-meteor-racing'(page) { for(let i=0;i<12;i++) await page.getByRole('button',{name:'⚡ ¡ACELERAR!'}).click(); await page.getByRole('button',{name:'¡Recibir mi trofeo!'}).click(); },
-  async 'pipo-frase-scramble'(page,level=1) { for(const sentence of PHRASE_SETS[level-1]!) { for(const word of sentence) await page.locator('.phrase-bank button').filter({hasText:new RegExp('^'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\  async detectives(page) {')+'
+  async 'pipo-meteor-racing'(page) {
+    for (let i = 0; i < 12; i++) await page.getByRole('button', { name: /ACELERAR/ }).click();
+    await page.getByRole('button', { name: '¡Recibir mi trofeo!' }).click();
+  },
+  async 'pipo-frase-scramble'(page, level = 1) {
+    for (const sentence of PHRASE_SETS[level - 1]!) {
+      const bank = page.locator('.phrase-bank button');
+      const labels = await bank.allTextContents();
+      for (const word of sentence) {
+        const index = labels.indexOf(word);
+        if (index < 0) throw new Error(`Missing phrase tile: ${word}`);
+        await bank.nth(index).click();
+      }
+      await page.getByRole('button', { name: /Comprobar frase/ }).click();
+      await page.getByRole('button', { name: /Siguiente frase|Terminar nivel/ }).click();
+    }
+  },
+  async detectives(page) {')+'
     await page.getByTestId('start').click();
     for (const i of [0, 1, 2]) await page.locator(`[data-order="${i}"]`).click();
     await next(page).click();
