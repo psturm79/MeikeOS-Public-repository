@@ -20,7 +20,7 @@ export function PhraseScramble({level,onDone}:GameProps){
   const check=()=>{if(format(picked)===format(target)){setWon(true);tell('¡Frase perfecta! ¡Has ordenado todas las palabras!', 'good');say(format(target));sfx('win');}else{setMistakes(n=>n+1);sfx('bump');tell('¡Casi! Revisa el orden y vuelve a intentarlo.', 'try');}};
   const next=()=>{if(round+1===rounds.length){onDone(starsFor(mistakes,rounds.length));return;}const n=round+1;setRound(n);setBank(scramble(rounds[n]!));setPicked([]);setWon(false);tell('¡Nueva frase! Vamos a construirla.');};
   const entries=bank.map((word,index)=>({word,index}));
-  const choose=(index:number)=>{const word=bank[index]!;if(picked.length<bank.length&&!picked.includes(`#${index}`)){setPicked(v=>[...v,`#${index}`]);sfx('tap');}};
+  const choose=(index:number)=>{if(picked.length<bank.length&&!picked.includes(`#${index}`)){setPicked(v=>[...v,`#${index}`]);sfx('tap');}};
   const built=picked.map(token=>token.startsWith('#')?bank[Number(token.slice(1))]!:token);
   return <div className="stack phrase-scramble">
     <div className="phrase-banner"><span>🧠 LABORATORIO DE FRASES</span><strong>NIVEL {level} · RETO {round+1}/{rounds.length}</strong><div className="phrase-stars">✨ ✨ ✨</div></div>
