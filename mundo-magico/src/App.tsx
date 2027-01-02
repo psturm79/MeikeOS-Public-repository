@@ -151,7 +151,8 @@ function FireworksCanvas({ burst }: { burst: number }) {
         const p=particles[i];if(!p)continue;p.trail.push({x:p.x,y:p.y});if(p.trail.length>5)p.trail.shift();
         p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.045;p.life++;
         const alpha=Math.max(0,1-p.life/p.max);
-        if(p.trail.length>1){context.beginPath();context.moveTo(p.trail[0].x,p.trail[0].y);for(const t of p.trail.slice(1))context.lineTo(t.x,t.y);context.strokeStyle=`hsla(${p.hue},100%,72%,${alpha*.65})`;context.lineWidth=p.size*.8;context.stroke();}
+        const firstTrail=p.trail[0];
+        if(firstTrail&&p.trail.length>1){context.beginPath();context.moveTo(firstTrail.x,firstTrail.y);for(const t of p.trail.slice(1))context.lineTo(t.x,t.y);context.strokeStyle=`hsla(${p.hue},100%,72%,${alpha*.65})`;context.lineWidth=p.size*.8;context.stroke();}
         context.beginPath();context.arc(p.x,p.y,p.size*alpha,0,Math.PI*2);context.fillStyle=`hsla(${p.hue},100%,${70+alpha*20}%,${alpha})`;context.shadowBlur=14*alpha;context.shadowColor=`hsl(${p.hue},100%,65%)`;context.fill();context.shadowBlur=0;
         if(p.life>=p.max)particles.splice(i,1);
       }
