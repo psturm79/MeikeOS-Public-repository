@@ -1885,3 +1885,19 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 .music-footer{padding:10px 16px;border:2px solid #fff;border-radius:22px;background:linear-gradient(110deg,#fff8fc,#f4e3ff);box-shadow:0 5px 0 #e7b0df}
 @media(max-width:680px){.music-stage-tools{width:100%;justify-content:space-between}.music-back{flex:1;font-size:9px;padding:9px}.music-game-stage{padding:14px}.music-game-stage .music-console-head{align-items:flex-start;flex-direction:column}.music-game-stage .music-console-head h2{font-size:23px}.music-game-stage .music-message{font-size:12px}.music-mode-grid{scroll-margin-top:12px}}
 @media(prefers-reduced-motion:reduce){.music-game-stage,.music-game-stage:after,.music-game-stage .note-target,.music-game-stage .piano-display,.music-game-stage .music-action.primary:after{animation:none!important}}
+
+
+/* WIN CELEBRATION — joyful arcade burst */
+.music-game-stage{isolation:isolate}
+.music-fireworks{position:absolute;z-index:5;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.music-fireworks span{position:absolute;top:48%;left:50%;font-size:clamp(25px,5vw,46px);filter:drop-shadow(0 5px 8px #8e2c9b55);animation:music-firework-pop 1.35s cubic-bezier(.15,.75,.25,1) both}
+.music-fireworks span:nth-child(1){--dx:-36vw;--dy:-25vh;animation-delay:0ms}
+.music-fireworks span:nth-child(2){--dx:31vw;--dy:-29vh;animation-delay:70ms}
+.music-fireworks span:nth-child(3){--dx:-29vw;--dy:24vh;animation-delay:110ms}
+.music-fireworks span:nth-child(4){--dx:35vw;--dy:22vh;animation-delay:40ms}
+.music-fireworks span:nth-child(5){--dx:4vw;--dy:-36vh;animation-delay:130ms}
+.music-fireworks span:nth-child(6){--dx:-5vw;--dy:32vh;animation-delay:90ms}
+@keyframes music-firework-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.1) rotate(-35deg)}18%{opacity:1}72%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.45) rotate(35deg)}}
+.music-celebrating{box-shadow:0 0 0 5px #fff,0 0 0 10px #ff8edb,0 0 45px #ff65c7,0 7px 0 #e4a0d9,0 15px 0 #a74bb4,0 25px 38px #4e17652b!important}
+.music-celebrating .music-message{background:linear-gradient(100deg,#fff1a8,#ffc5ed,#d9c7ff);border-color:#fff;box-shadow:0 0 22px #ff8bd9}
+@media(prefers-reduced-motion:reduce){.music-fireworks span{animation:none!important;opacity:0}}
