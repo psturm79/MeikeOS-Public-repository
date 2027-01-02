@@ -104,14 +104,14 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <path d="M 94 230 C 148 97 352 97 406 230" />
       </svg>
       <div className="cinema-pipo-stage">
-        <div className="cinema-character cinema-pipo"><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></div>
+        <button type="button" className="cinema-character cinema-pipo friend-vocal-button cinema-pipo-button" aria-label="Pipo cuenta un chiste" onClick={() => { sfx('tap'); say('¡El burro sabe más que tú! ¡Ja, ja, ja, ja!'); }}><div className="character-art"><Pipo size={300} mood="cheer" /></div><b>Pipo</b></button>
       </div>
       <div className="cinema-cast cinema-animal-row">
-        <button type="button" className="cinema-character friend-giraffe friend-vocal-button" aria-label="Jirafa: escuchar la vocal A" onClick={() => { sfx('tap'); say('A'); }}><div className="character-art"><Art id="jirafa" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true">A</span><b>Jirafa</b></button>
-        <button type="button" className="cinema-character friend-cat friend-vocal-button" aria-label="Gato: escuchar la vocal E" onClick={() => { sfx('tap'); say('E'); }}><div className="character-art"><Art id="gato" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true">E</span><b>Gato</b></button>
-        <button type="button" className="cinema-character friend-koala friend-vocal-button" aria-label="Koala: escuchar la vocal I" onClick={() => { sfx('tap'); say('I'); }}><div className="character-art"><Art id="koala" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true">I</span><b>Koala</b></button>
-        <button type="button" className="cinema-character friend-elephant friend-vocal-button" aria-label="Elefante: escuchar la vocal O" onClick={() => { sfx('tap'); say('O'); }}><div className="character-art"><Art id="elefante" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true">O</span><b>Elefante</b></button>
-        <button type="button" className="cinema-character friend-dog friend-vocal-button" aria-label="Perrito: escuchar la vocal U" onClick={() => { sfx('tap'); say('U'); }}><div className="character-art"><Art id="perro" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true">U</span><b>Perrito</b></button>
+        <button type="button" className="cinema-character friend-giraffe friend-vocal-button" aria-label="Jirafa: escuchar la vocal A" onClick={() => { sfx('tap'); say('A'); }}><div className="character-art"><Art id="jirafa" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true" >a</span><b>Jirafa</b></button>
+        <button type="button" className="cinema-character friend-cat friend-vocal-button" aria-label="Gato: escuchar la vocal E" onClick={() => { sfx('tap'); say('E'); }}><div className="character-art"><Art id="gato" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true" >e</span><b>Gato</b></button>
+        <button type="button" className="cinema-character friend-koala friend-vocal-button" aria-label="Koala: escuchar la vocal I" onClick={() => { sfx('tap'); say('I'); }}><div className="character-art"><Art id="koala" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true" >i</span><b>Koala</b></button>
+        <button type="button" className="cinema-character friend-elephant friend-vocal-button" aria-label="Elefante: escuchar la vocal O" onClick={() => { sfx('tap'); say('O'); }}><div className="character-art"><Art id="elefante" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true" >o</span><b>Elefante</b></button>
+        <button type="button" className="cinema-character friend-dog friend-vocal-button" aria-label="Perrito: escuchar la vocal U" onClick={() => { sfx('tap'); say('U'); }}><div className="character-art"><Art id="perro" size={260} /></div><span className="friend-vowel-badge" aria-hidden="true" >u</span><b>Perrito</b></button>
       </div>
       <div className="cinema-confetti" aria-hidden="true">✦ ✧ ♥ ✧ ✦</div>
     </section>
