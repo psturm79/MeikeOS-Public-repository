@@ -1,63 +1,163 @@
-# Mundo Mágico de Meike
+# Mundo Mágico de Meike 🌈💗
 
-App para aprender español con Pipo: 13 juegos y 45 niveles (12 juegos de 3 niveles y un plataformas de 3 mundos × 3 niveles), sin cuentas, anuncios ni analítica. El progreso se guarda solo en el navegador.
+**Mundo Mágico de Meike** es una aplicación web educativa para aprender español jugando con Pipo. Combina minijuegos, aventuras, música interactiva, vídeos seleccionados por un adulto, podcasts infantiles y una ruleta de premios. Está pensada para móvil, tableta y ordenador, sin cuentas infantiles ni anuncios propios.
 
-## Comandos (Node 24 LTS; mínimo 22.18)
-```sh
+> **Alcance actual de la rama:** 22 juegos y 76 niveles, además de cuatro secciones complementarias principales: Ruleta mágica, Vídeos para aprender, Radio Pipo y Estudio musical. La Zona de adultos permite gestionar la selección de vídeos. La presencia de una función en el catálogo no sustituye la validación del commit actual mediante CI y pruebas E2E.
+
+## Qué incluye
+
+### 22 juegos · 76 niveles
+
+| N.º | Juego | Qué se aprende o practica |
+|---:|---|---|
+| 1 | Abecedario mágico | Reconocimiento de letras y sonidos |
+| 2 | Palabras mágicas | Ordenar letras y formar palabras |
+| 3 | El ahorcado | Vocabulario y ortografía |
+| 4 | Parejas mágicas | Relacionar ilustraciones y palabras |
+| 5 | Estudio de arte | Creatividad, dibujo y misiones |
+| 6 | Reto del español | Preguntas y explicaciones |
+| 7 | Escucha y encuentra | Comprensión auditiva y vocabulario |
+| 8 | Construye la frase | Orden de palabras y puntuación |
+| 9 | La aventura de Pipo | Historias y comprensión |
+| 10 | Laboratorio de verbos | Verbos y conjugación |
+| 11 | Clasifica y descubre | Clasificación de vocabulario |
+| 12 | Detectives de lectura | Lectura, secuencias y comprensión |
+| 13 | Pipo: La aventura retro | Plataformas, mundos y letras |
+| 14 | Tetris de palabras | Encajar letras para construir palabras |
+| 15 | Supermercado mágico 3D | Alimentos, compras y vocabulario cotidiano |
+| 16 | La grúa de letras de Pipo | Recoger letras con una grúa mecánica |
+| 17 | Dardos mágicos 3D | Acertar letras para completar palabras |
+| 18 | Space Invaders: Oraciones galácticas | Ordenar palabras para construir oraciones |
+| 19 | Pipo Meteor: Carrera Extrema | Carreras por escenarios temáticos y recogida de letras |
+| 20 | Pipo Phrase Scramble | Ordenar palabras para formar frases |
+| 21 | El piano mágico de Pipo | Tocar notas, acordes y canciones |
+| 22 | Pipo Turbo: la gran carrera | Carreras, turbo y recogida de letras |
+
+La progresión configurada suma **76 niveles**: 12 juegos iniciales con 3 niveles cada uno, la aventura retro con 9, los juegos 14–18 con 3 cada uno, los juegos 19–20 con 5 cada uno y los juegos 21–22 con 3 cada uno.
+
+### Secciones complementarias
+
+#### 🎡 Ruleta mágica
+- Ruleta de premios ilustrados y colección de recompensas.
+- Las tiradas se obtienen al completar niveles nuevos; no hay compras.
+- Fondos desbloqueados que se pueden activar.
+- Efectos de giro y celebración, con vibración solo en dispositivos que la admitan.
+- En iPhone Safari la web no promete vibración física: utiliza animación y sonido.
+
+#### 📺 Vídeos para aprender
+- Reproductor de YouTube integrado en la aplicación.
+- Biblioteca personal de vídeos seleccionados y aprobados por un adulto.
+- Los vídeos aprobados se guardan localmente en el dispositivo.
+- La sección puede ocultarse desde la Zona de adultos.
+- Si el reproductor incrustado no funciona, el usuario puede decidir abrir el vídeo en YouTube.
+
+#### 🎧 Radio Pipo
+- Biblioteca de cinco fuentes de cuentos, audiocuentos y contenido en español.
+- Filtros temáticos para explorar historias, aventuras, emociones y cuentos.
+- Detalles sobre cada fuente y enlaces a sus páginas originales.
+- Los contenidos se reproducen en las webs de sus creadores; pueden tener cookies, publicidad o enlaces externos. Se recomienda supervisión adulta.
+
+#### 🎹 Estudio musical de Pipo
+Seis instrumentos interactivos creados con Web Audio:
+1. Piano mágico de dos octavas.
+2. Sintetizador galáctico con forma de onda y controles de sonido.
+3. Batería electrónica con pads y secuenciador de 16 pasos.
+4. Guitarra eléctrica con cuerdas y acordes.
+5. Bajo eléctrico con patrones rítmicos.
+6. Violín mágico con cuerdas y notas.
+
+Los sonidos se generan en el navegador; no se necesita descargar pistas musicales externas. La reproducción comienza mediante interacción del usuario.
+
+#### 🔐 Zona de adultos
+- Acceso mediante una pregunta matemática.
+- Añadir y quitar enlaces de YouTube aprobados.
+- Definir título, tema y edad recomendada.
+- Mostrar u ocultar la sección de vídeos.
+- La selección se guarda localmente y no reemplaza los controles parentales del dispositivo ni la supervisión adulta.
+
+### Experiencia de bienvenida y recompensas
+- Pantalla de bienvenida con Pipo y sus amigos.
+- Animación de biplano con pancarta de bienvenida y fuegos artificiales.
+- Sonidos ambientales y efectos sujetos a interacción y al control de sonido.
+- Progreso y estrellas guardados localmente en el navegador.
+- El Pipo oficial debe conservar su identidad visual y sus recursos canónicos.
+
+## Tecnología
+
+- React 19
+- TypeScript
+- Vite
+- Node.js 22.18 o superior (Node 24 LTS recomendado)
+- CSS con variables de diseño compartidas
+- Web Audio API para instrumentos y efectos sintetizados
+- Web Speech API para voz cuando el navegador la soporte
+- Playwright para pruebas end-to-end
+- Cloudflare Pages para alojamiento estático
+
+## Desarrollo local
+
+Desde la raíz del repositorio:
+
+```bash
+cd mundo-magico
 npm ci
 npm run dev
+```
+
+Validaciones:
+
+```bash
 npm run lint
 npm run typecheck
-npm test          # lógica y contenido (node:test)
-npm run build     # genera dist/ y dist/sw.js
-npx playwright install chromium webkit
-npm run test:e2e  # los 13 juegos en iPhone 390/430, escritorio y tableta
-```
-
-## Estructura
-`src/games` un archivo por juego · `src/data` contenido · `src/art` ilustraciones SVG y Pipo · `src/lib` lógica pura, voz y progreso ·
-`src/components` piezas comunes · `scripts` generación del service worker.
-
-## Pipo: La aventura retro
-Plataformas original. Se reúnen letras o sílabas para abrir la puerta; hay estrellas, bloques mágicos y escondidos, banderas de control y un
-guardián al final de cada mundo. Controles: ◀ ▶ y «Saltar» en pantalla, o flechas/A·D y espacio; `P` pausa. No hay soporte de mando.
-Las reglas están en `src/lib/platformer.ts` y los niveles en `src/data/retro.ts`.
-
-## Imágenes
-`public/assets/pipo-v1.webp` es Pipo, el de la app y los iconos. `public/assets/amigo-corazon-v1.webp` es otro personaje, que acompaña el pie
-de la portada. Ambas se generaron con ChatGPT para este proyecto. Si cambian, hay que subir el número de versión del nombre.
-
-## Pendiente
-- Probar en dispositivos reales (iPhone, iPad, Android), incluida la voz y los controles táctiles.
-- Revisar el contenido en español y aprobar los vídeos.
-
-## Decisiones
-- **Ilustraciones SVG dentro del paquete:** no hay peticiones de imágenes que puedan fallar o quedar en caché antigua.
-- **Sonidos sintetizados (Web Audio) y voz del navegador:** sin archivos de audio. La voz depende de las instaladas en el dispositivo;
-  sin sonido, "Escucha y encuentra" muestra la palabra escrita.
-- **Un solo CSS con variables de diseño** en lugar de CSS Modules: la app es pequeña y los juegos comparten casi todos los componentes.
-- **Navegación por `#/juego`:** no requiere reglas de servidor.
-- **Cartas sin volteo 3D:** evita los problemas de `backface-visibility` en Safari.
-- **Sin presión:** no hay límite de tiempo; el reloj de "Clasifica" es opcional y solo informa.
-
-## Despliegue (solo tras aprobar la PR)
-El workflow de vista previa de Cloudflare es solo manual y está desactivado en GitHub.
-El proyecto Pages es de subida directa; fusionar no publica.
-```sh
+npm test
 npm run build
-npx wrangler pages deploy dist --project-name=mundo-magico-meike --branch=preview   # vista previa
-npx wrangler pages deploy dist --project-name=mundo-magico-meike --branch=main      # producción
+npx playwright install chromium webkit
+npm run test:e2e
 ```
-Rollback: panel de Cloudflare → Deployments → `16c6d669` → *Rollback to this deployment*.
+
+Consulta `package.json` y los workflows para los scripts y navegadores configurados en el commit actual.
+
+## Estructura principal
+
+- `src/App.tsx` — rutas, bienvenida, navegación y portada.
+- `src/games/` — los 22 juegos.
+- `src/screens/Wheel.tsx` — Ruleta mágica.
+- `src/screens/Videos.tsx` — vídeos y Zona de adultos.
+- `src/screens/Podcasts.tsx` — Radio Pipo.
+- `src/screens/MusicStudio.tsx` — Estudio musical.
+- `src/lib/` — audio, vídeos, progreso, recompensas y lógica.
+- `src/art/` — Pipo e ilustraciones.
+- `src/styles/app.css` — estilos de la aplicación.
+- `tests/` — pruebas unitarias y E2E.
+- `docs/` — auditoría, checklist iOS y capturas.
+
+## Accesibilidad, privacidad y seguridad infantil
+
+- Interfaz adaptable a móvil, tableta y escritorio.
+- Controles táctiles y alternativas de teclado donde estén implementadas.
+- Respeto a `prefers-reduced-motion` en animaciones compatibles.
+- El sonido no debe iniciarse sin interacción del usuario y respeta el control global cuando se usa desde la aplicación.
+- El progreso y la biblioteca de vídeos se guardan localmente en el navegador.
+- No se requieren cuentas, ni se incorporan anuncios propios o analítica de comportamiento.
+- Los vídeos y podcasts enlazan con servicios externos: un adulto debe revisar las fuentes y acompañar su uso.
+- La app no sustituye controles parentales ni supervisión adulta.
+- No se debe afirmar que se ha probado físicamente en iPhone/iPad o Android si esas pruebas no se han realizado.
+
+## Despliegue
+
+El destino es el proyecto Cloudflare Pages existente `mundo-magico-meike`. Los cambios de la rama de revisión no autorizan un despliegue de producción. Mantener el dominio y la infraestructura actuales; usar solo previews autorizadas.
+
+## Estado y colaboración
+
+Rama de trabajo: `claude/mundo-magico-review`.
+
+Antes de dar por terminada una entrega, comprobar lint, TypeScript, tests unitarios, build, Playwright E2E y el estado de GitHub Actions del SHA exacto. Documentar fallos y pruebas pendientes. No fusionar, modificar `main`, publicar producción ni saltarse Semgrep Guardian sin autorización expresa del propietario.
+
+- [Repositorio](https://github.com/psturm79/MeikeOS-Public-repository)
+- [Pull Request #2](https://github.com/psturm79/MeikeOS-Public-repository/pull/2)
+- [GitHub Actions](https://github.com/psturm79/MeikeOS-Public-repository/actions)
+- [Preview](https://preview-pr-2.mundo-magico-meike.pages.dev)
 
 ## Licencia
-Código, ilustraciones (incluidas las imágenes de `public/assets/`) y sonidos originales de este proyecto, bajo la licencia MIT del repositorio. React: MIT.
 
-
-## Catálogo ampliado — juegos 17 y 18
-
-- **Dardos mágicos 3D:** lanza dardos a las letras en el orden correcto para completar palabras, con diana tridimensional, controles táctiles y efectos arcade.
-- **Space Invaders: Oraciones galácticas:** dispara a naves invasoras que transportan palabras y ordénalas para construir oraciones completas.
-- **Celebración mágica:** fuegos artificiales y confeti a pantalla completa, por encima de los límites del marco del juego, con efectos de audio sintetizados localmente.
-
-Ambos juegos incluyen tres niveles de dificultad. La implementación está en la rama `claude/mundo-magico-review`; su estado de calidad depende de los resultados de CI y E2E del commit actual.
+El código y los recursos originales del proyecto se distribuyen bajo la licencia MIT del repositorio. Los servicios, podcasts, vídeos, bibliotecas y otros contenidos externos conservan sus propias condiciones y licencias.
