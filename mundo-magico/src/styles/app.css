@@ -1991,3 +1991,18 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @media(prefers-reduced-motion:reduce){
   .cinema-space-decor .space-ufo,.cinema-space-decor .space-ufo:after{animation:none!important}
 }
+
+
+/* Position the UFO exactly in the open space marked on Meike's screenshot. */
+.cinema-space-decor .space-ufo{
+  left:20%!important;
+  top:39%!important;
+  transform:translateX(-50%);
+}
+@media(max-width:600px){
+  .cinema-space-decor .space-ufo{
+    left:20%!important;
+    top:39%!important;
+    width:clamp(76px,23vw,112px);
+  }
+}
