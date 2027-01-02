@@ -121,11 +121,13 @@ function FireworksCanvas({ burst }: { burst: number }) {
       rockets.push({x,y:height+12,vx:(Math.random()-.5)*1.8,vy:-(7+Math.random()*3),target,hue:Math.random()*360});
     };
     const explode = (x:number,y:number,hue:number) => {
-      const count = 105 + Math.floor(Math.random()*55);
+      // Each visible burst gets its own low, punchy explosion sound.
+      sfx('explosion');
+      const count = 125 + Math.floor(Math.random()*65);
       for(let i=0;i<count;i++){
         const angle = Math.PI*2*i/count + Math.random()*.035;
-        const speed = 1.2 + Math.random()*5.4;
-        particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:0,max:48+Math.random()*42,hue:(hue+Math.random()*48-24+360)%360,size:1.2+Math.random()*2.2,trail:[]});
+        const speed = 1.5 + Math.random()*6.2;
+        particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:0,max:48+Math.random()*42,hue:(hue+Math.random()*48-24+360)%360,size:1.8+Math.random()*2.8,trail:[]});
       }
       for(let i=0;i<24;i++){
         const angle=Math.random()*Math.PI*2, speed=1+Math.random()*2;
@@ -135,7 +137,7 @@ function FireworksCanvas({ burst }: { burst: number }) {
     const draw = () => {
       frame++;
       context.clearRect(0,0,width,height);
-      if(frame-lastLaunch>38){launch();if(Math.random()>.35)launch();lastLaunch=frame;}
+      if(frame-lastLaunch>25){launch();if(Math.random()>.18)launch();lastLaunch=frame;}
       context.globalCompositeOperation='lighter';
       for(let i=rockets.length-1;i>=0;i--){
         const r=rockets[i];if(!r)continue;r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
