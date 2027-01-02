@@ -2087,3 +2087,35 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @keyframes meike-biplane-fly{0%{transform:translate3d(-110vw,12px,0) rotate(-3deg)}12%{transform:translate3d(-72vw,0,0) rotate(1deg)}35%{transform:translate3d(-25vw,-7px,0) rotate(-1deg)}58%{transform:translate3d(25vw,4px,0) rotate(1deg)}82%{transform:translate3d(78vw,-3px,0) rotate(-1deg)}100%{transform:translate3d(125vw,0,0) rotate(2deg)}}
 @media(max-width:650px){.welcome-biplane-flight{top:clamp(105px,15vh,155px);width:min(94vw,480px)}}
 @media(prefers-reduced-motion:reduce){.welcome-biplane-flight{animation:none!important;transform:translateX(0);left:50%;width:min(94vw,480px);translate:-50% 0}}
+
+
+/* v2.2 — visible, slow, storybook-cute biplane flight in the welcome flash. */
+.welcome-biplane-flight{
+  position:absolute!important;z-index:8!important;top:clamp(112px,15vh,178px)!important;left:0!important;
+  width:min(94vw,640px)!important;height:auto!important;opacity:0;pointer-events:none;
+  transform:translate3d(-115vw,0,0) rotate(-2deg);
+  filter:drop-shadow(0 10px 12px rgba(139,55,111,.2));
+  will-change:transform,opacity;
+}
+.welcome-biplane-flight.is-flying{
+  animation:meike-biplane-grand-flight 7.2s cubic-bezier(.22,.62,.34,1) .12s 1 both!important;
+}
+.welcome-biplane{display:block;width:100%;height:auto;overflow:visible}
+.welcome-biplane-flight .propeller{transform-box:view-box;transform-origin:626px 123px;animation:meike-propeller-spin .11s linear infinite}
+@keyframes meike-biplane-grand-flight{
+  0%{opacity:0;transform:translate3d(-115vw,22px,0) rotate(-3deg)}
+  9%{opacity:1;transform:translate3d(-78vw,0,0) rotate(1deg)}
+  27%{opacity:1;transform:translate3d(-35vw,-5px,0) rotate(-1deg)}
+  48%{opacity:1;transform:translate3d(0,4px,0) rotate(1deg)}
+  68%{opacity:1;transform:translate3d(38vw,-3px,0) rotate(-1deg)}
+  88%{opacity:1;transform:translate3d(78vw,3px,0) rotate(1deg)}
+  100%{opacity:0;transform:translate3d(125vw,-5px,0) rotate(2deg)}
+}
+@keyframes meike-propeller-spin{to{transform:rotate(360deg)}}
+@media(max-width:650px){
+  .welcome-biplane-flight{top:clamp(115px,16vh,160px)!important;width:min(98vw,520px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-biplane-flight{opacity:1!important;left:50%!important;top:clamp(115px,16vh,160px)!important;width:min(94vw,480px)!important;transform:translateX(-50%)!important;animation:none!important}
+  .welcome-biplane-flight .propeller{animation:none!important}
+}
