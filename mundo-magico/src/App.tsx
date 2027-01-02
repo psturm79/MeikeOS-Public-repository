@@ -187,6 +187,26 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
         <span className="space-star space-star-four">✧</span>
         <span className="space-rocket">🚀</span>
         <span className="space-satellite">🛰️</span>
+        <span className="space-ufo" aria-hidden="true">
+          <svg viewBox="0 0 180 120" role="img" aria-label="Ovni rosa y turquesa">
+            <defs>
+              <linearGradient id="ufoHull" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff8ff"/><stop offset=".48" stopColor="#c9f8ff"/><stop offset="1" stopColor="#8c7bff"/></linearGradient>
+              <linearGradient id="ufoDome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffffff"/><stop offset=".55" stopColor="#9ef3ff"/><stop offset="1" stopColor="#edb8ff"/></linearGradient>
+              <linearGradient id="ufoBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff47a" stopOpacity=".72"/><stop offset="1" stopColor="#fff47a" stopOpacity="0"/></linearGradient>
+              <filter id="ufoGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M56 69 L35 116 Q90 128 145 116 L124 69Z" fill="url(#ufoBeam)" opacity=".8"/>
+            <ellipse cx="90" cy="76" rx="76" ry="25" fill="#7951c9" opacity=".22"/>
+            <path d="M17 67 Q90 24 163 67 Q150 94 90 96 Q30 94 17 67Z" fill="url(#ufoHull)" stroke="#7952c7" strokeWidth="4"/>
+            <ellipse cx="90" cy="66" rx="74" ry="23" fill="url(#ufoHull)" stroke="#fff" strokeWidth="3"/>
+            <path d="M55 61 C55 30 69 14 90 14 C111 14 125 30 125 61Z" fill="url(#ufoDome)" stroke="#8b69d6" strokeWidth="4"/>
+            <ellipse cx="90" cy="59" rx="34" ry="9" fill="#fff" opacity=".45"/>
+            <path d="M72 44 Q90 30 108 44" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".8"/>
+            <g filter="url(#ufoGlow)"><circle cx="40" cy="76" r="6" fill="#ffef65"/><circle cx="65" cy="86" r="6" fill="#ff79c8"/><circle cx="90" cy="89" r="6" fill="#8affdf"/><circle cx="115" cy="86" r="6" fill="#ff79c8"/><circle cx="140" cy="76" r="6" fill="#ffef65"/></g>
+            <path d="M28 52 L18 43 M151 51 L162 41" stroke="#fff" strokeWidth="3" strokeLinecap="round"/>
+            <path d="M90 5 V0 M12 92 L5 97 M168 91 L175 96" stroke="#ffe76c" strokeWidth="3" strokeLinecap="round"/>
+          </svg>
+        </span>
       </div>
       <svg className="cinema-rainbow" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true">
         <path d="M 22 230 C 100 -5 400 -5 478 230" />
