@@ -128,11 +128,10 @@ export const play: Record<string, (page: Page, level?: number) => Promise<void>>
       await page.getByRole('button', { name: /Siguiente frase|Terminar nivel/ }).click();
     }
   },
-  async detectives(page) {')+'
+  async detectives(page) {
     await page.getByTestId('start').click();
     for (const i of [0, 1, 2]) await page.locator(`[data-order="${i}"]`).click();
     await next(page).click();
     await answerAll(page);
   },
 };
-
