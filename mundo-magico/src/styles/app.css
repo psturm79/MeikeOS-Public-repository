@@ -1625,3 +1625,16 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @keyframes phrase-spin{to{transform:rotate(360deg)}}@keyframes phrase-float{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes phrase-orbit{50%{transform:translateY(-12px) rotate(30deg);opacity:.65}}
 @media(max-width:420px){.phrase-scene{padding:12px 8px}.phrase-scene .art{width:82px;height:82px}.phrase-bank{gap:7px;padding:10px}.phrase-bank button{min-height:46px;padding:7px 10px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.phrase-scene:before,.phrase-scene .art,.phrase-orbit{animation:none!important}}
+
+/* Individual glossy game emblems — one recognizable mark per activity. */
+.tile-art{position:relative;overflow:hidden;width:min(100%,142px);border:3px solid #fff;background:radial-gradient(circle at 30% 20%,#fff 0 8%,#ffe8f7 38%,#eacaff 100%);box-shadow:inset 0 -10px 18px rgba(151,61,163,.16),0 10px 18px rgba(160,22,108,.2),0 0 0 5px rgba(255,255,255,.35)}
+.game-logo{position:relative;display:grid;place-items:center;width:100%;height:100%;isolation:isolate;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 27%,color-mix(in srgb,var(--game-accent) 24%,white) 57%,color-mix(in srgb,var(--game-accent) 58%,white) 100%)}
+.game-logo:before{content:"";position:absolute;inset:9%;border:2px solid rgba(255,255,255,.8);border-radius:50%;box-shadow:0 0 18px color-mix(in srgb,var(--game-accent) 65%,white),inset 0 0 18px #fff9}
+.game-logo-halo{position:absolute;inset:20%;border-radius:50%;background:radial-gradient(circle,var(--game-accent) 0%,transparent 72%);opacity:.28;filter:blur(8px)}
+.game-logo-mark{position:relative;z-index:2;display:grid;place-items:center;width:67%;height:67%;border:3px solid #fff;border-radius:27px;background:linear-gradient(145deg,#fff 0%,#fff4fb 40%,color-mix(in srgb,var(--game-accent) 20%,white) 100%);box-shadow:0 8px 14px rgba(86,35,102,.2),inset 0 2px 3px #fff;font-size:clamp(34px,8vw,52px);line-height:1;transform:rotate(-5deg);text-shadow:0 3px 4px #6b397333}
+.game-logo-orbit{position:absolute;z-index:1;inset:5%;border:2px dashed rgba(255,255,255,.8);border-radius:50%;transform:rotate(-25deg)}
+.game-logo-spark{position:absolute;z-index:3;color:#fff;text-shadow:0 0 7px var(--game-accent),0 2px 3px #78426a;font-size:22px;animation:game-logo-twinkle 2s ease-in-out infinite}
+.game-logo-spark.spark-one{left:12%;top:12%}.game-logo-spark.spark-two{right:12%;bottom:13%;font-size:18px;animation-delay:-1s}
+@keyframes game-logo-twinkle{50%{transform:scale(.7) rotate(25deg);opacity:.55}}
+.game-card:nth-child(5n+2) .game-logo-mark{transform:rotate(5deg)}.game-card:nth-child(3n) .game-logo-mark{border-radius:50%;transform:rotate(0)}
+@media(prefers-reduced-motion:reduce){.game-logo-spark{animation:none!important}}
