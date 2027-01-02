@@ -1129,3 +1129,187 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .welcome-intro .cinema-animal-row { height:clamp(58px,8vh,68px)!important; }
   .welcome-intro .welcome-subtitle { display:none!important; }
 }
+
+
+/* Definitive iPhone intro layout: isolated character stage followed by copy/actions. */
+@media screen and (max-width: 650px) {
+  .welcome-intro {
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    flex-wrap:nowrap!important;
+    justify-content:flex-start!important;
+    align-items:center!important;
+    gap:0!important;
+    width:100vw!important;
+    height:100dvh!important;
+    min-height:100dvh!important;
+    max-height:100dvh!important;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px calc(env(safe-area-inset-bottom) + 10px)!important;
+    overflow:hidden!important;
+  }
+  .welcome-intro>.welcome-fireworks-canvas,
+  .welcome-intro>.welcome-sparkles,
+  .welcome-intro>.welcome-glow {position:absolute!important;inset:0!important;pointer-events:none!important}
+  .welcome-intro>.welcome-fireworks-canvas {opacity:.22!important}
+  .welcome-intro>.welcome-sparkles {opacity:.25!important}
+  .welcome-intro>.welcome-glow {z-index:0!important}
+  .welcome-intro>.friends-cinema-welcome {
+    order:1!important;
+    position:relative!important;
+    z-index:2!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    width:100%!important;
+    height:clamp(235px,39dvh,315px)!important;
+    min-height:0!important;
+    max-height:315px!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  .welcome-intro .cinema-pipo-stage {
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:clamp(155px,25dvh,205px)!important;
+    min-height:0!important;
+    margin:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .welcome-intro .cinema-pipo-stage .cinema-pipo {
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:clamp(150px,43vw,205px)!important;
+    max-width:205px!important;
+    height:100%!important;
+    margin:0!important;
+  }
+  .welcome-intro .cinema-pipo-stage .cinema-pipo .character-art {
+    display:grid!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    place-items:center!important;
+  }
+  .welcome-intro .cinema-pipo-stage .cinema-pipo .character-art>.pipo {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:205px!important;
+    object-fit:contain!important;
+  }
+  .welcome-intro .cinema-animal-row {
+    display:grid!important;
+    flex:0 0 auto!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    width:100%!important;
+    height:clamp(70px,12dvh,100px)!important;
+    margin:0!important;
+    padding:0!important;
+    align-items:end!important;
+    justify-items:center!important;
+    gap:0!important;
+  }
+  .welcome-intro .cinema-animal-row .cinema-character {
+    display:flex!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    align-items:flex-end!important;
+    justify-content:flex-end!important;
+    animation:none!important;
+  }
+  .welcome-intro .cinema-animal-row .character-art {
+    display:grid!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:none!important;
+    place-items:end center!important;
+  }
+  .welcome-intro .cinema-animal-row .character-art>.art {
+    width:100%!important;
+    height:100%!important;
+    max-width:82px!important;
+    object-fit:contain!important;
+  }
+  .welcome-intro .cinema-character b,
+  .welcome-intro .friend-vowel-badge,
+  .welcome-intro .cinema-rainbow,
+  .welcome-intro .cinema-moon,
+  .welcome-intro .cinema-space-decor,
+  .welcome-intro .cinema-sky {display:none!important}
+  .welcome-intro>h1 {
+    order:2!important;
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    margin:8px 0 0!important;
+    font-size:clamp(29px,8vw,38px)!important;
+    line-height:1.05!important;
+  }
+  .welcome-intro>p {
+    order:3!important;
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    margin:5px 0 0!important;
+    font-size:clamp(17px,4.7vw,22px)!important;
+    line-height:1.15!important;
+  }
+  .welcome-intro>.welcome-new-year {
+    order:4!important;
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    margin:8px 0 0!important;
+    font-size:clamp(24px,6.6vw,32px)!important;
+    line-height:1.1!important;
+    animation:none!important;
+  }
+  .welcome-intro>.welcome-fireworks-launch {
+    order:5!important;
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    margin:10px 0 0!important;
+    padding:9px 14px!important;
+    font-size:13px!important;
+  }
+  .welcome-intro>.welcome-start {
+    order:6!important;
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    min-height:54px!important;
+    margin:10px 0 0!important;
+    padding:10px 20px!important;
+    font-size:clamp(17px,4.8vw,20px)!important;
+  }
+  .welcome-intro>.welcome-subtitle {
+    order:7!important;
+    position:relative!important;
+    z-index:2!important;
+    flex:0 0 auto!important;
+    margin:8px 0 0!important;
+    font-size:12px!important;
+  }
+}
+@media screen and (max-height: 740px) and (max-width: 650px) {
+  .welcome-intro>.friends-cinema-welcome {height:clamp(195px,34dvh,250px)!important}
+  .welcome-intro .cinema-pipo-stage {height:clamp(130px,21dvh,160px)!important}
+  .welcome-intro .cinema-animal-row {height:clamp(60px,10dvh,78px)!important}
+  .welcome-intro>h1 {margin-top:5px!important}
+  .welcome-intro>.welcome-new-year {margin-top:5px!important}
+  .welcome-intro>.welcome-fireworks-launch {margin-top:7px!important}
+  .welcome-intro>.welcome-start {margin-top:7px!important}
+  .welcome-intro>.welcome-subtitle {display:none!important}
+}
