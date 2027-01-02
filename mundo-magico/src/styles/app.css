@@ -881,3 +881,25 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @media(hover:hover){
   .friend-vocal-button:hover .character-art{transform:translateY(-7px) scale(1.035)}
 }
+
+/* Large, readable vowel badges make each animal's sound association obvious. */
+.friend-vowel-badge{
+  display:grid;place-items:center;
+  width:clamp(34px,5vw,54px);height:clamp(34px,5vw,54px);
+  margin:-12px auto 4px;border:3px solid #fff;border-radius:50%;
+  color:#fff;font-size:clamp(22px,3.2vw,34px);font-weight:1000;line-height:1;
+  background:linear-gradient(145deg,#ff70bd,#d81b7f);
+  box-shadow:0 4px 0 rgba(132,25,91,.18),0 0 0 3px rgba(255,255,255,.55),0 7px 18px rgba(216,27,127,.25);
+  text-shadow:0 2px 2px rgba(112,20,75,.22);
+  animation:vowel-badge-pop 2.4s ease-in-out infinite;
+}
+.friend-vocal-button:nth-child(2) .friend-vowel-badge{animation-delay:.2s}
+.friend-vocal-button:nth-child(3) .friend-vowel-badge{animation-delay:.4s}
+.friend-vocal-button:nth-child(4) .friend-vowel-badge{animation-delay:.6s}
+.friend-vocal-button:nth-child(5) .friend-vowel-badge{animation-delay:.8s}
+@keyframes vowel-badge-pop{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.07)}}
+.friend-vocal-button:active .friend-vowel-badge{transform:scale(.88);background:#a91568}
+@media(max-width:650px){
+  .friend-vowel-badge{width:clamp(28px,8vw,40px);height:clamp(28px,8vw,40px);font-size:clamp(19px,5vw,26px);border-width:2px;margin:-8px auto 3px}
+}
+@media(prefers-reduced-motion:reduce){.friend-vowel-badge{animation:none!important}}
