@@ -16,14 +16,12 @@ const scramble=(words:readonly string[])=>{const out=[...words];for(let i=out.le
 const format=(words:readonly string[])=>words.join(' ').replace(/ ([,.!?])/g,'$1').replace(/([¡¿]) /g,'$1');
 export function PhraseScramble({level,onDone}:GameProps){
   const rounds=PHRASE_SETS[level-1]!;const [round,setRound]=useState(0);const [bank,setBank]=useState(()=>scramble(rounds[0]!));const [picked,setPicked]=useState<string[]>([]);const [mistakes,setMistakes]=useState(0);const [note,tell]=useNote('¡El laboratorio de Pipo está mezclado! Toca las palabras en el orden correcto.');const [won,setWon]=useState(false);
-  const target=rounds[round]!;const remaining=bank.filter((w,i)=>!picked.includes(String(i))).map((w)=>w);
-  const add=(word:string)=>{if(won)return;const next=[...picked,word];setPicked(next);sfx('tap');};
+  const target=rounds[round]!;
   const check=()=>{if(format(picked)===format(target)){setWon(true);tell('¡Frase perfecta! ¡Has ordenado todas las palabras!', 'good');say(format(target));sfx('win');}else{setMistakes(n=>n+1);sfx('bump');tell('¡Casi! Revisa el orden y vuelve a intentarlo.', 'try');}};
   const next=()=>{if(round+1===rounds.length){onDone(starsFor(mistakes,rounds.length));return;}const n=round+1;setRound(n);setBank(scramble(rounds[n]!));setPicked([]);setWon(false);tell('¡Nueva frase! Vamos a construirla.');};
   const entries=bank.map((word,index)=>({word,index}));
   const choose=(index:number)=>{const word=bank[index]!;if(picked.length<bank.length&&!picked.includes(`#${index}`)){setPicked(v=>[...v,`#${index}`]);sfx('tap');}};
   const built=picked.map(token=>token.startsWith('#')?bank[Number(token.slice(1))]!:token);
-  const isCorrect=format(built)===format(target);
   return <div className="stack phrase-scramble">
     <div className="phrase-banner"><span>🧠 LABORATORIO DE FRASES</span><strong>NIVEL {level} · RETO {round+1}/{rounds.length}</strong><div className="phrase-stars">✨ ✨ ✨</div></div>
     <Dots at={round} total={rounds.length}/>
