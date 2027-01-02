@@ -83,46 +83,61 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <FireworksCanvas burst={fireworkBurst} />
       <div className={`welcome-biplane-flight ${started ? 'is-flying' : ''}`} aria-hidden="true">
-        <svg className="welcome-biplane" viewBox="0 0 640 230" role="presentation">
+        <svg className="welcome-biplane" viewBox="0 0 760 170" role="presentation">
           <defs>
-            <linearGradient id="planeWing" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffdf8"/><stop offset="1" stopColor="#ffc5df"/></linearGradient>
-            <linearGradient id="planeBody" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset=".55" stopColor="#ff8fbd"/><stop offset="1" stopColor="#e94e96"/></linearGradient>
-            <linearGradient id="bannerPink" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#ff8fc4"/><stop offset="1" stopColor="#d92a86"/></linearGradient>
-            <filter id="planeSoftShadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur stdDeviation="5"/></filter>
+            <linearGradient id="bi-wing" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffefb"/><stop offset=".55" stopColor="#ffd5e8"/><stop offset="1" stopColor="#ed83b4"/></linearGradient>
+            <linearGradient id="bi-fuselage" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fffdf7"/><stop offset=".45" stopColor="#ff9bc6"/><stop offset="1" stopColor="#df4c91"/></linearGradient>
+            <linearGradient id="bi-banner" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffb5d7"/><stop offset="1" stopColor="#e83e91"/></linearGradient>
+            <filter id="bi-shadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
           </defs>
-          <ellipse cx="288" cy="188" rx="270" ry="12" fill="#9d4b8a" opacity=".12" filter="url(#planeSoftShadow)"/>
-          <path d="M37 99 Q20 103 13 119 Q20 137 42 139 L353 139 Q371 137 385 123 L354 106Z" fill="url(#bannerPink)" stroke="#a72b70" strokeWidth="4" strokeLinejoin="round"/>
-          <path d="M42 110 Q190 105 350 115" fill="none" stroke="#ffd9ec" strokeWidth="3" opacity=".7"/>
-          <path d="M44 132 Q198 142 354 130" fill="none" stroke="#a72b70" strokeWidth="2" opacity=".35"/>
-          <text x="195" y="129" textAnchor="middle" fontSize="39" fontWeight="1000" fontFamily="system-ui, sans-serif" fill="#fff" stroke="#b52d78" strokeWidth="1.2" paintOrder="stroke" letterSpacing="1">Meike</text>
-          <path d="M276 108 C292 91 308 111 293 124 L276 139 L259 124 C244 111 260 91 276 108Z" fill="#ffeff8" stroke="#b52d78" strokeWidth="2.5"/>
-          <path d="M385 121 Q408 119 422 110" fill="none" stroke="#a65a7c" strokeWidth="4" strokeDasharray="7 7" strokeLinecap="round"/>
-          <g transform="translate(397 3)">
-            <path d="M74 83 L191 83 Q205 84 213 98 L191 109 L65 109 Q54 101 74 83Z" fill="url(#planeWing)" stroke="#a65383" strokeWidth="5" strokeLinejoin="round"/>
-            <path d="M77 88 L190 88" stroke="#f08bb8" strokeWidth="3" strokeLinecap="round"/>
-            <path d="M96 105 L181 105" stroke="#f08bb8" strokeWidth="3" strokeLinecap="round"/>
-            <path d="M88 128 L181 128 Q199 128 210 141 L190 151 L74 151 Q65 140 88 128Z" fill="url(#planeWing)" stroke="#a65383" strokeWidth="5" strokeLinejoin="round"/>
-            <path d="M91 135 L190 135" stroke="#f08bb8" strokeWidth="3" strokeLinecap="round"/>
-            <path d="M105 105 L99 128 M180 108 L176 128" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
-            <path d="M119 113 Q129 89 153 89 Q177 89 185 113 L181 128 L112 128Z" fill="#8bdcf2" stroke="#8e4c78" strokeWidth="4"/>
-            <path d="M130 110 Q141 95 158 98" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/>
-            <path d="M46 111 Q67 97 91 105 L184 105 Q204 105 218 119 Q205 137 184 137 L88 137 Q58 137 46 123Z" fill="url(#planeBody)" stroke="#8e4c78" strokeWidth="5" strokeLinejoin="round"/>
-            <path d="M58 121 L200 121" stroke="#fff" strokeWidth="4" opacity=".85"/>
-            <path d="M63 113 L43 91 L55 89 L82 108" fill="#f46ca8" stroke="#8e4c78" strokeWidth="4" strokeLinejoin="round"/>
-            <path d="M71 135 L61 156 L82 151 L101 135" fill="#f46ca8" stroke="#8e4c78" strokeWidth="4" strokeLinejoin="round"/>
-            <path d="M196 113 L220 99 L215 124 L197 132" fill="#f46ca8" stroke="#8e4c78" strokeWidth="4" strokeLinejoin="round"/>
-            <circle cx="123" cy="139" r="13" fill="#fff" stroke="#8e4c78" strokeWidth="4"/>
-            <circle cx="123" cy="139" r="5" fill="#6c527c"/>
-            <circle cx="178" cy="139" r="13" fill="#fff" stroke="#8e4c78" strokeWidth="4"/>
-            <circle cx="178" cy="139" r="5" fill="#6c527c"/>
-            <path d="M216 112 Q236 119 216 130" fill="none" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
-            <g className="propeller"><path d="M229 86 Q245 120 229 154" fill="none" stroke="#8e4c78" strokeWidth="7" strokeLinecap="round"/><circle cx="229" cy="120" r="6" fill="#ffd45c" stroke="#8e4c78" strokeWidth="2"/></g>
-            <path d="M225 120 L240 120" stroke="#ffd45c" strokeWidth="5" strokeLinecap="round"/>
-            <path d="M24 122 L5 108 M24 122 L5 136" stroke="#f4a23a" strokeWidth="5" strokeLinecap="round"/>
-            <path d="M144 153 L137 167 M184 151 L192 166" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
-            <circle cx="148" cy="119" r="3" fill="#fff"/>
+          <!-- Long silk streamer, clearly trailing behind the tail. -->
+          <path d="M22 48 C75 34 119 61 165 49 C209 38 244 49 286 48" fill="none" stroke="#b65c91" strokeWidth="3" strokeDasharray="5 7" opacity=".8"/>
+          <path d="M17 25 Q8 42 17 61 L30 55 L30 31Z" fill="#e94a98" stroke="#a9477b" strokeWidth="3"/>
+          <path d="M30 28 Q104 12 177 26 L274 35 L274 91 Q157 80 30 96Z" fill="url(#bi-banner)" stroke="#a9477b" strokeWidth="4" strokeLinejoin="round"/>
+          <path d="M42 37 Q142 24 258 43" fill="none" stroke="#ffe8f3" strokeWidth="3" opacity=".9"/>
+          <text x="151" y="69" textAnchor="middle" fontSize="34" fontWeight="900" fontFamily="system-ui,sans-serif" fill="#fff" stroke="#bd397c" strokeWidth="1.2" paintOrder="stroke">Meike</text>
+          <path d="M227 46 C240 30 257 48 244 60 L227 76 L210 60 C197 48 214 30 227 46Z" fill="#fff" stroke="#c23e7e" strokeWidth="2"/>
+          <!-- Tail wire and vintage empennage. -->
+          <path d="M275 60 Q307 66 335 67" stroke="#956080" strokeWidth="4" fill="none" strokeDasharray="6 5"/>
+          <g transform="translate(306 0)">
+            <ellipse cx="198" cy="139" rx="177" ry="7" fill="#9d4b8a" opacity=".13" filter="url(#bi-shadow)"/>
+            <!-- Far upper wing: broad, cambered, and unmistakably a second wing. -->
+            <path d="M91 35 Q190 10 313 28 Q328 31 331 43 Q210 55 89 47 Q79 44 91 35Z" fill="url(#bi-wing)" stroke="#9e557e" strokeWidth="4"/>
+            <path d="M101 39 Q210 25 316 35" fill="none" stroke="#fff" strokeWidth="4" opacity=".95"/>
+            <!-- Interplane struts. -->
+            <path d="M133 48 L151 106 M287 48 L271 105" stroke="#875274" strokeWidth="6" strokeLinecap="round"/>
+            <path d="M133 48 L151 106 M287 48 L271 105" stroke="#ffe6f1" strokeWidth="2" strokeLinecap="round"/>
+            <!-- Lower wing. -->
+            <path d="M72 105 Q192 89 318 104 Q330 108 326 120 Q198 134 76 119 Q65 115 72 105Z" fill="url(#bi-wing)" stroke="#9e557e" strokeWidth="4"/>
+            <path d="M83 110 Q200 99 316 111" fill="none" stroke="#fff" strokeWidth="4" opacity=".95"/>
+            <!-- Tail fin and horizontal stabilizer. -->
+            <path d="M73 80 L37 57 L40 91 L76 103Z" fill="#f28ab8" stroke="#925477" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M63 93 L24 91 L18 100 L75 108" fill="#ffd7e8" stroke="#925477" strokeWidth="3"/>
+            <!-- Slender fuselage, rounded nose pointing right. -->
+            <path d="M48 75 Q64 65 93 66 L288 70 Q317 72 337 84 Q321 98 289 99 L91 100 Q59 99 48 88Z" fill="url(#bi-fuselage)" stroke="#925477" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M70 78 Q183 74 298 81" fill="none" stroke="#fff" strokeWidth="4" opacity=".9"/>
+            <path d="M78 92 Q188 97 295 91" fill="none" stroke="#c33d7d" strokeWidth="2" opacity=".45"/>
+            <!-- Open cockpit and tiny smiling pilot goggles. -->
+            <path d="M184 70 Q191 44 222 44 Q251 44 260 73Z" fill="#7fd7ef" stroke="#925477" strokeWidth="4"/>
+            <path d="M196 68 Q207 50 224 51" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/>
+            <circle cx="224" cy="58" r="10" fill="#ffe2a8" stroke="#925477" strokeWidth="3"/>
+            <path d="M219 60 Q224 65 230 60" fill="none" stroke="#754c67" strokeWidth="2" strokeLinecap="round"/>
+            <path d="M213 47 Q220 35 238 44 L244 51 L215 53Z" fill="#a96ad0" stroke="#754c67" strokeWidth="3"/>
+            <path d="M224 42 L234 31 L244 43" fill="#ffda69" stroke="#754c67" strokeWidth="3"/>
+            <!-- Landing gear: two small wheels clearly below the fuselage. -->
+            <path d="M151 99 L143 119 M260 99 L269 119" stroke="#925477" strokeWidth="4" strokeLinecap="round"/>
+            <circle cx="140" cy="123" r="10" fill="#fff" stroke="#754c67" strokeWidth="4"/>
+            <circle cx="272" cy="123" r="10" fill="#fff" stroke="#754c67" strokeWidth="4"/>
+            <circle cx="140" cy="123" r="3" fill="#e75a9d"/><circle cx="272" cy="123" r="3" fill="#e75a9d"/>
+            <!-- Nose hub and large fast-spinning wooden propeller. -->
+            <circle cx="337" cy="84" r="8" fill="#ffd86c" stroke="#754c67" strokeWidth="3"/>
+            <g className="propeller">
+              <path d="M337 84 Q316 52 326 28 Q340 13 348 33 Q351 53 341 82 Q363 112 348 136 Q334 149 326 128 Q323 108 334 87Z" fill="#f6c477" stroke="#895b69" strokeWidth="4"/>
+              <path d="M337 84 Q326 55 333 35 M337 87 Q329 113 336 134" stroke="#fff0d4" strokeWidth="4" fill="none" strokeLinecap="round"/>
+            </g>
+            <circle cx="337" cy="84" r="7" fill="#ffe17a" stroke="#895b69" strokeWidth="2"/>
           </g>
-          <path d="M632 115 L616 96 M632 115 L616 134" stroke="#e9a1ca" strokeWidth="4" strokeLinecap="round" opacity=".75"/>
+          <path d="M748 75 l-16 -12 m16 12 -16 12" stroke="#f2a4cb" strokeWidth="4" strokeLinecap="round"/>
         </svg>
       </div>
       <div className="welcome-sparkles" aria-hidden="true">
