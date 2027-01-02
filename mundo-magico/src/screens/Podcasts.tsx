@@ -17,7 +17,7 @@ export function Podcasts(){
  return <main className="podcast-page">
   <div className="podcast-top"><a className="btn small" href="#/">← Volver a la magia</a><span className="podcast-live">✦ BIBLIOTECA DE AUDIO ✦</span></div>
   <section className="podcast-hero">
-   <div className="podcast-hero-stars" aria-hidden="true">✦　✧　★　✧　✦</div>
+   <div className="podcast-hero-stars" aria-hidden="true">✦ ✧ ★ ✧ ✦</div>
    <div className="podcast-hero-copy"><span className="podcast-kicker">PONTE LOS AURICULARES</span><h1>¡Radio Pipo!</h1><h2>Historias que encienden la imaginación</h2><p>Un universo de cuentos, aventuras y palabras nuevas. Elige una historia y deja volar tu imaginación.</p><span className="podcast-free">🎧 5 fuentes gratuitas · En español</span></div>
    <div className="podcast-pipo"><Pipo size={210} mood="cheer"/></div>
    <span className="podcast-planet planet-a">🪐</span><span className="podcast-planet planet-b">⭐</span><span className="podcast-planet planet-c">💫</span>
