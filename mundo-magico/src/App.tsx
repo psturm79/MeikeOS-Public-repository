@@ -67,9 +67,19 @@ export function App() {
 
 
 function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart: () => void; onClose: () => void }) {
+  const [fireworkBurst, setFireworkBurst] = useState(0);
+  const launchFireworks = () => {
+    setFireworkBurst((value) => value + 1);
+    try { unlockAudio(); sfx('firework'); } catch { /* Visual celebration remains available without audio. */ }
+  };
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <div className="welcome-fireworks" aria-hidden="true"><span>🎆</span><span>🎇</span><span>🎆</span><span>🎇</span><span>✨</span><span>🎆</span></div>
+      <div className="welcome-fireworks" key={fireworkBurst} aria-hidden="true">
+        <span className="firework-burst burst-one" /><span className="firework-burst burst-two" />
+        <span className="firework-burst burst-three" /><span className="firework-burst burst-four" />
+        <span className="firework-burst burst-five" /><span className="firework-burst burst-six" />
+        <span className="firework-burst burst-seven" /><span className="firework-burst burst-eight" />
+      </div>
       <div className="welcome-sparkles" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
@@ -77,7 +87,8 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
       <FriendsShowcase welcome />
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
-      <h2 className="welcome-new-year">🎉 ¡Feliz Año 2027! 🎉</h2>
+      <h2 className="welcome-new-year">¡Feliz Año 2027!</h2>
+      <button type="button" className="welcome-fireworks-launch" onClick={launchFireworks}>✦ ¡Lanza más fuegos artificiales!</button>
       {!started ? <button type="button" className="btn primary welcome-start" onClick={onStart}>🎵 ¡Comenzar la magia!</button> : <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>}
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
