@@ -116,7 +116,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
             <circle cx="178" cy="139" r="13" fill="#fff" stroke="#8e4c78" strokeWidth="4"/>
             <circle cx="178" cy="139" r="5" fill="#6c527c"/>
             <path d="M216 112 Q236 119 216 130" fill="none" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
-            <path d="M229 86 Q245 120 229 154" fill="none" stroke="#8e4c78" strokeWidth="6" strokeLinecap="round"/>
+            <g className="propeller"><path d="M229 86 Q245 120 229 154" fill="none" stroke="#8e4c78" strokeWidth="7" strokeLinecap="round"/><circle cx="229" cy="120" r="6" fill="#ffd45c" stroke="#8e4c78" strokeWidth="2"/></g>
             <path d="M225 120 L240 120" stroke="#ffd45c" strokeWidth="5" strokeLinecap="round"/>
             <path d="M24 122 L5 108 M24 122 L5 136" stroke="#f4a23a" strokeWidth="5" strokeLinecap="round"/>
             <path d="M144 153 L137 167 M184 151 L192 166" stroke="#8e4c78" strokeWidth="5" strokeLinecap="round"/>
