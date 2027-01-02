@@ -134,7 +134,7 @@ function FireworksCanvas({ burst }: { burst: number }) {
       if(frame-lastLaunch>38){launch();if(Math.random()>.35)launch();lastLaunch=frame;}
       context.globalCompositeOperation='lighter';
       for(let i=rockets.length-1;i>=0;i--){
-        const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
+        const r=rockets[i];if(!r)continue;r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
         const glow=context.createRadialGradient(r.x,r.y,0,r.x,r.y,20);
         glow.addColorStop(0,'rgba(255,255,255,.95)');glow.addColorStop(.18,`hsla(${r.hue},100%,70%,.8)`);glow.addColorStop(1,'transparent');
         context.fillStyle=glow;context.beginPath();context.arc(r.x,r.y,20,0,Math.PI*2);context.fill();
@@ -142,7 +142,7 @@ function FireworksCanvas({ burst }: { burst: number }) {
         if(r.y<=r.target||r.vy>=-1){explode(r.x,r.y,r.hue);rockets.splice(i,1);}
       }
       for(let i=particles.length-1;i>=0;i--){
-        const p=particles[i];p.trail.push({x:p.x,y:p.y});if(p.trail.length>5)p.trail.shift();
+        const p=particles[i];if(!p)continue;p.trail.push({x:p.x,y:p.y});if(p.trail.length>5)p.trail.shift();
         p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.045;p.life++;
         const alpha=Math.max(0,1-p.life/p.max);
         if(p.trail.length>1){context.beginPath();context.moveTo(p.trail[0].x,p.trail[0].y);for(const t of p.trail.slice(1))context.lineTo(t.x,t.y);context.strokeStyle=`hsla(${p.hue},100%,72%,${alpha*.65})`;context.lineWidth=p.size*.8;context.stroke();}
