@@ -45,7 +45,7 @@ export function App() {
   };
   useEffect(() => {
     if (!showIntro || !introStarted) return;
-    const timer = window.setTimeout(() => { introFinishSfx(); setShowIntro(false); }, 7800);
+    const timer = window.setTimeout(() => { introFinishSfx(); setShowIntro(false); }, 9800);
     // Firework bursts accompany the New Year message only inside the welcome flash.
     if (sound) {
       sfx('firework');
