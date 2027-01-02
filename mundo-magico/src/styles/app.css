@@ -1966,3 +1966,28 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
  .violin-notes{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.synth-waveform i{animation:none}}
+
+
+/* Friendly flying saucer in the home-screen space scene */
+.cinema-space-decor .space-ufo{
+  position:absolute;z-index:4;left:50%;top:7%;width:clamp(88px,18vw,148px);
+  display:block;transform:translateX(-50%);filter:drop-shadow(0 10px 12px rgba(111,55,145,.24));
+  animation:ufo-hover 4.8s ease-in-out infinite;
+  pointer-events:none;
+}
+.cinema-space-decor .space-ufo svg{display:block;width:100%;height:auto;overflow:visible}
+.cinema-space-decor .space-ufo:after{
+  content:"";position:absolute;left:22%;right:22%;bottom:-7px;height:10px;border-radius:50%;
+  background:rgba(255,244,122,.35);filter:blur(8px);animation:ufo-beam 2.4s ease-in-out infinite alternate;
+}
+@keyframes ufo-hover{
+  0%,100%{translate:0 0;rotate:-5deg}
+  50%{translate:0 -15px;rotate:5deg}
+}
+@keyframes ufo-beam{from{opacity:.35;scale:.75 1}to{opacity:.9;scale:1.2 1}}
+@media(max-width:600px){
+  .cinema-space-decor .space-ufo{top:3%;left:51%;width:clamp(76px,23vw,112px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cinema-space-decor .space-ufo,.cinema-space-decor .space-ufo:after{animation:none!important}
+}
