@@ -1658,3 +1658,59 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 .game-logo-art-wrap{animation:cosmic-logo-pulse 2.8s ease-in-out infinite}
 @media(hover:hover){.game-card:hover .game-logo-art-wrap{transform:translateY(-5px) rotate(2deg) scale(1.1)!important}}
 @media(prefers-reduced-motion:reduce){.game-logo-art-wrap{animation:none!important}}
+
+/* RADIO PIPO — cosmic candy podcast library */
+.podcast-page{width:min(1120px,100%);margin:0 auto;padding:18px clamp(14px,3vw,30px) 42px;color:#35134f}
+.podcast-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.podcast-live,.podcast-kicker{font-size:11px;font-weight:1000;letter-spacing:.16em;color:#ffe9ff;text-shadow:0 1px 5px #8e31b8}
+.podcast-live{color:#8e36a8}
+.podcast-hero{position:relative;isolation:isolate;overflow:hidden;min-height:290px;border:3px solid #fff;border-radius:32px;padding:clamp(22px,4vw,42px);display:flex;align-items:center;background:radial-gradient(circle at 75% 22%,#ff91e2 0 5%,transparent 23%),radial-gradient(circle at 20% 100%,#ffb84d 0 0,transparent 36%),linear-gradient(128deg,#31106f 0%,#7130c7 43%,#e638a6 100%);box-shadow:0 12px 0 #c95ba9,0 22px 40px #602b8c42;color:white}
+.podcast-hero:before,.podcast-hero:after{content:"";position:absolute;z-index:-1;border:2px solid #ffffff55;border-radius:50%;width:310px;height:310px;right:4%;top:-120px;box-shadow:0 0 35px #ff8ce8,inset 0 0 35px #fff3}
+.podcast-hero:after{width:430px;height:430px;right:-5%;top:-185px;border-style:dashed;opacity:.6}
+.podcast-hero-copy{position:relative;z-index:2;max-width:570px}
+.podcast-hero .podcast-kicker{color:#ffe66f}
+.podcast-hero h1{font-size:clamp(42px,8vw,76px);font-weight:1000;letter-spacing:-.06em;line-height:.98;margin:9px 0 12px;text-shadow:0 5px 0 #79268d,0 9px 24px #170b49}
+.podcast-hero h2{font-size:clamp(18px,3vw,25px);color:#fff4ff;margin:0 0 10px}
+.podcast-hero p{max-width:480px;color:#fff0ff;font-size:16px;line-height:1.55}
+.podcast-free{display:inline-flex;margin-top:8px;padding:9px 14px;border:1px solid #fff9;border-radius:999px;background:#ffffff20;font-weight:900;box-shadow:inset 0 1px #fff8}
+.podcast-pipo{position:absolute;right:5%;bottom:-24px;z-index:1;filter:drop-shadow(0 10px 0 #4c1b86) drop-shadow(0 0 22px #ffdb66);transform:rotate(5deg)}
+.podcast-planet{position:absolute;filter:drop-shadow(0 0 10px #fff);font-size:30px}.planet-a{right:33%;top:13%}.planet-b{right:7%;top:18%;font-size:38px}.planet-c{right:36%;bottom:16%;font-size:24px}
+.podcast-hero-stars{position:absolute;right:10%;top:9%;font-size:20px;letter-spacing:10px;color:#fff9a8;text-shadow:0 0 15px white}
+.podcast-feature{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:30px 2px 18px}
+.podcast-feature h2{font-size:clamp(23px,4vw,32px);margin:6px 0;color:#45145f}
+.podcast-feature p{margin:0;color:#79517f}
+.podcast-feature .podcast-kicker{color:#c333a0}
+.podcast-filters{display:flex;flex-wrap:wrap;gap:8px}
+.podcast-filters button{border:2px solid #fff;background:linear-gradient(145deg,#fff,#f8d9ff);color:#71336f;border-radius:999px;padding:9px 14px;font-weight:850;box-shadow:0 3px 0 #e8a9db;cursor:pointer}
+.podcast-filters button.active{background:linear-gradient(135deg,#ff4cae,#853ce3);color:#fff;border-color:#fff;box-shadow:0 4px 0 #5c258e,0 0 14px #f65acb}
+.podcast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.podcast-card{--podcast-accent:#e95aa9;overflow:hidden;border:3px solid white;border-radius:25px;background:linear-gradient(145deg,#fff,#fff1fc 55%,#f0e2ff);box-shadow:0 7px 0 #e8a6d7,0 14px 26px #68236a20;transition:transform .2s ease,box-shadow .2s ease}
+.podcast-card:hover{transform:translateY(-4px);box-shadow:0 10px 0 #df8dc9,0 20px 34px #68236a2b}
+.podcast-cover{height:166px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 50%,#fff8 0 2%,transparent 38%),radial-gradient(circle at 20% 15%,#fff7 0 1%,transparent 20%),linear-gradient(135deg,var(--podcast-accent),#7432d4 60%,#261064);color:#fff}
+.podcast-cover:before,.podcast-cover:after{content:"";position:absolute;width:220px;height:220px;border:2px solid #fff8;border-radius:50%;box-shadow:0 0 22px #fff7,inset 0 0 20px #fff5}
+.podcast-cover:after{width:280px;height:120px;transform:rotate(-25deg);border-style:dashed}
+.podcast-cover-icon{position:relative;z-index:2;font-size:78px;filter:drop-shadow(0 7px 2px #35105288) drop-shadow(0 0 14px #fff);transform:rotate(-7deg)}
+.podcast-cover-number{position:absolute;z-index:2;left:15px;top:12px;font-size:12px;font-weight:1000;letter-spacing:.15em;color:#fffbd0}
+.podcast-cover-label{position:absolute;z-index:2;right:13px;bottom:11px;font-size:10px;letter-spacing:.18em;font-weight:1000;text-shadow:0 2px 5px #351052}
+.podcast-cover-spark{position:absolute;z-index:2;right:18%;top:15%;font-size:30px;color:#fff9a4;text-shadow:0 0 14px white}
+.podcast-card-body{padding:17px}
+.podcast-kind{display:inline-block;padding:5px 9px;border-radius:999px;background:color-mix(in srgb,var(--podcast-accent) 15%,white);color:#7d2c85;font-size:10px;font-weight:950;letter-spacing:.06em;text-transform:uppercase}
+.podcast-card h3{font-size:22px;margin:10px 0 3px;color:#481753}
+.podcast-maker{font-size:12px!important;font-weight:850;color:#9a5891!important;margin:0 0 10px!important}
+.podcast-card-body>p{font-size:14px;line-height:1.5;color:#694b70;margin:0 0 12px}
+.podcast-meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.podcast-meta span{padding:6px 9px;border-radius:9px;background:#fff;color:#70406e;font-size:11px;font-weight:850;box-shadow:inset 0 0 0 1px #f0cce9}
+.podcast-details{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 0;border:0;border-top:1px solid #edc8e8;background:none;color:#873c83;font-weight:900;cursor:pointer}
+.podcast-details span{font-size:20px}
+.podcast-detail-text{padding:10px 12px!important;background:#fff4fc;border-radius:12px;color:#694b70!important}
+.podcast-listen{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;padding:13px 15px;border:2px solid #fff;border-radius:15px;background:linear-gradient(110deg,#ff3c9f,#a32fe4 60%,#5746ed);color:#fff;text-decoration:none;font-size:13px;font-weight:1000;letter-spacing:.06em;box-shadow:0 5px 0 #63239a,0 8px 18px #9e36c64a;text-shadow:0 1px 2px #54216d}
+.podcast-listen:active{transform:translateY(3px);box-shadow:0 2px 0 #63239a}
+.podcast-empty{padding:24px;text-align:center;color:#79517f}
+.podcast-note{display:flex;gap:13px;align-items:flex-start;margin:28px 0 15px;padding:17px;border:2px solid #fff;border-radius:20px;background:linear-gradient(120deg,#fff1fb,#f0e6ff);box-shadow:0 5px 0 #e7b6df}
+.podcast-note>span{font-size:28px}.podcast-note strong{color:#692b79}.podcast-note p{margin:5px 0 0;color:#775b7b;font-size:12px;line-height:1.55}
+.podcast-footer{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;text-align:center;color:#764476;font-weight:850;padding:15px}
+.podcast-footer p{margin:0}.podcast-footer a{color:#a42e91;font-weight:950}
+.podcast-extra{background:linear-gradient(125deg,#5420a4,#a42bd0 55%,#ff4ca8)!important;color:white!important;border-color:#fff!important;box-shadow:0 5px 0 #682b9a,0 10px 22px #7d279b44!important}
+.podcast-extra strong,.podcast-extra small{color:white!important}
+.podcast-extra-icon{font-size:42px;filter:drop-shadow(0 0 8px #fff)}
+@media(max-width:650px){.podcast-page{padding:12px 12px 32px}.podcast-hero{min-height:360px;align-items:flex-start;padding:24px 20px 170px}.podcast-hero-copy{max-width:100%}.podcast-hero h1{font-size:52px}.podcast-pipo{right:4%;bottom:-32px;transform:scale(.78) rotate(5deg);transform-origin:bottom right}.podcast-planet.planet-a{right:8%;top:12%}.podcast-planet.planet-b{right:4%;top:38%}.podcast-planet.planet-c{right:38%;bottom:18%}.podcast-feature{margin-top:24px}.podcast-filters{width:100%}.podcast-filters button{font-size:12px;padding:8px 11px}.podcast-grid{grid-template-columns:1fr;gap:17px}.podcast-cover{height:150px}}
