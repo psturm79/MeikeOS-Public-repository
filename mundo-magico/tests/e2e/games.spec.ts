@@ -24,6 +24,15 @@ for (const [id, solve] of Object.entries(play)) {
   });
 }
 
+test('El ahorcado keeps its classic name and shows the cinematic stage', async ({ page }) => {
+  await page.goto('/#/ahorcado');
+  await expect(page.getByRole('heading', { name: 'El ahorcado', exact: true })).toBeVisible();
+  await expect(page.getByLabel('Escenario animado de El ahorcado')).toBeVisible();
+  await expect(page.getByText('EL GRAN ESCENARIO')).toBeVisible();
+  await expect(page.getByLabel('Teclado de letras')).toBeVisible();
+  await expect(page.locator('.hangman-key')).toHaveCount(27);
+});
+
 test('a wrong answer gives gentle feedback', async ({ page }) => {
   await page.goto('/#/reto');
   await page.locator('.option:not([data-answer])').first().click();
