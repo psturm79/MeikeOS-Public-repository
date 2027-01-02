@@ -903,3 +903,16 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .friend-vowel-badge{width:clamp(28px,8vw,40px);height:clamp(28px,8vw,40px);font-size:clamp(19px,5vw,26px);border-width:2px;margin:-8px auto 3px}
 }
 @media(prefers-reduced-motion:reduce){.friend-vowel-badge{animation:none!important}}
+
+/* Pipo is a friendly, keyboard-accessible joke button in the home showcase. */
+.cinema-pipo-button{
+  appearance:none;-webkit-appearance:none;border:0!important;padding:0!important;
+  color:inherit!important;background:transparent!important;font:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.cinema-pipo-button:focus-visible{
+  outline:4px solid #fff!important;outline-offset:6px;
+  filter:drop-shadow(0 0 10px #d81b7f);
+}
+.cinema-pipo-button:active .character-art{transform:scale(.96)}
+.cinema-pipo-button .character-art{transition:transform .16s ease}
