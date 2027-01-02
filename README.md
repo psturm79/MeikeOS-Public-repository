@@ -26,7 +26,7 @@ This repository contains two related but independently deployable projects:
 | Project | Purpose | Location | Current direction |
 |---|---|---|---|
 | **MeikeOS** | Debian-based learning desktop for children and families | Repository root, `profiles/`, `scripts/`, `assets/`, `docs/` | AMD64 KDE Plasma and lightweight XFCE builds; ARM64/Raspberry Pi targets are planned |
-| **Mundo Mágico de Meike** | Responsive Spanish-learning web app with games, stories, audio and Pipo | `mundo-magico/` | v2.0 development scope: 18 games and 60 levels |
+| **Mundo Mágico de Meike** | Responsive Spanish-learning web app with 22 games, 76 levels, music, curated media and Pipo | `mundo-magico/` | v2.0 development scope: 18 games and 60 levels |
 
 ## MeikeOS — Debian-based learning desktop
 
