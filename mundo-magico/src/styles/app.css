@@ -934,3 +934,25 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @keyframes new-year-firework{0%{opacity:0;transform:scale(.25) rotate(-18deg)}18%{opacity:1;transform:scale(1.18) rotate(8deg)}48%{opacity:1;transform:scale(1) rotate(0)}100%{opacity:0;transform:scale(.65) translateY(-18px)}}
 @keyframes new-year-glow{from{filter:drop-shadow(0 0 3px #fff)}to{filter:drop-shadow(0 0 15px #ff5cb3)}}
 @media(prefers-reduced-motion:reduce){.welcome-fireworks span,.welcome-new-year{animation:none!important;opacity:1}}
+
+
+/* Immersive New Year fireworks: real light bursts, not emoji stickers.
+   These styles are scoped exclusively to the welcome intro overlay. */
+.welcome-fireworks{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;isolation:isolate}
+.welcome-fireworks .firework-burst{position:absolute;display:block;width:clamp(110px,22vw,260px);aspect-ratio:1;border-radius:50%;opacity:0;transform:scale(.08);animation:cinema-firework 3.4s cubic-bezier(.12,.65,.2,1) infinite}
+.welcome-fireworks .firework-burst:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#fff 0deg 1.2deg,transparent 1.2deg 13deg,#ff4bb8 13deg 14.5deg,transparent 14.5deg 26deg,#8c5cff 26deg 27.5deg,transparent 27.5deg 39deg,#26d9ff 39deg 40.5deg,transparent 40.5deg 52deg,#ffd34d 52deg 53.5deg,transparent 53.5deg 64deg);-webkit-mask:radial-gradient(circle,transparent 0 7%,#000 10% 62%,transparent 68%);mask:radial-gradient(circle,transparent 0 7%,#000 10% 62%,transparent 68%);filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 13px #ff58bd)}
+.welcome-fireworks .firework-burst:after{content:"";position:absolute;inset:35%;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px #fff,0 0 42px 18px #ff70c8,0 0 76px 25px rgba(120,92,255,.55)}
+.welcome-fireworks .burst-one{left:5%;top:13%;animation-delay:0s}
+.welcome-fireworks .burst-two{right:7%;top:10%;animation-delay:.7s}
+.welcome-fireworks .burst-three{left:24%;top:48%;animation-delay:1.35s}
+.welcome-fireworks .burst-four{right:22%;top:45%;animation-delay:2s}
+.welcome-fireworks .burst-five{left:43%;top:5%;animation-delay:2.55s}
+.welcome-fireworks .burst-six{right:3%;bottom:4%;animation-delay:1.05s}
+.welcome-fireworks .burst-seven{left:2%;bottom:3%;animation-delay:2.25s}
+.welcome-fireworks .burst-eight{left:48%;bottom:-12%;animation-delay:1.7s}
+@keyframes cinema-firework{0%{opacity:0;transform:scale(.06) rotate(-18deg)}8%{opacity:1}48%{opacity:.95;transform:scale(1.05) rotate(12deg)}78%{opacity:.5;transform:scale(1.38) rotate(25deg)}100%{opacity:0;transform:scale(1.65) rotate(34deg)}}
+.welcome-new-year{position:relative;z-index:2;margin:0;color:#b51678;font-size:clamp(28px,6.5vw,52px);font-weight:1000;letter-spacing:-.035em;text-shadow:0 2px 0 #fff,0 0 22px rgba(255,255,255,.95),0 8px 30px rgba(216,27,127,.3);animation:welcome-title-in .75s .78s both,new-year-glow 1.4s 1.5s ease-in-out infinite alternate}
+.welcome-fireworks-launch{position:relative;z-index:3;border:1px solid rgba(255,255,255,.9);border-radius:999px;padding:10px 18px;color:#8e176b;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,218,243,.88));box-shadow:0 8px 26px rgba(190,44,139,.18),inset 0 1px 0 #fff;font:800 14px/1.2 inherit;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .2s ease,box-shadow .2s ease}
+.welcome-fireworks-launch:active{transform:scale(.94);box-shadow:0 3px 12px rgba(190,44,139,.2)}
+@media(max-width:650px){.welcome-fireworks .firework-burst{width:clamp(100px,30vw,175px)}.welcome-fireworks .burst-three,.welcome-fireworks .burst-four{top:56%}.welcome-fireworks-launch{font-size:13px;padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){.welcome-fireworks .firework-burst,.welcome-new-year{animation:none!important;opacity:.8;transform:none}}
