@@ -59,7 +59,7 @@ test('wheel: iPhone Safari fallback works without physical vibration API', async
   await page.emulateMedia({ reducedMotion: 'no-preference' }); // the spin only animates and vibrates with motion on
   await page.goto('/#/ruleta');
   await page.getByRole('button', { name: 'Girar la ruleta' }).click();
-  await expect(page.getByTestId('haptics-status')).toContainText('iPhone');
+  await expect(page.getByTestId('haptics')).toContainText('iPhone');
   await expect(page.getByTestId('wheel-box')).toHaveClass(/spinning/);
   await expect(page.getByTestId('won')).toBeVisible({ timeout: 5000 });
 });

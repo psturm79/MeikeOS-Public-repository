@@ -88,7 +88,7 @@ export function WelcomeIntro({ onClose }: { onClose: () => void }) {
   }, [started]);
 
   return (
-    <div ref={root} className={`wl ${started ? 'is-flying' : ''}`} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div ref={root} className={`welcome-intro wl ${started ? 'is-flying' : ''}`} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <div className="wl-stars" aria-hidden="true">{Array.from({ length: 24 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 93}%`, animationDelay: `${-i * 0.23}s` }}>✦</i>)}</div>
       <div className="wl-sky" ref={sky}>
         <Moon className="wl-moon" />

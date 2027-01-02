@@ -63,7 +63,7 @@ export const play: Record<string, (page: Page, level?: number) => Promise<void>>
   },
   async ahorcado(page, level = 1) {
     for (let round = 0; round < 3; round++) {
-      const hint = (await page.locator('.hint-line').innerText()).replace('Pista: ', '');
+      const hint = (await page.locator('.hangman-clue p').innerText()).replace('Pista: ', '');
       const word = HANGMAN[level - 1]!.find((h) => h[2] === hint)![0];
       for (const ch of new Set(plain(word))) await page.getByRole('button', { name: ch, exact: true }).click();
       await next(page).click();
