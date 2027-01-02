@@ -17,7 +17,7 @@ const format=(words:readonly string[])=>words.join(' ').replace(/ ([,.!?])/g,'$1
 export function PhraseScramble({level,onDone}:GameProps){
   const rounds=PHRASE_SETS[level-1]!;const [round,setRound]=useState(0);const [bank,setBank]=useState(()=>scramble(rounds[0]!));const [picked,setPicked]=useState<string[]>([]);const [mistakes,setMistakes]=useState(0);const [note,tell]=useNote('¡El laboratorio de Pipo está mezclado! Toca las palabras en el orden correcto.');const [won,setWon]=useState(false);
   const target=rounds[round]!;
-  const check=()=>{if(format(picked)===format(target)){setWon(true);tell('¡Frase perfecta! ¡Has ordenado todas las palabras!', 'good');say(format(target));sfx('win');}else{setMistakes(n=>n+1);sfx('bump');tell('¡Casi! Revisa el orden y vuelve a intentarlo.', 'try');}};
+  const check=()=>{if(format(built)===format(target)){setWon(true);tell('¡Frase perfecta! ¡Has ordenado todas las palabras!', 'good');say(format(target));sfx('win');}else{setMistakes(n=>n+1);sfx('bump');tell('¡Casi! Revisa el orden y vuelve a intentarlo.', 'try');}};
   const next=()=>{if(round+1===rounds.length){onDone(starsFor(mistakes,rounds.length));return;}const n=round+1;setRound(n);setBank(scramble(rounds[n]!));setPicked([]);setWon(false);tell('¡Nueva frase! Vamos a construirla.');};
   const entries=bank.map((word,index)=>({word,index}));
   const choose=(index:number)=>{if(picked.length<bank.length&&!picked.includes(`#${index}`)){setPicked(v=>[...v,`#${index}`]);sfx('tap');}};

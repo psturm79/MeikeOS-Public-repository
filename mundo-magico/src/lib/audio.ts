@@ -499,3 +499,9 @@ export function stopAppAmbientMusic() {
   if (ambientTimer) clearInterval(ambientTimer);
   ambientTimer = undefined;
 }
+
+/** The shared audio context, for games that synthesise their own instruments. */
+export function audioOut(): AudioContext | undefined {
+  unlockAudio();
+  return enabled ? ctx : undefined;
+}

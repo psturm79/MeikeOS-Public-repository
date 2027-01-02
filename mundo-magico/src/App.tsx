@@ -331,7 +331,7 @@ function GameScreen({ game }: { game: Game }) {
   const { progress, finish } = useStore();
   const unlocked = gameProgress(progress, game.id).unlocked;
   const total = levelsOf(game.id);
-  const label = (l: number) => (total > 3 ? `${Math.ceil(l / 3)}-${((l - 1) % 3) + 1}` : String(l));
+  const label = (l: number) => (game.id === 'retro' ? `${Math.ceil(l / 3)}-${((l - 1) % 3) + 1}` : String(l));
   const [level, setLevel] = useState(unlocked);
   const [run, setRun] = useState(0);
   const [result, setResult] = useState<number | null>(null);

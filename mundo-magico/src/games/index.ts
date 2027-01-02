@@ -7,6 +7,8 @@ import { Detective } from './Detective.tsx';
 import { Hangman } from './Hangman.tsx';
 import { Listening } from './Listening.tsx';
 import { Memory } from './Memory.tsx';
+import { Piano } from './Piano.tsx';
+import { Kart } from './Kart.tsx';
 import { Paint } from './Paint.tsx';
 import { Retro } from './Retro.tsx';
 import { Quiz } from './Quiz.tsx';
@@ -45,4 +47,6 @@ export const GAMES: Game[] = [
   g('space-invaders-frases', 'Space Invaders: Oraciones galácticas', 'Dispara a los invasores en orden y construye oraciones', 'saltar', 'lila', SpaceSentences),
   g('pipo-meteor-racing', 'Pipo Meteor: Carrera Extrema', 'Compite por ciudades, desiertos, autopistas y pistas cósmicas', 'correr', 'berry', MeteorRacing),
   g('pipo-frase-scramble', 'Pipo Phrase Scramble', 'Ordena palabras y construye frases cada vez más brillantes', 'libro', 'pink', PhraseScramble),
+  g('piano', 'El piano mágico de Pipo', 'Toca canciones y forma sus palabras', 'xilófono', 'berry', Piano),
+  g('kart', 'Pipo Turbo: la gran carrera', 'Corre, usa el turbo y recoge letras', 'trofeo', 'pink', Kart),
 ];

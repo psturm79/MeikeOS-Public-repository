@@ -561,9 +561,9 @@ summary{min-height:44px;display:flex;align-items:center;justify-content:center;f
 }
 .cinema-sky {
   position: absolute;
-  inset: -18px -3vw;
+  inset: -18px 0;
   z-index: -1;
-  overflow: visible;
+  overflow: hidden; /* never wider than the scene: no sideways scroll */
   pointer-events: none;
 }
 .cinema-sky i {

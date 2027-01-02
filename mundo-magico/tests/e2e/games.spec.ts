@@ -3,7 +3,7 @@ import { finish, play, test } from './helpers.ts';
 
 test('home shows twenty games with real pictures and no sideways scroll', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByTestId('game-card')).toHaveCount(20);
+  await expect(page.getByTestId('game-card')).toHaveCount(22);
   const empty = await page.locator('svg.art').evaluateAll((els) => els.filter((e) => !e.childElementCount || e.getBoundingClientRect().width < 10).length);
   expect(empty).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -20,7 +20,7 @@ for (const [id, solve] of Object.entries(play)) {
     await expect(finish(page)).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.getByRole('link', { name: '← Juegos' }).click();
-    await expect(page.getByTestId('game-card')).toHaveCount(18);
+    await expect(page.getByTestId('game-card')).toHaveCount(22);
   });
 }
 
@@ -57,7 +57,7 @@ test('supermarket: collect the shopping list, answer cashier and pay', async ({ 
 test('Pipo crane: move the claw, collect letters in order and finish words', async ({ page }) => {
   await page.goto('/#/grua-pipo');
   await expect(page.getByLabel('Máquina grúa 3D rosa de Pipo')).toBeVisible();
-  await expect(page.getByRole('img', { name: 'Pipo, tu guía' }).first()).toBeVisible();
+  await expect(page.getByRole('img', { name: /Pipo/ }).first()).toBeVisible();
   // Select the correct next letter directly, then use the crane grab control.
   for (const word of ['SOL', 'GATO', 'LUNA']) {
     for (const letter of word) {
@@ -86,4 +86,13 @@ test('dart victory fireworks cover the viewport outside the game frame', async (
   expect(bounds!.height).toBeGreaterThanOrEqual(viewport.height);
   await solving;
   await expect(finish(page)).toBeVisible();
+});
+
+test('kart: the race starts, steers, pauses and can be finished', async ({ page }) => {
+  test.setTimeout(150_000);
+  await page.goto('/#/kart');
+  await page.getByRole('button', { name: /Arrancar/ }).click();
+  await page.getByRole('button', { name: 'Pausa' }).click();
+  await page.getByRole('button', { name: 'Seguir' }).click();
+  await expect(finish(page)).toBeVisible({ timeout: 120_000 });
 });

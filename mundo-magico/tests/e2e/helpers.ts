@@ -11,6 +11,13 @@ export const test = base.extend<{ guard: void }>({
     // The offline test requests /not-cached.txt on purpose, so that one failure is expected.
     page.on('console', (m) => { if (m.type() === 'error' && !m.location().url.includes('/not-cached.txt')) problems.push(m.text()); });
     page.on('response', (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`); });
+    // The welcome intro covers every fresh load; dismiss it the way a child would.
+    await page.addLocatorHandler(page.locator('.welcome-intro'), async () => {
+      const button = page.locator('.welcome-start');
+      // force: the welcome buttons are animated and never count as "stable".
+      await button.click({ force: true });
+      await button.click({ force: true });
+    });
     await use();
     expect(problems).toEqual([]);
   }, { auto: true }],
@@ -31,6 +38,17 @@ async function answerAll(page: Page) {
 }
 
 export const play: Record<string, (page: Page, level?: number) => Promise<void>> = {
+  async 'dardos-letras'(page) {
+    for (let i = 0; i < 60 && !(await finish(page).isVisible()); i++) {
+      const target = await page.locator('.dart-scoreboard b').textContent({ timeout: 2000 }).catch(() => null);
+      const letter = target?.match(/LETRA (\p{L})/u)?.[1];
+      if (letter) await page.locator(`.dart-letter[data-letter="${letter}"]:enabled`).first().click({ timeout: 1500 }).catch(() => {});
+      await page.waitForTimeout(600);
+    }
+  },
+  async piano(page) {
+    while (await page.locator('[data-next]').count()) await page.locator('[data-next]').click();
+  },
   abecedario: answerAll,
   reto: answerAll,
   escucha: answerAll,

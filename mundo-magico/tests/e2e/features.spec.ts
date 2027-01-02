@@ -18,11 +18,11 @@ test('wheel: one spin per new level, survives a reload, cannot be repeated', asy
   await page.getByRole('button', { name: 'Girar la ruleta' }).click();
   await expect(page.getByTestId('won')).toBeVisible();
   const wonId = await page.getByTestId('won').getAttribute('data-prize-id');
-  await expect(page.locator(`.wheel-prize[data-prize-id="${wonId}"]`)).toHaveAttribute('data-selected', 'true');
+  await expect(page.locator(`[data-testid="wheel-prize"][data-prize-id="${wonId}"]`)).toHaveAttribute('data-selected', 'true');
   const alignmentError = await page.getByTestId('prize-wheel').evaluate((wheel) => {
     const target = wheel.getAttribute('data-target-prize');
-    const selected = wheel.querySelector(`.wheel-prize[data-prize-id="${target}"]`);
-    const index = Array.from(wheel.querySelectorAll('.wheel-prize')).indexOf(selected!);
+    const selected = wheel.querySelector(`[data-testid="wheel-prize"][data-prize-id="${target}"]`);
+    const index = Array.from(wheel.querySelectorAll('[data-testid="wheel-prize"]')).indexOf(selected!);
     const matrix = new DOMMatrixReadOnly(getComputedStyle(wheel).transform);
     const rotation = Math.atan2(matrix.b, matrix.a) * 180 / Math.PI;
     const angle = ((index * (360 / 46) + rotation) % 360 + 360) % 360;
@@ -44,6 +44,7 @@ test('wheel: supported phones receive vibration pulses during the spin', async (
       return true;
     } });
   });
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); // the spin only animates and vibrates with motion on
   await page.goto('/#/ruleta');
   await page.getByRole('button', { name: 'Girar la ruleta' }).click();
   const calls = await page.evaluate(() => (window as Window & { vibrationCalls?: (number | number[])[] }).vibrationCalls ?? []);
@@ -55,6 +56,7 @@ test('wheel: iPhone Safari fallback works without physical vibration API', async
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'vibrate', { configurable: true, value: undefined });
   });
+  await page.emulateMedia({ reducedMotion: 'no-preference' }); // the spin only animates and vibrates with motion on
   await page.goto('/#/ruleta');
   await page.getByRole('button', { name: 'Girar la ruleta' }).click();
   await expect(page.getByTestId('haptics-status')).toContainText('iPhone');
@@ -188,10 +190,10 @@ test.describe('service worker', () => {
     expect(cached.some((p) => /^\/assets\/.+\.js$/.test(p))).toBe(true);
     await context.setOffline(true);
     await page.reload();
-    await expect(page.getByTestId('game-card')).toHaveCount(16);
+    await expect(page.getByTestId('game-card')).toHaveCount(22);
     expect(await page.evaluate(() => fetch('/not-cached.txt?x').then(() => 'ok', () => 'failed'))).toBe('failed');
     await context.setOffline(false);
     await page.reload();
-    await expect(page.getByTestId('game-card')).toHaveCount(16);
+    await expect(page.getByTestId('game-card')).toHaveCount(22);
   });
 });

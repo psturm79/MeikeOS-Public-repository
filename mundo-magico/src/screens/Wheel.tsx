@@ -47,6 +47,12 @@ export function Wheel() {
       sfx('win');
       say(`¡Bieeen! ¡Bravo! ¡Todos celebramos contigo! Has ganado ${prize.name}.`);
     };
+    setTurn((current) => {
+      const currentAngle = ((current % 360) + 360) % 360;
+      const targetAngle = ((360 - prizeIndex * step) % 360 + 360) % 360;
+      const correction = (targetAngle - currentAngle + 360) % 360;
+      return current + 5 * 360 + correction;
+    });
     if (still) { show(); return; }
 
     setSpinning(true);
@@ -54,12 +60,6 @@ export function Wheel() {
       // A sequence of short pulses follows the 2.6-second spin on supported devices.
       navigator.vibrate([15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15]);
     }
-    setTurn((current) => {
-      const currentAngle = ((current % 360) + 360) % 360;
-      const targetAngle = ((360 - prizeIndex * step) % 360 + 360) % 360;
-      const correction = (targetAngle - currentAngle + 360) % 360;
-      return current + 5 * 360 + correction;
-    });
     later(show, 2700);
   };
 
