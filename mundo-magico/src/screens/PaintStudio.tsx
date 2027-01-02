@@ -112,7 +112,7 @@ export function PaintStudio() {
   const clear = () => { const el=canvas.current,ctx=el?.getContext('2d'); if (!el||!ctx) return; saveHistory(); ctx.fillStyle='#fff';ctx.fillRect(0,0,el.width,el.height);setMessage('Lienzo nuevo. ¡A crear!'); };
   const download = () => { const el=canvas.current;if(!el)return;const a=document.createElement('a');a.download='obra-de-meike.png';a.href=el.toDataURL('image/png');a.click();setMessage('¡Tu obra está lista para guardar!'); };
   const addStamp = (symbol: string) => { const el=canvas.current,ctx=el?.getContext('2d');if(!el||!ctx)return;saveHistory();ctx.save();ctx.font='100px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(symbol,600,360);ctx.restore();setMessage('¡Sello mágico añadido!'); };
-  const applyTemplate = (id: string) => { setTemplate(id); setMode('plantillas'); setMessage('¡Elige tus colores y pinta dentro de tu imaginación!'); };
+  const applyTemplate = (id: string) => { const el=canvas.current,ctx=el?.getContext('2d'); if(!el||!ctx)return; saveHistory(); setTemplate(id); setMode('plantillas'); ctx.save(); ctx.strokeStyle='#8c7198'; ctx.lineWidth=9; ctx.lineCap='round'; ctx.lineJoin='round'; ctx.setLineDash([3,2]); ctx.stroke(new Path2D(TEMPLATE_PATHS[id])); ctx.restore(); setMessage('¡Plantilla preparada! Pinta encima y dale vida con tus colores.'); };
   return (
     <main className="paint-studio">
       <header className="paint-hero">
@@ -134,7 +134,7 @@ export function PaintStudio() {
         <div className="paint-canvas-wrap">
           <div className="paint-canvas-head"><strong>MI LIENZO · 1200 × 720</strong><span>✦ Se guarda en tu dispositivo</span></div>
           <div className="paint-canvas-stage">
-            {mode==='plantillas'&&<svg className="paint-template-overlay" viewBox="0 0 1200 720" aria-hidden="true"><path d={TEMPLATE_PATHS[template]} fill="none" stroke="#7b668c" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2 0" opacity=".8"/></svg>}
+            
             <canvas ref={canvas} width={1200} height={720} aria-label="Lienzo de pintura interactivo" onPointerDown={start} onPointerMove={move} onPointerUp={stop} onPointerCancel={stop} />
             <div className="paint-canvas-glow" aria-hidden="true" />
           </div>
