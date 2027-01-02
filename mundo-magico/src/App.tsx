@@ -42,8 +42,14 @@ export function App() {
   useEffect(() => {
     if (!showIntro || !introStarted) return;
     const timer = window.setTimeout(() => { introFinishSfx(); setShowIntro(false); }, 4800);
+    // Firework bursts accompany the New Year message only inside the welcome flash.
+    if (sound) {
+      sfx('firework');
+      const fireworks = window.setInterval(() => sfx('firework'), 900);
+      return () => { window.clearTimeout(timer); window.clearInterval(fireworks); };
+    }
     return () => window.clearTimeout(timer);
-  }, [showIntro, introStarted]);
+  }, [showIntro, introStarted, sound]);
    useEffect(() => { window.scrollTo(0, 0); window.speechSynthesis?.cancel(); }, [id]);
   const game = GAMES.find((x) => x.id === id);
   useEffect(() => { document.body.style.background = PRIZES.find((p) => p.id === background)?.bg ?? ''; }, [background]);
@@ -63,6 +69,7 @@ export function App() {
 function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart: () => void; onClose: () => void }) {
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div className="welcome-fireworks" aria-hidden="true"><span>🎆</span><span>🎇</span><span>🎆</span><span>🎇</span><span>✨</span><span>🎆</span></div>
       <div className="welcome-sparkles" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
@@ -70,6 +77,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
       <FriendsShowcase welcome />
       <h1 id="welcome-title">¡Hola, guapa!</h1>
       <p>¡Vamos a aprender español!</p>
+      <h2 className="welcome-new-year">🎉 ¡Feliz Año 2027! 🎉</h2>
       {!started ? <button type="button" className="btn primary welcome-start" onClick={onStart}>🎵 ¡Comenzar la magia!</button> : <button type="button" className="btn primary welcome-start" onClick={onClose}>¡Vamos!</button>}
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
