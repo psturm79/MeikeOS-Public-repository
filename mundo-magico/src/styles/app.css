@@ -2149,3 +2149,68 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 @media(prefers-reduced-motion:reduce){
   .pipo-plane-gaze .pipo-gaze-left,.pipo-plane-gaze .pipo-gaze-right{animation:none!important;transform:translate(3px,-2px)}
 }
+
+
+/* Corrected flyby: keep the aircraft high in the sky, clearly above Pipo. */
+.welcome-biplane-flight{
+  top:clamp(72px,8.5vh,112px)!important;
+  left:0!important;
+  width:min(96vw,760px)!important;
+  z-index:12!important;
+  opacity:0;
+  filter:drop-shadow(0 5px 7px rgba(111,47,91,.18));
+}
+.welcome-biplane{width:100%;height:auto;display:block;overflow:visible}
+.welcome-biplane-flight.is-flying{
+  animation:meike-biplane-sky-pass 8.8s cubic-bezier(.22,.62,.34,1) .18s 1 both!important;
+}
+@keyframes meike-biplane-sky-pass{
+  0%{opacity:0;transform:translate3d(-112vw,0,0) rotate(-1deg)}
+  7%{opacity:1;transform:translate3d(-83vw,-2px,0) rotate(0deg)}
+  24%{opacity:1;transform:translate3d(-48vw,0,0) rotate(1deg)}
+  43%{opacity:1;transform:translate3d(-10vw,-2px,0) rotate(0deg)}
+  61%{opacity:1;transform:translate3d(27vw,1px,0) rotate(-1deg)}
+  80%{opacity:1;transform:translate3d(67vw,-1px,0) rotate(0deg)}
+  94%{opacity:1;transform:translate3d(105vw,0,0) rotate(1deg)}
+  100%{opacity:0;transform:translate3d(120vw,0,0) rotate(1deg)}
+}
+.welcome-biplane-flight .propeller{
+  transform-box:view-box;
+  transform-origin:643px 84px;
+  animation:meike-wood-propeller .075s linear infinite;
+}
+@keyframes meike-wood-propeller{to{transform:rotate(360deg)}}
+/* Real moving irises are clipped inside the original eye shapes. Their gaze
+   sweeps up with the plane, then follows it from left to right. */
+.welcome-intro.is-flying .pipo-plane-eyes .pipo-gaze-left,
+.welcome-intro.is-flying .pipo-plane-eyes .pipo-gaze-right{
+  transform-box:view-box;
+  animation:pipo-tracks-biplane 8.8s cubic-bezier(.22,.62,.34,1) .18s 1 both;
+}
+.welcome-intro.is-flying .pipo-plane-eyes .pipo-gaze-right{animation-name:pipo-tracks-biplane-right}
+@keyframes pipo-tracks-biplane{
+  0%,6%{transform:translate(0px,0px)}
+  13%{transform:translate(-5px,-8px)}
+  28%{transform:translate(-8px,-11px)}
+  43%{transform:translate(-3px,-12px)}
+  60%{transform:translate(5px,-11px)}
+  78%{transform:translate(9px,-7px)}
+  94%,100%{transform:translate(8px,-3px)}
+}
+@keyframes pipo-tracks-biplane-right{
+  0%,6%{transform:translate(0px,0px)}
+  13%{transform:translate(-5px,-8px)}
+  28%{transform:translate(-8px,-11px)}
+  43%{transform:translate(-3px,-12px)}
+  60%{transform:translate(5px,-11px)}
+  78%{transform:translate(9px,-7px)}
+  94%,100%{transform:translate(8px,-3px)}
+}
+@media(max-width:650px){
+  .welcome-biplane-flight{top:clamp(78px,9vh,112px)!important;width:98vw!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-biplane-flight{opacity:1!important;left:50%!important;top:82px!important;width:min(94vw,560px)!important;transform:translateX(-50%)!important;animation:none!important}
+  .welcome-biplane-flight .propeller{animation:none!important}
+  .welcome-intro .pipo-plane-eyes .pipo-gaze-left,.welcome-intro .pipo-plane-eyes .pipo-gaze-right{animation:none!important;transform:translate(5px,-8px)}
+}
