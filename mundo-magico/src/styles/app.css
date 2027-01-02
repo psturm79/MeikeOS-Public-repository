@@ -1487,3 +1487,33 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 }
 
 .cinema-moon .moon-face{width:1.25em;height:1.25em;display:block}
+
+
+/* Galaxia de Pintura — responsive creative studio */
+.paint-studio{width:100%;max-width:1320px;margin:0 auto;padding:8px 0 28px;color:#40234f}
+.paint-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;overflow:hidden;padding:clamp(18px,3vw,34px);border:1px solid #fff;border-radius:30px;background:radial-gradient(circle at 85% 20%,#fff8a8 0 3%,transparent 18%),radial-gradient(circle at 72% 80%,#a7f5f0 0 2%,transparent 20%),linear-gradient(120deg,#ffb9e2,#d9c6ff 55%,#a9eaff);box-shadow:0 12px 35px #8f4bb52b}
+.paint-kicker{font-size:11px;font-weight:1000;letter-spacing:.16em;color:#853b9b}.paint-hero h1{font-size:clamp(28px,5vw,54px);margin:8px 0;color:#53236f;text-shadow:0 3px #fff8}.paint-hero p{margin:0;font-size:clamp(14px,2vw,19px);font-weight:750;color:#613f77}.paint-mascot{flex:none;filter:drop-shadow(0 8px 12px #7d3e8844)}
+.paint-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.paint-mode{display:flex;min-width:0;min-height:112px;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:12px 14px;border:2px solid #fff;border-radius:22px;background:linear-gradient(145deg,#fff,#fce7f5);box-shadow:0 5px 15px #8c4f9b17;text-align:left;color:#482451;transition:transform .18s,border-color .18s,box-shadow .18s}
+.paint-mode:hover{transform:translateY(-3px);box-shadow:0 9px 20px #8c4f9b28}.paint-mode.active{border-color:#b44bce;background:linear-gradient(145deg,#fff,#e8d5ff);box-shadow:0 0 0 3px #c58be855,0 8px 20px #8c4f9b24}
+.paint-mode-icon{font-size:30px}.paint-mode strong{font-size:15px}.paint-mode small{font-size:12px;line-height:1.3;color:#775c83}
+.paint-workbench{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:stretch}
+.paint-tools{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid #fff;border-radius:24px;background:linear-gradient(160deg,#fff,#f8eaff);box-shadow:0 8px 24px #75448a1b}
+.paint-tools h2{font-size:20px;color:#572c70}.paint-swatches{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.paint-swatch{width:100%;aspect-ratio:1;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #c7a6d4}.paint-swatch.selected{box-shadow:0 0 0 3px #6b3584;transform:scale(1.08)}
+.paint-slider{display:grid;gap:7px;font-size:13px;font-weight:800}.paint-slider strong{color:#8e42a4}.paint-slider input{width:100%;accent-color:#b348d1}
+.paint-segment,.paint-template-list,.paint-stamps{display:flex;flex-wrap:wrap;gap:7px}.paint-segment strong,.paint-template-list strong,.paint-stamps strong{width:100%;font-size:13px}.paint-segment button,.paint-template-list button{padding:7px 9px;border:1px solid #e3c9ed;border-radius:12px;background:#fff;font-size:12px;font-weight:800}.paint-segment button.selected,.paint-template-list button.selected{border-color:#9c4cba;background:#f2ddff}
+.paint-stamps button,.paint-quick-stamps button{width:38px;height:38px;border:1px solid #ead3f2;border-radius:12px;background:#fff;font-size:21px}
+.paint-actions{display:grid;gap:7px;margin-top:auto}.paint-actions button{min-height:40px;padding:8px;border:1px solid #e4cbe9;border-radius:12px;background:#fff;font-weight:850;color:#583167}.paint-actions .export{border-color:#9b43b9;background:linear-gradient(100deg,#a84ec4,#e85cb1);color:white}
+.paint-canvas-wrap{min-width:0;padding:12px;border:1px solid #fff;border-radius:24px;background:linear-gradient(145deg,#fff,#fff1f9);box-shadow:0 8px 24px #75448a1b}
+.paint-canvas-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:2px 3px 10px;font-size:12px;color:#6b477b}.paint-canvas-head span{font-size:11px;color:#987da3}
+.paint-canvas-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:5/3;border:2px solid #ead4f2;border-radius:17px;background:#fff;box-shadow:inset 0 0 25px #e8d9ef55;touch-action:none}
+.paint-canvas-stage canvas{position:relative;z-index:1;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.paint-template-overlay{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none}
+.paint-canvas-glow{position:absolute;z-index:3;inset:0;pointer-events:none;border-radius:15px;box-shadow:inset 0 0 0 1px #ffffff80}
+.paint-message{min-height:36px;display:flex;align-items:center;justify-content:center;text-align:center;color:#8a399f;font-weight:850;font-size:14px}.paint-quick-stamps{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.paint-quick-stamps button{width:42px;height:42px;font-size:23px}
+.paint-footer{text-align:center;color:#966ca1;font-weight:750}
+.paint-extra{background:linear-gradient(130deg,#ffe4a9,#ffc9ed 50%,#d7c8ff)!important}.paint-extra-icon{font-size:38px}
+@media(max-width:900px){.paint-workbench{grid-template-columns:180px minmax(0,1fr)}.paint-modes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.paint-hero{align-items:flex-start}.paint-mascot{width:76px}.paint-mascot .pipo{width:76px}.paint-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.paint-mode{min-height:96px;padding:10px}.paint-workbench{grid-template-columns:1fr}.paint-tools{display:grid;grid-template-columns:1fr 1fr}.paint-tools h2,.paint-swatches,.paint-slider,.paint-actions{grid-column:1/-1}.paint-actions{grid-template-columns:repeat(3,minmax(0,1fr))}.paint-template-list,.paint-stamps{align-content:start}.paint-canvas-head{font-size:10px}}
+@media(max-width:390px){.paint-modes{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-tools{padding:12px}.paint-swatches{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}}
