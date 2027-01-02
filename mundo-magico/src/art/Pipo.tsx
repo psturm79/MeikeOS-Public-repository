@@ -28,7 +28,7 @@ export function Pipo({ mood = 'happy', size = 120 }: { mood?: 'happy' | 'cheer' 
             <circle cx="202" cy="106" r="4.5" fill="#fff"/>
             <circle cx="213" cy="119" r="2" fill="#b9f4dc"/>
           </g>
-        </g>
+        </g>}
       </g>
     </svg>
   );
