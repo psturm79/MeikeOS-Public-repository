@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Pipo } from '../art/Pipo.tsx';
 
 type Show = { id:string; title:string; maker:string; description:string; age:string; kind:string; color:string; url:string; tags:string[]; detail:string };
@@ -27,7 +27,7 @@ export function Podcasts(){
    <div className="podcast-filters" role="group" aria-label="Filtrar podcasts">{FILTERS.map(f=><button type="button" key={f} className={filter===f?'active':''} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
   </section>
   <section className="podcast-grid" aria-live="polite">
-   {shows.map((s,i)=><article className="podcast-card" key={s.id} style={{'--podcast-accent':s.color} as React.CSSProperties}>
+   {shows.map((s,i)=><article className="podcast-card" key={s.id} style={{'--podcast-accent':s.color} as CSSProperties}>
     <div className="podcast-cover"><span className="podcast-cover-orbit"/><span className="podcast-cover-number">{String(i+1).padStart(2,'0')}</span><span className="podcast-cover-icon">{['📚','🌙','🌎','💖','🦁'][SHOWS.findIndex(x=>x.id===s.id)]}</span><span className="podcast-cover-spark">✦</span><span className="podcast-cover-label">RADIO PIPO</span></div>
     <div className="podcast-card-body"><span className="podcast-kind">{s.kind}</span><h3>{s.title}</h3><p className="podcast-maker">{s.maker}</p><p>{s.description}</p><div className="podcast-meta"><span>👧 {s.age}</span><span>🆓 Gratis</span></div>
      <button type="button" className="podcast-details" aria-expanded={expanded===s.id} onClick={()=>setExpanded(expanded===s.id?null:s.id)}>{expanded===s.id?'Ocultar detalles':'¿Qué encontrarás?'} <span>{expanded===s.id?'−':'＋'}</span></button>
