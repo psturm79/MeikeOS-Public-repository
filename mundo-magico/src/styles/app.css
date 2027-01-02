@@ -2214,3 +2214,74 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .welcome-biplane-flight .propeller{animation:none!important}
   .welcome-intro .pipo-plane-eyes .pipo-gaze-left,.welcome-intro .pipo-plane-eyes .pipo-gaze-right{animation:none!important;transform:translate(5px,-8px)}
 }
+
+
+/* MEIKE 2027 — elliptical sky loop, passing around Pipo rather than across his face. */
+.welcome-biplane-flight{
+  position:absolute!important;
+  top:0!important;
+  left:0!important;
+  width:clamp(245px,48vw,390px)!important;
+  z-index:12!important;
+  opacity:0;
+  pointer-events:none!important;
+  filter:drop-shadow(0 8px 8px rgba(111,47,91,.18));
+  transform-origin:50% 50%;
+}
+.welcome-biplane{display:block;width:100%;height:auto;overflow:visible}
+.welcome-biplane-flight.is-flying{
+  animation:meike-elliptical-flight 9.8s cubic-bezier(.38,.02,.28,1) .12s 1 both!important;
+}
+@keyframes meike-elliptical-flight{
+  /* Enter from low left, climb the left side of a wide ellipse. */
+  0%{opacity:0;transform:translate3d(-52vw,43vh,0) rotate(-48deg) scale(.72)}
+  5%{opacity:1;transform:translate3d(-47vw,37vh,0) rotate(-43deg) scale(.78)}
+  15%{opacity:1;transform:translate3d(-41vw,26vh,0) rotate(-32deg) scale(.86)}
+  27%{opacity:1;transform:translate3d(-29vw,14vh,0) rotate(-20deg) scale(.94)}
+  40%{opacity:1;transform:translate3d(-12vw,6vh,0) rotate(-8deg) scale(1)}
+  /* Glide in a broad arc over Pipo's head, leaving his face completely clear. */
+  53%{opacity:1;transform:translate3d(9vw,3vh,0) rotate(4deg) scale(1.02)}
+  66%{opacity:1;transform:translate3d(30vw,7vh,0) rotate(17deg) scale(.98)}
+  78%{opacity:1;transform:translate3d(47vw,17vh,0) rotate(29deg) scale(.9)}
+  90%{opacity:1;transform:translate3d(61vw,30vh,0) rotate(40deg) scale(.82)}
+  100%{opacity:0;transform:translate3d(79vw,42vh,0) rotate(48deg) scale(.72)}
+}
+.welcome-biplane-flight .propeller{
+  transform-box:view-box;
+  transform-origin:643px 84px;
+  animation:meike-wood-propeller .065s linear infinite;
+}
+@keyframes meike-wood-propeller{to{transform:rotate(360deg)}}
+/* Pipo's pupils follow the same elliptical arc in small, natural movements. */
+.welcome-intro.is-flying .pipo-plane-eyes .pipo-gaze-left,
+.welcome-intro.is-flying .pipo-plane-eyes .pipo-gaze-right{
+  transform-box:view-box;
+  animation:pipo-follows-ellipse 9.8s ease-in-out .12s 1 both;
+}
+.welcome-intro.is-flying .pipo-plane-eyes .pipo-gaze-right{animation-name:pipo-follows-ellipse-right}
+@keyframes pipo-follows-ellipse{
+  0%,4%{transform:translate(-1px,1px)}
+  15%{transform:translate(-7px,-5px)}
+  27%{transform:translate(-10px,-10px)}
+  40%,53%{transform:translate(-2px,-13px)}
+  66%{transform:translate(6px,-11px)}
+  78%{transform:translate(10px,-6px)}
+  90%,100%{transform:translate(8px,0)}
+}
+@keyframes pipo-follows-ellipse-right{
+  0%,4%{transform:translate(-1px,1px)}
+  15%{transform:translate(-7px,-5px)}
+  27%{transform:translate(-10px,-10px)}
+  40%,53%{transform:translate(-2px,-13px)}
+  66%{transform:translate(6px,-11px)}
+  78%{transform:translate(10px,-6px)}
+  90%,100%{transform:translate(8px,0)}
+}
+@media(max-width:650px){
+  .welcome-biplane-flight{width:clamp(220px,62vw,310px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .welcome-biplane-flight{opacity:1!important;left:50%!important;top:7vh!important;width:min(78vw,310px)!important;transform:translateX(-50%)!important;animation:none!important}
+  .welcome-biplane-flight .propeller{animation:none!important}
+  .welcome-intro .pipo-plane-eyes .pipo-gaze-left,.welcome-intro .pipo-plane-eyes .pipo-gaze-right{animation:none!important;transform:translate(4px,-8px)}
+}
