@@ -2119,3 +2119,33 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .welcome-biplane-flight{opacity:1!important;left:50%!important;top:clamp(115px,16vh,160px)!important;width:min(94vw,480px)!important;transform:translateX(-50%)!important;animation:none!important}
   .welcome-biplane-flight .propeller{animation:none!important}
 }
+
+
+/* Pipo follows the little plane with bright, excited eyes during the welcome flyby. */
+.pipo-plane-gaze{pointer-events:none}
+.pipo-plane-gaze .pipo-gaze-left,.pipo-plane-gaze .pipo-gaze-right{
+  transform-box:view-box;transform-origin:center;
+  animation:pipo-eyes-follow-plane 7.2s cubic-bezier(.22,.62,.34,1) .12s 1 both;
+}
+.pipo-plane-gaze .pipo-gaze-right{animation-name:pipo-eyes-follow-plane-right}
+@keyframes pipo-eyes-follow-plane{
+  0%,8%{transform:translate(0px,-1px)}
+  18%{transform:translate(-5px,-3px)}
+  34%{transform:translate(-2px,-5px)}
+  49%{transform:translate(4px,-5px)}
+  68%{transform:translate(7px,-3px)}
+  84%{transform:translate(5px,-1px)}
+  100%{transform:translate(2px,-2px)}
+}
+@keyframes pipo-eyes-follow-plane-right{
+  0%,8%{transform:translate(0px,-1px)}
+  18%{transform:translate(-5px,-3px)}
+  34%{transform:translate(-2px,-5px)}
+  49%{transform:translate(4px,-5px)}
+  68%{transform:translate(7px,-3px)}
+  84%{transform:translate(5px,-1px)}
+  100%{transform:translate(2px,-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .pipo-plane-gaze .pipo-gaze-left,.pipo-plane-gaze .pipo-gaze-right{animation:none!important;transform:translate(3px,-2px)}
+}
