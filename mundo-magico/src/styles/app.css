@@ -965,3 +965,167 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 .welcome-intro>.welcome-glow{z-index:0!important}
 .welcome-intro .friends-cinema{z-index:2!important}
 @media(prefers-reduced-motion:reduce){.welcome-fireworks-canvas{display:none!important}}
+
+
+/* Mobile welcome repair: reserve clean vertical space for Pipo and keep every
+   headline/control in its own row. This override is intentionally welcome-only. */
+@media (max-width: 650px) {
+  .welcome-intro {
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:center!important;
+    gap:5px!important;
+    padding:calc(8px + env(safe-area-inset-top)) 12px calc(8px + env(safe-area-inset-bottom))!important;
+    overflow:hidden!important;
+  }
+  .welcome-intro .welcome-fireworks-canvas {
+    opacity:.38!important;
+  }
+  .welcome-intro .friends-cinema-welcome {
+    order:0!important;
+    display:flex!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:100%!important;
+    max-width:430px!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0 auto 2px!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  .welcome-intro .cinema-rainbow,
+  .welcome-intro .cinema-moon,
+  .welcome-intro .cinema-space-decor,
+  .welcome-intro .cinema-sky {
+    display:none!important;
+  }
+  .welcome-intro .cinema-pipo-stage {
+    order:0!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:clamp(145px,19vh,170px)!important;
+    min-height:0!important;
+    margin:0 auto!important;
+    align-items:center!important;
+  }
+  .welcome-intro .cinema-pipo-stage .cinema-pipo {
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:min(58vw,190px)!important;
+    max-width:190px!important;
+    height:100%!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .welcome-intro .cinema-pipo-stage .cinema-pipo .character-art {
+    display:grid!important;
+    place-items:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:170px!important;
+    overflow:visible!important;
+  }
+  .welcome-intro .cinema-pipo-stage .cinema-pipo .character-art>.pipo {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:190px!important;
+    object-fit:contain!important;
+  }
+  .welcome-intro .cinema-animal-row {
+    order:1!important;
+    display:grid!important;
+    flex:0 0 auto!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:end!important;
+    justify-items:center!important;
+    gap:0!important;
+    width:100%!important;
+    height:clamp(76px,10vh,90px)!important;
+    margin:0 auto!important;
+  }
+  .welcome-intro .cinema-animal-row .cinema-character {
+    display:flex!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    height:100%!important;
+    align-items:flex-end!important;
+    justify-content:flex-end!important;
+    animation:none!important;
+  }
+  .welcome-intro .cinema-animal-row .character-art {
+    display:grid!important;
+    place-items:end center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:90px!important;
+    overflow:visible!important;
+  }
+  .welcome-intro .cinema-animal-row .character-art>.art {
+    width:100%!important;
+    height:100%!important;
+    max-width:76px!important;
+    object-fit:contain!important;
+  }
+  .welcome-intro .cinema-character b,
+  .welcome-intro .friend-vowel-badge {
+    display:none!important;
+  }
+  .welcome-intro h1 {
+    order:1!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+    font-size:clamp(29px,8vw,38px)!important;
+    line-height:1.04!important;
+  }
+  .welcome-intro>p {
+    order:2!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+    font-size:clamp(17px,4.8vw,22px)!important;
+    line-height:1.12!important;
+  }
+  .welcome-intro .welcome-new-year {
+    order:3!important;
+    flex:0 0 auto!important;
+    margin:1px 0!important;
+    font-size:clamp(24px,6.6vw,32px)!important;
+    line-height:1.08!important;
+    animation:none!important;
+  }
+  .welcome-intro .welcome-fireworks-launch {
+    order:4!important;
+    flex:0 0 auto!important;
+    min-height:38px!important;
+    padding:8px 13px!important;
+    font-size:12px!important;
+  }
+  .welcome-intro .welcome-start {
+    order:5!important;
+    flex:0 0 auto!important;
+    min-height:52px!important;
+    margin:1px 0 0!important;
+    padding:10px 20px!important;
+    font-size:clamp(17px,4.8vw,20px)!important;
+  }
+  .welcome-intro .welcome-subtitle {
+    order:6!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+    font-size:12px!important;
+    line-height:1.15!important;
+  }
+}
+@media (max-height: 700px) and (max-width: 650px) {
+  .welcome-intro { gap:3px!important; }
+  .welcome-intro .cinema-pipo-stage { height:clamp(115px,17vh,135px)!important; }
+  .welcome-intro .cinema-animal-row { height:clamp(58px,8vh,68px)!important; }
+  .welcome-intro .welcome-subtitle { display:none!important; }
+}
