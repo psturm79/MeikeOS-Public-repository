@@ -90,46 +90,46 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
             <linearGradient id="bi-banner" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffb5d7"/><stop offset="1" stopColor="#e83e91"/></linearGradient>
             <filter id="bi-shadow" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
           </defs>
-          <!-- Long silk streamer, clearly trailing behind the tail. -->
+          {/* Long silk streamer, clearly trailing behind the tail. */}
           <path d="M22 48 C75 34 119 61 165 49 C209 38 244 49 286 48" fill="none" stroke="#b65c91" strokeWidth="3" strokeDasharray="5 7" opacity=".8"/>
           <path d="M17 25 Q8 42 17 61 L30 55 L30 31Z" fill="#e94a98" stroke="#a9477b" strokeWidth="3"/>
           <path d="M30 28 Q104 12 177 26 L274 35 L274 91 Q157 80 30 96Z" fill="url(#bi-banner)" stroke="#a9477b" strokeWidth="4" strokeLinejoin="round"/>
           <path d="M42 37 Q142 24 258 43" fill="none" stroke="#ffe8f3" strokeWidth="3" opacity=".9"/>
           <text x="151" y="69" textAnchor="middle" fontSize="34" fontWeight="900" fontFamily="system-ui,sans-serif" fill="#fff" stroke="#bd397c" strokeWidth="1.2" paintOrder="stroke">Meike</text>
           <path d="M227 46 C240 30 257 48 244 60 L227 76 L210 60 C197 48 214 30 227 46Z" fill="#fff" stroke="#c23e7e" strokeWidth="2"/>
-          <!-- Tail wire and vintage empennage. -->
+          {/* Tail wire and vintage empennage. */}
           <path d="M275 60 Q307 66 335 67" stroke="#956080" strokeWidth="4" fill="none" strokeDasharray="6 5"/>
           <g transform="translate(306 0)">
             <ellipse cx="198" cy="139" rx="177" ry="7" fill="#9d4b8a" opacity=".13" filter="url(#bi-shadow)"/>
-            <!-- Far upper wing: broad, cambered, and unmistakably a second wing. -->
+            {/* Far upper wing: broad, cambered, and unmistakably a second wing. */}
             <path d="M91 35 Q190 10 313 28 Q328 31 331 43 Q210 55 89 47 Q79 44 91 35Z" fill="url(#bi-wing)" stroke="#9e557e" strokeWidth="4"/>
             <path d="M101 39 Q210 25 316 35" fill="none" stroke="#fff" strokeWidth="4" opacity=".95"/>
-            <!-- Interplane struts. -->
+            {/* Interplane struts. */}
             <path d="M133 48 L151 106 M287 48 L271 105" stroke="#875274" strokeWidth="6" strokeLinecap="round"/>
             <path d="M133 48 L151 106 M287 48 L271 105" stroke="#ffe6f1" strokeWidth="2" strokeLinecap="round"/>
-            <!-- Lower wing. -->
+            {/* Lower wing. */}
             <path d="M72 105 Q192 89 318 104 Q330 108 326 120 Q198 134 76 119 Q65 115 72 105Z" fill="url(#bi-wing)" stroke="#9e557e" strokeWidth="4"/>
             <path d="M83 110 Q200 99 316 111" fill="none" stroke="#fff" strokeWidth="4" opacity=".95"/>
-            <!-- Tail fin and horizontal stabilizer. -->
+            {/* Tail fin and horizontal stabilizer. */}
             <path d="M73 80 L37 57 L40 91 L76 103Z" fill="#f28ab8" stroke="#925477" strokeWidth="4" strokeLinejoin="round"/>
             <path d="M63 93 L24 91 L18 100 L75 108" fill="#ffd7e8" stroke="#925477" strokeWidth="3"/>
-            <!-- Slender fuselage, rounded nose pointing right. -->
+            {/* Slender fuselage, rounded nose pointing right. */}
             <path d="M48 75 Q64 65 93 66 L288 70 Q317 72 337 84 Q321 98 289 99 L91 100 Q59 99 48 88Z" fill="url(#bi-fuselage)" stroke="#925477" strokeWidth="4" strokeLinejoin="round"/>
             <path d="M70 78 Q183 74 298 81" fill="none" stroke="#fff" strokeWidth="4" opacity=".9"/>
             <path d="M78 92 Q188 97 295 91" fill="none" stroke="#c33d7d" strokeWidth="2" opacity=".45"/>
-            <!-- Open cockpit and tiny smiling pilot goggles. -->
+            {/* Open cockpit and tiny smiling pilot goggles. */}
             <path d="M184 70 Q191 44 222 44 Q251 44 260 73Z" fill="#7fd7ef" stroke="#925477" strokeWidth="4"/>
             <path d="M196 68 Q207 50 224 51" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round"/>
             <circle cx="224" cy="58" r="10" fill="#ffe2a8" stroke="#925477" strokeWidth="3"/>
             <path d="M219 60 Q224 65 230 60" fill="none" stroke="#754c67" strokeWidth="2" strokeLinecap="round"/>
             <path d="M213 47 Q220 35 238 44 L244 51 L215 53Z" fill="#a96ad0" stroke="#754c67" strokeWidth="3"/>
             <path d="M224 42 L234 31 L244 43" fill="#ffda69" stroke="#754c67" strokeWidth="3"/>
-            <!-- Landing gear: two small wheels clearly below the fuselage. -->
+            {/* Landing gear: two small wheels clearly below the fuselage. */}
             <path d="M151 99 L143 119 M260 99 L269 119" stroke="#925477" strokeWidth="4" strokeLinecap="round"/>
             <circle cx="140" cy="123" r="10" fill="#fff" stroke="#754c67" strokeWidth="4"/>
             <circle cx="272" cy="123" r="10" fill="#fff" stroke="#754c67" strokeWidth="4"/>
             <circle cx="140" cy="123" r="3" fill="#e75a9d"/><circle cx="272" cy="123" r="3" fill="#e75a9d"/>
-            <!-- Nose hub and large fast-spinning wooden propeller. -->
+            {/* Nose hub and large fast-spinning wooden propeller. */}
             <circle cx="337" cy="84" r="8" fill="#ffd86c" stroke="#754c67" strokeWidth="3"/>
             <g className="propeller">
               <path d="M337 84 Q316 52 326 28 Q340 13 348 33 Q351 53 341 82 Q363 112 348 136 Q334 149 326 128 Q323 108 334 87Z" fill="#f6c477" stroke="#895b69" strokeWidth="4"/>
