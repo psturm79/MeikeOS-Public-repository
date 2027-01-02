@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { saveSettings, settings } from '../audio/voiceProfiles.ts';
+import { canVibrate, PRIZE_PATTERN, spinPattern, stopVibration, vibrate } from '../lib/haptics.ts';
 import { Art } from '../art/Art.tsx';
 import { Pipo } from '../art/Pipo.tsx';
 import { useStore } from '../components/store.tsx';
@@ -18,7 +20,8 @@ export function Wheel() {
   const [spinning, setSpinning] = useState(false);
   const [won, setWon] = useState<Prize | null>(null);
   const [targetPrizeId, setTargetPrizeId] = useState<string | null>(null);
-  const [hapticsAvailable, setHapticsAvailable] = useState(false);
+  const [haptics, setHaptics] = useState(() => settings().haptics);
+  useEffect(() => stopVibration, []);
   const later = useLater();
   const left = spinsAvailable(progress, prizes);
   const full = prizes.length >= PRIZES.length;
@@ -28,7 +31,6 @@ export function Wheel() {
   const go = (animate: boolean) => {
     if (spinning) return;
     unlockAudio();
-    setHapticsAvailable(typeof navigator.vibrate === 'function');
     sfx('spin');
     const id = spin();
     const prizeIndex = PRIZES.findIndex((x) => x.id === id);
@@ -38,10 +40,8 @@ export function Wheel() {
     setWon(null);
     setTargetPrizeId(prize.id);
     const show = () => {
-      if (typeof navigator.vibrate === 'function') {
-        navigator.vibrate(0);
-        navigator.vibrate([45, 55, 85]);
-      }
+      stopVibration();
+      vibrate(PRIZE_PATTERN, haptics);
       setSpinning(false);
       setWon(prize);
       sfx('win');
@@ -56,10 +56,7 @@ export function Wheel() {
     if (still) { show(); return; }
 
     setSpinning(true);
-    if (typeof navigator.vibrate === 'function') {
-      // A sequence of short pulses follows the 2.6-second spin on supported devices.
-      navigator.vibrate([15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15, 180, 15]);
-    }
+    vibrate(spinPattern(), haptics);
     later(show, 2700);
   };
 
@@ -105,7 +102,9 @@ export function Wheel() {
           <Pipo size={96} mood={spinning ? 'think' : won ? 'cheer' : 'happy'} />
         </div>
         <p className="hint-line" data-testid="spins">Tiradas disponibles: {left}</p>
-        <p className="sr-only" role="status" data-testid="haptics-status">{hapticsAvailable ? 'Vibración disponible en este dispositivo.' : 'En iPhone, la ruleta utiliza sonido y animación porque Safari no permite activar la vibración física desde una página web.'}</p>
+        {canVibrate()
+          ? <button type="button" className="btn small" data-testid="haptics" aria-pressed={haptics} onClick={() => { setHaptics(saveSettings({ haptics: !haptics }).haptics); stopVibration(); }}>📳 Vibración: {haptics ? 'sí' : 'no'}</button>
+          : <p className="hint-line" data-testid="haptics">Este dispositivo no permite vibrar desde la web (iPhone y iPad): la ruleta usa sonido y animación.</p>}
         <button type="button" className="btn primary big-btn" disabled={!left || spinning || full} onPointerDown={unlockAudio} onClick={() => go(true)}>Girar la ruleta</button>
         <button type="button" className="btn small" disabled={!left || spinning || full} onClick={() => go(false)}>Abrir premio sin animación</button>
         <div role="status" className="prize-result">

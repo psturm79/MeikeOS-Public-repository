@@ -1,3 +1,5 @@
+import { createVoiceManager } from '../audio/PipoVoiceManager.ts';
+import { settings } from '../audio/voiceProfiles.ts';
 let enabled = true;
 let ctx: AudioContext | undefined;
 let resumePending: Promise<void> | undefined;
@@ -28,11 +30,12 @@ if (typeof window !== 'undefined') {
 }
 
 export const soundOn = () => enabled;
+export const effectsEnabled = () => enabled && settings().effects;
 
 export const setSound = (on: boolean) => {
   enabled = on;
   if (!on) {
-    window.speechSynthesis?.cancel();
+    stopVoice();
     stopAppAmbientMusic();
   }
 };
@@ -51,20 +54,39 @@ function rank(v: SpeechSynthesisVoice): number {
   return score;
 }
 
-/** Must be called from a tap on iOS, so speech starts synchronously without timers. */
-export function say(text: string, rate = 1.08) {
-  if (!enabled || !canSpeak()) return;
+function deviceSpeak(text: string, rate: number, pitch: number, volume: number) {
+  if (!canSpeak()) return;
   const synth = window.speechSynthesis;
-  synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
   const voice = synth.getVoices().filter((v) => v.lang.toLowerCase().startsWith('es')).sort((a, b) => rank(b) - rank(a))[0];
   if (voice) u.voice = voice;
   u.lang = voice?.lang ?? 'es-MX';
-  // Brighter pitch and lively pacing make Pipo sound younger and easier to follow.
-  u.rate = Math.max(1.05, rate);
-  u.pitch = 1.72;
-  u.volume = 1;
+  u.rate = rate;
+  u.pitch = pitch;
+  u.volume = volume;
   synth.speak(u);
+}
+
+const pipo = createVoiceManager({
+  enabled: () => enabled,
+  settings,
+  context: () => audioOut(),
+  load: (url) => fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }),
+  speak: deviceSpeak,
+  hush: () => window.speechSynthesis?.cancel(),
+});
+
+/** Must be called from a tap on iOS, so speech starts synchronously without timers. */
+export const say = (text: string, rate?: number) => pipo.speak(text, rate);
+export const stopVoice = () => pipo.stop();
+
+const effectsOn = () => enabled && settings().effects;
+
+/** Runs a sound effect, unless sound or effects are switched off. */
+export function soundEffect(make: (a: AudioContext) => void) {
+  if (!effectsOn()) return;
+  const a = audioOut();
+  if (a) make(a);
 }
 
 const tunes = {
@@ -90,7 +112,7 @@ export function sfx(name: keyof typeof tunes) {
 }
 
 function playTune(name: keyof typeof tunes) {
-  if (!enabled || typeof AudioContext === 'undefined') return;
+  if (!effectsOn() || typeof AudioContext === 'undefined') return;
   unlockAudio();
   if (!ctx) return;
   // On iOS, schedule tones only after the gesture-triggered resume has completed.
@@ -526,82 +548,3 @@ export function audioOut(): AudioContext | undefined {
 }
 
 
-
-let biplaneMotorTimer: ReturnType<typeof setTimeout> | undefined;
-let biplaneMotorNodes: AudioScheduledSourceNode[] = [];
-/** Warm, low vintage radial-engine putter with propeller flutter and a soft pass-by pitch sweep. */
-export function startBiplaneMotorSfx() {
-  if (!enabled || typeof AudioContext === 'undefined') return;
-  unlockAudio();
-  if (!ctx) return;
-  stopBiplaneMotorSfx();
-  const audioContext = ctx;
-  const start = () => {
-    if (!enabled || audioContext.state !== 'running') return;
-    const now = audioContext.currentTime;
-    const engine = audioContext.createOscillator();
-    const cylinders = audioContext.createOscillator();
-    const propellerPulse = audioContext.createOscillator();
-    const pulseDepth = audioContext.createGain();
-    const engineTone = audioContext.createBiquadFilter();
-    const master = audioContext.createGain();
-    const rumble = audioContext.createBiquadFilter();
-    const rumbleGain = audioContext.createGain();
-
-    engine.type = 'sawtooth';
-    engine.frequency.setValueAtTime(82, now);
-    engine.frequency.linearRampToValueAtTime(64, now + 4.2);
-    engine.frequency.linearRampToValueAtTime(88, now + 8.3);
-    cylinders.type = 'triangle';
-    cylinders.frequency.setValueAtTime(164, now);
-    cylinders.frequency.linearRampToValueAtTime(128, now + 4.2);
-    cylinders.frequency.linearRampToValueAtTime(176, now + 8.3);
-
-    // Repeating propeller beat: a slow vintage "brrr-putt-putt" instead of a beep.
-    propellerPulse.type = 'sine';
-    propellerPulse.frequency.setValueAtTime(11.5, now);
-    pulseDepth.gain.setValueAtTime(0.24, now);
-    propellerPulse.connect(pulseDepth);
-    engineTone.type = 'lowpass';
-    engineTone.frequency.setValueAtTime(430, now);
-    engineTone.Q.setValueAtTime(0.65, now);
-    const pulsed = audioContext.createGain();
-    pulsed.gain.setValueAtTime(0.72, now);
-    pulseDepth.connect(pulsed.gain);
-    engine.connect(engineTone);
-    cylinders.connect(engineTone);
-    engineTone.connect(pulsed).connect(master);
-
-    // Gentle airy vibration underneath the engine, filtered so it stays soft on a phone speaker.
-    const noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate * 1.5, audioContext.sampleRate);
-    const noiseData = noiseBuffer.getChannelData(0);
-    for (let i = 0; i < noiseData.length; i++) noiseData[i] = (Math.random() * 2 - 1) * 0.18;
-    const air = audioContext.createBufferSource();
-    air.buffer = noiseBuffer;
-    air.loop = true;
-    rumble.type = 'lowpass';
-    rumble.frequency.setValueAtTime(760, now);
-    rumbleGain.gain.setValueAtTime(0.0001, now);
-    rumbleGain.gain.linearRampToValueAtTime(0.012, now + 0.8);
-    air.connect(rumble).connect(rumbleGain).connect(master);
-
-    master.gain.setValueAtTime(0.0001, now);
-    master.gain.linearRampToValueAtTime(0.075, now + 0.65);
-    master.gain.setValueAtTime(0.075, now + 7.3);
-    master.gain.linearRampToValueAtTime(0.0001, now + 8.8);
-    master.connect(audioContext.destination);
-
-    engine.start(now); cylinders.start(now); propellerPulse.start(now); air.start(now);
-    engine.stop(now + 8.9); cylinders.stop(now + 8.9); propellerPulse.stop(now + 8.9); air.stop(now + 8.9);
-    biplaneMotorNodes = [engine, cylinders, propellerPulse, air];
-  };
-  if (audioContext.state === 'running') start();
-  else void audioContext.resume().then(start).catch(() => {});
-  biplaneMotorTimer = setTimeout(stopBiplaneMotorSfx, 9100);
-}
-export function stopBiplaneMotorSfx() {
-  if (biplaneMotorTimer) clearTimeout(biplaneMotorTimer);
-  biplaneMotorTimer = undefined;
-  biplaneMotorNodes.forEach((node) => { try { node.stop(); } catch { /* Already stopped. */ } });
-  biplaneMotorNodes = [];
-}

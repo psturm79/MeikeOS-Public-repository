@@ -6,7 +6,8 @@ import { say, sfx } from '../lib/audio.ts';
 import { flip, newMemory, sample, settle, starsFor } from '../lib/logic.ts';
 
 export function Memory({ level, onDone }: GameProps) {
-  const pairs = [6, 9, 10][level - 1]!;
+  const pairs = [6, 8, 10, 12][level - 1]!;
+  const [seconds, setSeconds] = useState(0);
   const [state, setState] = useState(() => newMemory(sample(WORDS.filter((w) => w.cat !== 'acciones' && w.cat !== 'colores'), pairs).map((w) => w.id)));
   const [note, tell] = useNote('Une cada dibujo con su palabra.');
 
@@ -21,10 +22,17 @@ export function Memory({ level, onDone }: GameProps) {
   }, [state.open, state.cards, tell]);
 
   const won = state.matched.length === pairs;
+  const started = state.open.length > 0 || state.matched.length > 0 || state.misses > 0;
+  useEffect(() => {
+    if (!started || won) return;
+    const t = window.setInterval(() => setSeconds((s) => s + 1), 1000);
+    return () => window.clearInterval(t);
+  }, [started, won]);
 
   return (
     <div className="stack">
       <p className="hint-line">Parejas encontradas: {state.matched.length} de {pairs} · {pairs * 2} tarjetas</p>
+      <p className="hint-line" data-testid="memory-stats">👆 {state.matched.length + state.misses} {state.matched.length + state.misses === 1 ? 'intento' : 'intentos'} · ⏱ {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')}</p>
       <div className={`memory level-${level}`}>
         {state.cards.map((card, i) => {
           const done = state.matched.includes(card.pair);
@@ -44,6 +52,7 @@ export function Memory({ level, onDone }: GameProps) {
         })}
       </div>
       <Coach note={note} />
+      {won && <p className="memory-win" role="status">🎉 ¡Encontraste las {pairs} parejas!</p>}
       {won && <button type="button" className="btn primary" data-testid="next" onClick={() => onDone(starsFor(Math.max(0, state.misses - pairs), pairs))}>¡Recoger estrellas!</button>}
     </div>
   );

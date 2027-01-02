@@ -1,5 +1,5 @@
 /** Sounds of «Pipo Turbo», synthesised live: motor, rocket turbo, skids and crashes. */
-import { audioOut, soundOn } from './audio.ts';
+import { audioOut, effectsEnabled } from './audio.ts';
 
 // Phone speakers barely play anything under 150 Hz, so every sound lives above that.
 function noise(a: AudioContext, seconds: number) {
@@ -15,7 +15,7 @@ interface Burst { from: number; to: number; len: number; vol: number; type?: Biq
 
 /** Filtered noise sweeping from one pitch to another: wind, fire, water, tyres. */
 function burst({ from, to, len, vol, type = 'bandpass', at = 0, attack = 0.03 }: Burst) {
-  const a = audioOut();
+  const a = effectsEnabled() ? audioOut() : undefined;
   if (!a) return;
   const t = a.currentTime + at;
   const source = noise(a, len);
@@ -33,7 +33,7 @@ function burst({ from, to, len, vol, type = 'bandpass', at = 0, attack = 0.03 }:
 }
 
 function sweep(type: OscillatorType, from: number, to: number, len: number, vol: number, at = 0) {
-  const a = audioOut();
+  const a = effectsEnabled() ? audioOut() : undefined;
   if (!a) return;
   const t = a.currentTime + at;
   const osc = a.createOscillator();
@@ -105,7 +105,7 @@ export function engine() {
       for (const { osc, ratio } of parts) osc.frequency.setTargetAtTime(hz * ratio, now, 0.05);
       beat.frequency.setTargetAtTime(14 + speed * 0.6, now, 0.1);
       filter.frequency.setTargetAtTime(700 + speed * 22, now, 0.1);
-      master.gain.setTargetAtTime(soundOn() && speed > 0 ? 1 : 0.0001, now, 0.06);
+      master.gain.setTargetAtTime(effectsEnabled() && speed > 0 ? 1 : 0.0001, now, 0.06);
     },
     stop() {
       for (const { osc } of parts) osc.stop();
