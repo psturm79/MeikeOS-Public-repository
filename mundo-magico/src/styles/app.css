@@ -1494,3 +1494,61 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .welcome-intro .welcome-copy {flex-basis:63%!important;max-height:63%!important;gap:4px!important}
   .welcome-intro .welcome-copy .welcome-subtitle {display:none!important}
 }
+
+
+/* Final visual tuning: center the entire welcome composition and restore bright fireworks. */
+@media screen and (max-width: 650px) {
+  .welcome-intro {
+    justify-content:center!important;
+    padding-top:calc(env(safe-area-inset-top) + 10px)!important;
+    padding-bottom:calc(env(safe-area-inset-bottom) + 10px)!important;
+  }
+  .welcome-intro>.welcome-fireworks-canvas {
+    z-index:1!important;
+    opacity:1!important;
+    mix-blend-mode:screen!important;
+  }
+  .welcome-intro .welcome-stage {
+    flex:0 0 auto!important;
+    height:clamp(245px,33dvh,305px)!important;
+    min-height:0!important;
+    max-height:none!important;
+    margin:0 auto 5px!important;
+  }
+  .welcome-intro .welcome-stage .friends-cinema-welcome {
+    height:100%!important;
+    max-height:none!important;
+  }
+  .welcome-intro .welcome-stage .cinema-pipo-stage {
+    flex:0 0 66%!important;
+    height:66%!important;
+    max-height:none!important;
+  }
+  .welcome-intro .welcome-stage .cinema-animal-row {
+    flex:0 0 34%!important;
+    height:34%!important;
+  }
+  .welcome-intro .welcome-copy {
+    flex:0 0 auto!important;
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    justify-content:center!important;
+    gap:clamp(6px,1vh,10px)!important;
+    padding-bottom:2px!important;
+  }
+  .welcome-intro .welcome-copy h1 {margin:0!important}
+  .welcome-intro .welcome-copy>p {margin:0!important}
+  .welcome-intro .welcome-copy .welcome-new-year {margin:1px 0!important}
+  .welcome-intro .welcome-copy .welcome-fireworks-launch {margin:2px 0!important}
+  .welcome-intro .welcome-copy .welcome-start {margin:2px 0!important}
+  .welcome-intro .welcome-copy .welcome-subtitle {margin:1px 0 0!important}
+}
+@media screen and (max-height: 740px) and (max-width: 650px) {
+  .welcome-intro .welcome-stage {height:clamp(205px,29dvh,245px)!important}
+  .welcome-intro .welcome-copy {gap:4px!important}
+  .welcome-intro .welcome-copy h1 {font-size:clamp(27px,7.5vw,34px)!important}
+  .welcome-intro .welcome-copy>p {font-size:clamp(16px,4.4vw,20px)!important}
+  .welcome-intro .welcome-copy .welcome-new-year {font-size:clamp(22px,6vw,29px)!important}
+  .welcome-intro .welcome-copy .welcome-subtitle {display:none!important}
+}
