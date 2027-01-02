@@ -10,6 +10,7 @@ import { gameProgress, levelsOf } from './lib/progress.ts';
 import { PRIZES, spinsAvailable } from './lib/rewards.ts';
 import { Adults, useShelf, Videos } from './screens/Videos.tsx';
 import { Wheel } from './screens/Wheel.tsx';
+import { Podcasts } from './screens/Podcasts.tsx';
 
 const route = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ''));
 
@@ -61,7 +62,8 @@ export function App() {
       {game ? <GameScreen key={game.id} game={game} />
         : id === 'ruleta' ? <Wheel />
           : id === 'videos' ? <Videos />
-            : id === 'adultos' ? <Adults /> : <Home />}
+            : id === 'podcasts' ? <Podcasts />
+              : id === 'adultos' ? <Adults /> : <Home />}
     </div>
   );
 }
@@ -238,11 +240,12 @@ function Home() {
         </div>
       </section>
       <FriendsShowcase />
-      <nav className="extras" aria-label="Premios y vídeos">
+      <nav className="extras" aria-label="Premios, vídeos y podcasts">
         <a className={`extra ${spins ? 'ready' : ''}`} href="#/ruleta"><Art id="trofeo" size={48} /><span><strong>Ruleta mágica</strong><small>{spins ? `${spins} ${spins === 1 ? 'tirada' : 'tiradas'}` : `Colección: ${prizes.length}`}</small></span></a>
         {shelf.hidden
           ? <a className="extra quiet" href="#/adultos"><Art id="libro" size={48} /><span><strong>Adultos</strong></span></a>
           : <a className="extra" href="#/videos"><Art id="oreja" size={48} /><span><strong>Vídeos</strong><small>para aprender</small></span></a>}
+        <a className="extra podcast-extra" href="#/podcasts"><span className="podcast-extra-icon">🎧</span><span><strong>Radio Pipo</strong><small>Podcasts infantiles</small></span></a>
       </nav>
       <h2>Elige un juego</h2>
       <nav className="grid" aria-label="Juegos">
