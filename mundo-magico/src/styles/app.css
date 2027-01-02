@@ -956,3 +956,12 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
 .welcome-fireworks-launch:active{transform:scale(.94);box-shadow:0 3px 12px rgba(190,44,139,.2)}
 @media(max-width:650px){.welcome-fireworks .firework-burst{width:clamp(100px,30vw,175px)}.welcome-fireworks .burst-three,.welcome-fireworks .burst-four{top:56%}.welcome-fireworks-launch{font-size:13px;padding:9px 14px}}
 @media(prefers-reduced-motion:reduce){.welcome-fireworks .firework-burst,.welcome-new-year{animation:none!important;opacity:.8;transform:none}}
+
+
+/* High-impact cinematic fireworks canvas, above the backdrop and behind the welcome cast. */
+.welcome-intro{isolation:isolate}
+.welcome-fireworks-canvas{position:absolute!important;inset:0!important;z-index:1!important;width:100%!important;height:100%!important;display:block!important;pointer-events:none!important}
+.welcome-intro>*:not(.welcome-fireworks-canvas){position:relative;z-index:2}
+.welcome-intro>.welcome-glow{z-index:0!important}
+.welcome-intro .friends-cinema{z-index:2!important}
+@media(prefers-reduced-motion:reduce){.welcome-fireworks-canvas{display:none!important}}
