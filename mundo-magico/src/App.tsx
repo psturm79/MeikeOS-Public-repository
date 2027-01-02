@@ -74,12 +74,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
   };
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-      <div className="welcome-fireworks" key={fireworkBurst} aria-hidden="true">
-        <span className="firework-burst burst-one" /><span className="firework-burst burst-two" />
-        <span className="firework-burst burst-three" /><span className="firework-burst burst-four" />
-        <span className="firework-burst burst-five" /><span className="firework-burst burst-six" />
-        <span className="firework-burst burst-seven" /><span className="firework-burst burst-eight" />
-      </div>
+      <FireworksCanvas burst={fireworkBurst} />
       <div className="welcome-sparkles" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
@@ -93,6 +88,74 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
       <span className="welcome-subtitle">✨ ¡Una aventura mágica te espera! ✨</span>
     </div>
   );
+}
+
+function FireworksCanvas({ burst }: { burst: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const element = canvas.current;
+    const context = element?.getContext('2d');
+    if (!element || !context) return;
+    let frame = 0;
+    let raf = 0;
+    let lastLaunch = 0;
+    let width = 0;
+    let height = 0;
+    const particles: Array<{ x:number;y:number;vx:number;vy:number;life:number;max:number;hue:number;size:number;trail:Array<{x:number;y:number}> }> = [];
+    const rockets: Array<{x:number;y:number;vx:number;vy:number;target:number;hue:number}> = [];
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = element.clientWidth; height = element.clientHeight;
+      element.width = Math.round(width*dpr); element.height = Math.round(height*dpr);
+      context.setTransform(dpr,0,0,dpr,0,0);
+    };
+    resize();
+    const observer = new ResizeObserver(resize); observer.observe(element);
+    const launch = () => {
+      const x = width * (.12 + Math.random()*.76);
+      const target = height * (.12 + Math.random()*.48);
+      rockets.push({x,y:height+12,vx:(Math.random()-.5)*1.8,vy:-(7+Math.random()*3),target,hue:Math.random()*360});
+    };
+    const explode = (x:number,y:number,hue:number) => {
+      const count = 105 + Math.floor(Math.random()*55);
+      for(let i=0;i<count;i++){
+        const angle = Math.PI*2*i/count + Math.random()*.035;
+        const speed = 1.2 + Math.random()*5.4;
+        particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:0,max:48+Math.random()*42,hue:(hue+Math.random()*48-24+360)%360,size:1.2+Math.random()*2.2,trail:[]});
+      }
+      for(let i=0;i<24;i++){
+        const angle=Math.random()*Math.PI*2, speed=1+Math.random()*2;
+        particles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:0,max:28+Math.random()*24,hue:48+Math.random()*20,size:2+Math.random()*2,trail:[]});
+      }
+    };
+    const draw = () => {
+      frame++;
+      context.clearRect(0,0,width,height);
+      if(frame-lastLaunch>38){launch();if(Math.random()>.35)launch();lastLaunch=frame;}
+      context.globalCompositeOperation='lighter';
+      for(let i=rockets.length-1;i>=0;i--){
+        const r=rockets[i];r.x+=r.vx;r.y+=r.vy;r.vy+=.035;
+        const glow=context.createRadialGradient(r.x,r.y,0,r.x,r.y,20);
+        glow.addColorStop(0,'rgba(255,255,255,.95)');glow.addColorStop(.18,`hsla(${r.hue},100%,70%,.8)`);glow.addColorStop(1,'transparent');
+        context.fillStyle=glow;context.beginPath();context.arc(r.x,r.y,20,0,Math.PI*2);context.fill();
+        context.strokeStyle=`hsla(${r.hue},100%,75%,.8)`;context.lineWidth=2;context.beginPath();context.moveTo(r.x,r.y);context.lineTo(r.x-r.vx*3,r.y-r.vy*3);context.stroke();
+        if(r.y<=r.target||r.vy>=-1){explode(r.x,r.y,r.hue);rockets.splice(i,1);}
+      }
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];p.trail.push({x:p.x,y:p.y});if(p.trail.length>5)p.trail.shift();
+        p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.045;p.life++;
+        const alpha=Math.max(0,1-p.life/p.max);
+        if(p.trail.length>1){context.beginPath();context.moveTo(p.trail[0].x,p.trail[0].y);for(const t of p.trail.slice(1))context.lineTo(t.x,t.y);context.strokeStyle=`hsla(${p.hue},100%,72%,${alpha*.65})`;context.lineWidth=p.size*.8;context.stroke();}
+        context.beginPath();context.arc(p.x,p.y,p.size*alpha,0,Math.PI*2);context.fillStyle=`hsla(${p.hue},100%,${70+alpha*20}%,${alpha})`;context.shadowBlur=14*alpha;context.shadowColor=`hsl(${p.hue},100%,65%)`;context.fill();context.shadowBlur=0;
+        if(p.life>=p.max)particles.splice(i,1);
+      }
+      context.globalCompositeOperation='source-over';
+      raf=requestAnimationFrame(draw);
+    };
+    launch();launch();launch();draw();
+    return ()=>{cancelAnimationFrame(raf);observer.disconnect();};
+  },[burst]);
+  return <canvas ref={canvas} className="welcome-fireworks-canvas" aria-hidden="true" />;
 }
 
 function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
