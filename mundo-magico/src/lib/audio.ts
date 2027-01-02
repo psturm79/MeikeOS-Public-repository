@@ -524,3 +524,54 @@ export function audioOut(): AudioContext | undefined {
   unlockAudio();
   return enabled ? ctx : undefined;
 }
+
+
+let biplaneMotorTimer: ReturnType<typeof setInterval> | undefined;
+let biplaneMotorNodes: OscillatorNode[] = [];
+/** Soft vintage propeller-engine putter, started only by the welcome button tap for iOS audio rules. */
+export function startBiplaneMotorSfx() {
+  if (!enabled || typeof AudioContext === 'undefined') return;
+  unlockAudio();
+  if (!ctx) return;
+  stopBiplaneMotorSfx();
+  const audioContext = ctx;
+  const start = () => {
+    if (!enabled || audioContext.state !== 'running') return;
+    const now = audioContext.currentTime;
+    const motor = audioContext.createOscillator();
+    const harmonics = audioContext.createOscillator();
+    const wobble = audioContext.createOscillator();
+    const wobbleGain = audioContext.createGain();
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+    motor.type = 'sawtooth';
+    motor.frequency.setValueAtTime(74, now);
+    harmonics.type = 'triangle';
+    harmonics.frequency.setValueAtTime(148, now);
+    wobble.type = 'sine';
+    wobble.frequency.setValueAtTime(7.5, now);
+    wobbleGain.gain.setValueAtTime(13, now);
+    wobble.connect(wobbleGain).connect(motor.frequency);
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(520, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.035, now + 0.35);
+    gain.gain.setValueAtTime(0.035, now + 5.2);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 6.1);
+    motor.connect(filter);
+    harmonics.connect(filter);
+    filter.connect(gain).connect(audioContext.destination);
+    motor.start(now); harmonics.start(now); wobble.start(now);
+    motor.stop(now + 6.2); harmonics.stop(now + 6.2); wobble.stop(now + 6.2);
+    biplaneMotorNodes = [motor, harmonics, wobble];
+  };
+  if (audioContext.state === 'running') start();
+  else void audioContext.resume().then(start).catch(() => {});
+  biplaneMotorTimer = setTimeout(stopBiplaneMotorSfx, 6400);
+}
+export function stopBiplaneMotorSfx() {
+  if (biplaneMotorTimer) clearTimeout(biplaneMotorTimer);
+  biplaneMotorTimer = undefined;
+  biplaneMotorNodes.forEach((node) => { try { node.stop(); } catch { /* Already stopped. */ } });
+  biplaneMotorNodes = [];
+}
