@@ -6,7 +6,7 @@ import { say, sfx } from '../lib/audio.ts';
 import { flip, newMemory, sample, settle, starsFor } from '../lib/logic.ts';
 
 export function Memory({ level, onDone }: GameProps) {
-  const pairs = [3, 6, 8][level - 1]!;
+  const pairs = [6, 8, 10][level - 1]!;
   const [state, setState] = useState(() => newMemory(sample(WORDS.filter((w) => w.cat !== 'acciones' && w.cat !== 'colores'), pairs).map((w) => w.id)));
   const [note, tell] = useNote('Une cada dibujo con su palabra.');
 
@@ -24,7 +24,7 @@ export function Memory({ level, onDone }: GameProps) {
 
   return (
     <div className="stack">
-      <p className="hint-line">Parejas: {state.matched.length} de {pairs}</p>
+      <p className="hint-line">Parejas encontradas: {state.matched.length} de {pairs} · {pairs * 2} tarjetas</p>
       <div className={`memory level-${level}`}>
         {state.cards.map((card, i) => {
           const done = state.matched.includes(card.pair);
