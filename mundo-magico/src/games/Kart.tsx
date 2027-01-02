@@ -1,27 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Coach, useLater, useNote, type GameProps } from '../components/ui.tsx';
-import { audioOut, say, startAppAmbientMusic, stopAppAmbientMusic } from '../lib/audio.ts';
+import { audioOut, say, sfx, startAppAmbientMusic, stopAppAmbientMusic } from '../lib/audio.ts';
 import { tone } from '../lib/instruments.ts';
+import { engine, horn, revUp, rocket, skid, splash, whoosh } from '../lib/kartSounds.ts';
 import { createRace, drive, raceStars, TRACKS, turbo, type RaceEvent } from '../lib/race.ts';
 import { H, paint, W } from './kartScene.ts';
 import './kart.css';
-
-/** A continuous motor whose pitch follows the speed. Returns its controls. */
-function engine() {
-  const a = audioOut();
-  if (!a) return { rev: () => {}, stop: () => {} };
-  const osc = a.createOscillator();
-  const filter = a.createBiquadFilter();
-  const gain = a.createGain();
-  osc.type = 'sawtooth';
-  osc.frequency.value = 50;
-  filter.type = 'lowpass';
-  filter.frequency.value = 500;
-  gain.gain.value = 0.035;
-  osc.connect(filter).connect(gain).connect(a.destination);
-  osc.start();
-  return { rev: (speed: number) => osc.frequency.setTargetAtTime(50 + speed * 1.8, a.currentTime, 0.08), stop: () => osc.stop() };
-}
 
 export function Kart({ level, onDone }: GameProps) {
   const track = TRACKS[level - 1]!;
@@ -49,11 +33,13 @@ export function Kart({ level, onDone }: GameProps) {
     for (const e of events) {
       if (e === 'star') { tone({ f: 988, vol: 0.1, len: 0.12 }); tone({ f: 1319, vol: 0.1, len: 0.2, at: 0.07 }); }
       if (e === 'letter') { say(race.letters.at(-1)!.toLowerCase()); tell(race.letters === race.word ? `¡Formaste «${race.word}»!` : `¡Letra ${race.letters.at(-1)}!`, 'good'); }
-      if (e === 'puddle') { tone({ f: 260, to: 50, type: 'square', vol: 0.09, len: 0.4 }); tell('¡Chof! Un charco de chocolate.', 'try'); }
-      if (e === 'turbo' || e === 'pad') { tone({ f: 120, to: 1400, type: 'sawtooth', vol: 0.09, len: 0.8 }); tone({ f: 600, to: 2400, vol: 0.06, len: 0.5 }); }
+      if (e === 'puddle') { splash(); tell('¡Chof! Un charco de chocolate.', 'try'); }
+      if (e === 'turbo') { rocket(2.2); tell('🚀 ¡Despegue!', 'good'); }
+      if (e === 'pad') rocket(1.4);
       if (e === 'finish') {
         tell(race.place === 1 ? '¡Has ganado la carrera!' : `¡Llegaste en el puesto ${race.place}!`, 'good');
-        [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone({ f, type: 'triangle', vol: 0.14, len: 0.3, at: i * 0.13 }));
+        horn();
+        sfx('win');
         later(() => done.current(raceStars(race.place)), 2200);
       }
     }
@@ -62,6 +48,7 @@ export function Kart({ level, onDone }: GameProps) {
   useEffect(() => {
     if (mode !== 'count') return;
     tone({ f: count ? 440 : 880, type: 'square', vol: 0.1, len: count ? 0.25 : 0.6 });
+    if (count === 3) revUp();
     const t = window.setTimeout(() => (count ? setCount(count - 1) : setMode('race')), count ? 700 : 350);
     return () => window.clearTimeout(t);
   }, [mode, count]);
@@ -70,11 +57,19 @@ export function Kart({ level, onDone }: GameProps) {
     if (mode !== 'race') return;
     const motor = engine();
     let frame = 0, last = performance.now();
+    let place = race.place, turning = 0, nextSkid = 0;
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
-      react(drive(race, steer(), dt));
-      motor.rev(race.finished ? 0 : race.speed);
+      const side = steer();
+      react(drive(race, side, dt));
+      motor.rev(race.finished ? 0 : race.speed, race.boost > 0);
+      // Tyres squeal on a long turn; overtaking whooshes and honks.
+      turning = side ? turning + dt : 0;
+      if (turning > 0.35 && now > nextSkid) { skid(); nextSkid = now + 600; }
+      if (race.place < place && !race.finished) { whoosh(); horn(); }
+      if (race.place > place) whoosh();
+      place = race.place;
       show(now / 1000);
       setFrame((n) => n + 1);
       frame = requestAnimationFrame(tick);

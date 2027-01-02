@@ -27,6 +27,8 @@ if (typeof window !== 'undefined') {
   for (const type of ['touchend', 'click', 'keydown']) window.addEventListener(type, () => unlockAudio(), true);
 }
 
+export const soundOn = () => enabled;
+
 export const setSound = (on: boolean) => {
   enabled = on;
   if (!on) {
