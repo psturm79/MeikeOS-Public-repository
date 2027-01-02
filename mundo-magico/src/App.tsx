@@ -80,7 +80,7 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
     try { unlockAudio(); sfx('firework'); } catch { /* Visual celebration remains available without audio. */ }
   };
   return (
-    <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div className={`welcome-intro ${started ? "is-flying" : ""}`} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <FireworksCanvas burst={fireworkBurst} />
       <div className={`welcome-biplane-flight ${started ? 'is-flying' : ''}`} aria-hidden="true">
         <svg className="welcome-biplane" viewBox="0 0 760 170" role="presentation">
