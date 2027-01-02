@@ -2006,3 +2006,20 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
     width:clamp(76px,23vw,112px);
   }
 }
+
+
+/* Saturn takes the open upper-right spot marked in Meike's screenshot. */
+.cinema-space-decor .space-saturn{
+  position:absolute!important;z-index:5;right:10%;top:8%;width:clamp(88px,16vw,132px);
+  display:block;line-height:0;filter:drop-shadow(0 8px 10px rgba(116,65,142,.22));
+  animation:saturn-float 5.2s ease-in-out infinite;pointer-events:none;
+}
+.cinema-space-decor .space-saturn svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes saturn-float{
+  0%,100%{translate:0 0;rotate:-3deg}
+  50%{translate:0 -11px;rotate:4deg}
+}
+@media(max-width:600px){
+  .cinema-space-decor .space-saturn{right:10%!important;top:8%!important;width:clamp(82px,22vw,112px)}
+}
+@media(prefers-reduced-motion:reduce){.cinema-space-decor .space-saturn{animation:none!important}}
