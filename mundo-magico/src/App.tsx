@@ -82,6 +82,25 @@ function WelcomeIntro({ started, onStart, onClose }: { started: boolean; onStart
   return (
     <div className="welcome-intro" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
       <FireworksCanvas burst={fireworkBurst} />
+      <div className="welcome-biplane-flight" aria-hidden="true">
+        <svg className="welcome-biplane" viewBox="0 0 520 150" role="presentation">
+          <path d="M12 73 Q6 66 16 58 L293 58 Q309 58 317 70 L293 84 L17 84 Q6 82 12 73Z" fill="#fff0f8" stroke="#d52c86" strokeWidth="4"/>
+          <path d="M28 62 L280 62 L291 80 L28 80Z" fill="#f52e91" opacity=".92"/>
+          <text x="155" y="77" textAnchor="middle" fontSize="30" fontWeight="900" fontFamily="system-ui,sans-serif" fill="#fff">Meike ♥</text>
+          <path d="M318 71 Q334 72 345 67" fill="none" stroke="#8b536c" strokeWidth="3" strokeDasharray="5 5"/>
+          <g transform="translate(340 14)">
+            <path d="M31 58 L65 58 L87 72 L53 76 L20 70Z" fill="#f8a7c8" stroke="#8c4774" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M32 46 L79 46 L99 56 L23 56Z" fill="#ffda65" stroke="#8c4774" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M40 77 L83 77 L103 88 L34 88Z" fill="#ffda65" stroke="#8c4774" strokeWidth="4" strokeLinejoin="round"/>
+            <path d="M55 58 L66 24 L78 58Z" fill="#8ed9ef" stroke="#8c4774" strokeWidth="3"/>
+            <path d="M20 70 L4 87 L31 81 L43 70" fill="#f36aa8" stroke="#8c4774" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M88 70 L111 61 L101 78 L83 81" fill="#f36aa8" stroke="#8c4774" strokeWidth="3" strokeLinejoin="round"/>
+            <circle cx="69" cy="65" r="5" fill="#fff"/>
+            <path d="M68 64 Q75 68 80 64" fill="none" stroke="#8c4774" strokeWidth="2"/>
+            <path d="M8 92 Q1 99 10 104" fill="none" stroke="#ff9d31" strokeWidth="5" strokeLinecap="round"/>
+          </g>
+        </svg>
+      </div>
       <div className="welcome-sparkles" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 37 + 8) % 97}%`, top: `${(i * 53 + 7) % 91}%`, animationDelay: `${-i * 0.19}s`, animationDuration: `${1.2 + (i % 5) * 0.35}s` }}>✦</i>)}
       </div>
