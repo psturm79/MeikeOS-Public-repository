@@ -151,3 +151,9 @@ For the active Mundo Mágico v2.0 work, use the review branch `claude/mundo-magi
 ## License
 
 The repository's original project code and configuration are MIT licensed. Third-party applications, libraries, fonts, artwork and other bundled materials may have separate terms; consult their respective license notices. See [LICENSE](LICENSE).
+
+
+## Nuevo estudio creativo
+
+- **Estudio musical de Pipo:** seis instrumentos interactivos —piano, sintetizador, batería electrónica/secuenciador, guitarra, bajo y violín— generados con Web Audio.
+- **Galaxia de Pintura:** ocho estudios creativos interactivos —lienzo libre, aerosol, acuarela, neón, pixel art, mandalas simétricos, plantillas para colorear y escultor de formas— con paleta amplia, control de tamaño, sellos, deshacer y exportación PNG.
