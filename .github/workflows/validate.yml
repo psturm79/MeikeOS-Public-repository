@@ -1,9 +1,25 @@
 name: MeikeOS CI
 
+# The ISO build only runs when something that goes into the ISO changes.
+# Web apps such as mundo-magico/ have their own workflows.
 on:
   push:
     branches: [main]
+    paths:
+      - "profiles/**"
+      - "assets/**"
+      - "scripts/**"
+      - "docs/BUILD-MATRIX.md"
+      - "docs/SECURITY.md"
+      - "docs/ROADMAP.md"
   pull_request:
+    paths:
+      - "profiles/**"
+      - "assets/**"
+      - "scripts/**"
+      - "docs/BUILD-MATRIX.md"
+      - "docs/SECURITY.md"
+      - "docs/ROADMAP.md"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +29,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Validate profile scripts
         run: |
           bash -n profiles/amd64-kde/auto/config
@@ -39,7 +55,7 @@ jobs:
       matrix:
         profile: [amd64-kde, amd64-light]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install Debian Live build tools
         run: |
           sudo apt-get update
@@ -162,14 +178,14 @@ jobs:
           fi
           echo "Graphical desktop labels verified in screenshot (${BYTES} bytes)."
       - name: Upload ISO build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: MeikeOS-${{ matrix.profile }}-amd64
           path: dist/MeikeOS-*
           if-no-files-found: error
           retention-days: 90
       - name: Upload desktop preview image
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: MeikeOS-Desktop-Preview-${{ matrix.profile }}
           path: dist/preview/MeikeOS-${{ matrix.profile }}-desktop.png
@@ -184,9 +200,9 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Download both desktop preview images
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           pattern: MeikeOS-Desktop-Preview-*
           path: preview-downloads

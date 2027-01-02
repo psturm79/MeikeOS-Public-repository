@@ -1,0 +1,44 @@
+.wl{position:fixed;z-index:10000;inset:0;display:grid;grid-template-rows:minmax(0,34%) minmax(0,1fr) auto;overflow:hidden;padding:env(safe-area-inset-top) 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#7fc8ff 0%,#d9c8ff 38%,#ffd9ec 70%,#fff1f8 100%);text-align:center}
+.wl-stars{position:absolute;inset:0;pointer-events:none}
+.wl-stars i{position:absolute;color:#fff;font-style:normal;font-size:18px;text-shadow:0 0 10px #fff;animation:wl-twinkle 2.2s ease-in-out infinite alternate}
+.wl-sky{position:relative;min-height:0;margin:0 -12px}
+.wl-sky>div,.wl-rope{position:absolute;left:0;top:0;pointer-events:none}
+.wl-rope{width:100%;height:100%;overflow:visible}
+.wl-sky svg{display:block}
+.wl-plane{width:clamp(120px,min(34vw,30vh),270px);opacity:0;z-index:3;will-change:transform}
+.wl-banner{width:clamp(130px,min(36vw,30vh),270px);opacity:0;z-index:3;will-change:transform;filter:drop-shadow(0 6px 8px #7a2a6033)}
+.wl-plane svg,.wl-banner svg,.wl-rocket svg{width:100%;height:auto;overflow:visible}
+.wl-rocket{width:clamp(44px,8vmin,80px);opacity:0;z-index:4}
+.wl-sky .wl-moon{position:absolute;left:4%;top:8%;width:clamp(74px,16vmin,130px);filter:drop-shadow(0 0 22px #fff6a8)}
+.bp-prop{transform-origin:222px 80px;animation:wl-prop .12s linear infinite}
+.bp-flame{transform-origin:40px 100px;animation:wl-flame .16s ease-in-out infinite alternate}
+.wl-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;gap:4px;position:relative}
+.wl-pipo{flex:1;min-height:0;width:100%;display:flex;justify-content:center;border:0;background:none;padding:0;cursor:pointer}
+.wl-pipo .lively-pipo{height:100%;width:auto;max-width:100%;max-height:340px;filter:drop-shadow(0 12px 18px #a4307a33)}
+.is-flying .wl-pipo .lively-pipo{animation:wl-hop .7s cubic-bezier(.3,1.6,.4,1) .9s}
+.wl-friends{display:flex;justify-content:center;gap:clamp(2px,2vw,18px)}
+.wl-friends .art{width:clamp(44px,min(16vw,10vh),96px);height:auto;animation:wl-bob 2.6s ease-in-out infinite}
+.wl-friends .art:nth-child(even){animation-delay:-1.3s}
+.wl-copy{display:grid;justify-items:center;gap:2px;position:relative}
+.wl-copy h1{margin:0;color:#c51b7c;font-size:clamp(30px,min(9vw,7vh),58px);text-shadow:0 3px 0 #fff;line-height:1.05}
+.wl-copy p{margin:0;color:#5f2a66;font-weight:900;font-size:clamp(17px,min(5vw,3.4vh),28px)}
+.wl-copy h2{margin:0;color:#8e176b;font-size:clamp(20px,min(6vw,4.4vh),40px)}
+.wl-copy .welcome-start{font-size:20px;min-width:180px;margin-top:6px}
+.moon-eye{transform-box:fill-box;transform-origin:center;animation:wl-blink 4.6s infinite}
+.lp-lid{animation:wl-lid 4.6s infinite}
+/* Laptop and desktop: the show on the left two thirds, the words beside it. */
+@media (min-width:900px) and (min-aspect-ratio:5/4){
+  .wl{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,40%) minmax(0,1fr);padding-inline:24px}
+  .wl-sky{grid-column:1/-1;margin:0 -24px}
+  .wl-copy{align-content:center;gap:10px}
+  .wl-pipo{flex:0 1 auto;height:100%}
+  .wl-pipo .lively-pipo{max-height:min(100%,470px)}
+}
+@keyframes wl-prop{50%{transform:scaleY(.18)}}
+@keyframes wl-flame{to{transform:scaleY(1.45)}}
+@keyframes wl-bob{50%{transform:translateY(-8px)}}
+@keyframes wl-hop{40%{transform:translateY(-14px) scale(1.04)}}
+@keyframes wl-twinkle{from{opacity:.25;transform:scale(.6)}to{opacity:1;transform:scale(1.2)}}
+@keyframes wl-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes wl-lid{0%,92%,100%{transform:translateY(0)}95%{transform:translateY(76px)}}
+@media (prefers-reduced-motion:reduce){.wl *{animation:none!important}}

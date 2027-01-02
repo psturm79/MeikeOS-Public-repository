@@ -1,0 +1,11 @@
+.voice-studio{align-items:stretch;text-align:center}
+.voice-studio>svg,.voice-studio>img{align-self:center}
+.vs-profiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vs-profiles .btn{display:flex;flex-direction:column;gap:2px;min-height:84px}
+.vs-profiles .btn.on{outline:4px solid #d81b7f;background:#ffe3f3;color:#45183f}
+.vs-profiles small{font-weight:600;line-height:1.2}
+.vs-bank{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.vs-bank .btn{padding-inline:4px}
+.vs-slider{display:grid;gap:6px;font-weight:900}
+.vs-slider input{width:100%;min-height:44px;accent-color:#d81b7f}
+@media (max-width:360px){.vs-bank{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -1,0 +1,25 @@
+name: Semgrep
+
+on:
+  pull_request:
+  push:
+    branches:
+      - claude/mundo-magico-review
+    paths:
+      - "mundo-magico/**"
+      - ".github/workflows/semgrep.yml"
+      - ".github/workflows/deploy-mundo-magico-preview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Scan the whole branch
+        run: semgrep scan --config p/default --config p/javascript --config p/typescript --config p/react --config p/github-actions --error --metrics=off
