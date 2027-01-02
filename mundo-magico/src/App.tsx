@@ -207,6 +207,26 @@ function FriendsShowcase({ welcome = false }: { welcome?: boolean }) {
             <path d="M90 5 V0 M12 92 L5 97 M168 91 L175 96" stroke="#ffe76c" strokeWidth="3" strokeLinecap="round"/>
           </svg>
         </span>
+        <span className="space-saturn" aria-hidden="true">
+          <svg viewBox="0 0 180 140" role="img" aria-label="Saturno dorado con anillos brillantes">
+            <defs>
+              <linearGradient id="saturnBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff5b4"/><stop offset=".42" stopColor="#f4bd69"/><stop offset="1" stopColor="#c77bdb"/></linearGradient>
+              <linearGradient id="saturnRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff7c5"/><stop offset=".35" stopColor="#f7a8d7"/><stop offset=".7" stopColor="#a8eaff"/><stop offset="1" stopColor="#fff0a0"/></linearGradient>
+              <linearGradient id="saturnBack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#b879d6"/><stop offset=".5" stopColor="#fff0aa"/><stop offset="1" stopColor="#9b82e8"/></linearGradient>
+              <filter id="saturnGlow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="90" cy="72" rx="82" ry="27" transform="rotate(-17 90 72)" fill="none" stroke="url(#saturnBack)" strokeWidth="13" opacity=".85"/>
+            <ellipse cx="90" cy="72" rx="82" ry="27" transform="rotate(-17 90 72)" fill="none" stroke="#fff" strokeWidth="2.5" opacity=".75"/>
+            <circle cx="90" cy="68" r="39" fill="url(#saturnBody)" stroke="#d28ac1" strokeWidth="3"/>
+            <path d="M56 54 Q90 68 124 54 M52 69 Q90 84 128 69 M60 87 Q90 97 120 87" fill="none" stroke="#fff0c1" strokeWidth="6" strokeLinecap="round" opacity=".7"/>
+            <ellipse cx="90" cy="72" rx="82" ry="27" transform="rotate(-17 90 72)" fill="none" stroke="url(#saturnRing)" strokeWidth="11" filter="url(#saturnGlow)"/>
+            <ellipse cx="90" cy="72" rx="82" ry="27" transform="rotate(-17 90 72)" fill="none" stroke="#fff" strokeWidth="2" opacity=".8"/>
+            <circle cx="76" cy="63" r="4" fill="#75426e"/><circle cx="103" cy="63" r="4" fill="#75426e"/>
+            <path d="M78 80 Q90 91 103 80" fill="none" stroke="#9d536e" strokeWidth="4" strokeLinecap="round"/>
+            <circle cx="64" cy="75" r="5" fill="#f28caa" opacity=".8"/><circle cx="116" cy="75" r="5" fill="#f28caa" opacity=".8"/>
+            <path d="M25 25 l5 10 10 5-10 5-5 10-5-10-10-5 10-5z M151 18 l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#fff3a1" opacity=".9"/>
+          </svg>
+        </span>
       </div>
       <svg className="cinema-rainbow" viewBox="0 0 500 240" preserveAspectRatio="none" aria-hidden="true">
         <path d="M 22 230 C 100 -5 400 -5 478 230" />
