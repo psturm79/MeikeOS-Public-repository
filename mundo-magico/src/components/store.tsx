@@ -35,7 +35,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const value = useMemo<Store>(() => ({
     progress, sound,
     finish: (game, level, stars) => update((p) => complete(p, game, level, stars)),
-    toggleSound: () => { if (!sound) { unlockAudio(); startAppAmbientMusic(); } setSound(!sound); write('meikeSound', sound ? 'off' : 'on'); setOn(!sound); },
+    toggleSound: () => { setSound(!sound); if (!sound) { unlockAudio(); startAppAmbientMusic(); } write('meikeSound', sound ? 'off' : 'on'); setOn(!sound); },
     reset: () => {
       write('meikeStars', '0'); write('meikePrizes', '[]'); write('meikeBg', '');
       setPrizes([]); setBackground(''); update(emptyProgress);

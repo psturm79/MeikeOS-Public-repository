@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { startAppAmbientMusic, stopAppAmbientMusic } from '../lib/audio.ts';
+import { useMemo, useRef, useState, type CSSProperties,useEffect} from 'react';
 import { Pipo } from '../art/Pipo.tsx';
 type Mode = 'piano' | 'synth' | 'drums' | 'guitar' | 'bass' | 'violin';
 type Wave = OscillatorType;
@@ -19,6 +20,7 @@ export function MusicStudio(){
  const [bpm,setBpm]=useState(110),[guitarChord,setGuitarChord]=useState('C'),[bassPattern,setBassPattern]=useState<number[]>([0,0,7,0,5,0,3,0]),[playing,setPlaying]=useState(false);
  const [message,setMessage]=useState('¡Bienvenida al estudio musical de Pipo! Elige tu instrumento.');
  const audioRef=useRef<AudioContext|null>(null),timers=useRef<number[]>([]);
+ useEffect(()=>{stopAppAmbientMusic();return()=>startAppAmbientMusic();},[]);
  const selected=MODES.find(item=>item.id===mode);
  const pianoNotes=useMemo(()=>Array.from({length:24},(_,i)=>({midi:60+i+(octave-4)*12,black:[1,3,6,8,10].includes(i%12),label:NOTES[i%12]!})),[octave]);
  const audio=()=>{if(typeof window==='undefined'||typeof AudioContext==='undefined')return null;audioRef.current??=new AudioContext();if(audioRef.current.state!=='running')void audioRef.current.resume();return audioRef.current;};

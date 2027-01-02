@@ -2,17 +2,29 @@ let enabled = true;
 let ctx: AudioContext | undefined;
 let resumePending: Promise<void> | undefined;
 
+// Browsers only let sound start from a tap: asking earlier can leave iOS stuck in silence.
+const touched = () => typeof navigator === 'undefined' || navigator.userActivation?.hasBeenActive !== false;
+
 /** Start or resume the shared audio context directly from a user gesture (required by iOS Safari). */
 export function unlockAudio() {
-  if (!enabled || typeof AudioContext === 'undefined') return;
+  if (!enabled || typeof AudioContext === 'undefined' || !touched()) return;
   try {
-    ctx ??= new AudioContext();
-    if (ctx.state !== 'running' && !resumePending) {
-      resumePending = ctx.resume().then(() => {}).catch(() => {}).finally(() => { resumePending = undefined; });
+    if (!ctx) {
+      // On iPhone, "playback" keeps the music audible with the ring/silent switch on silent.
+      const session = (navigator as { audioSession?: { type: string } }).audioSession;
+      if (session) session.type = 'playback';
+      ctx = new AudioContext();
     }
+    // Ask again on every call: an earlier request made outside a tap may never answer.
+    if (ctx.state !== 'running') resumePending = ctx.resume().then(() => {}).catch(() => {});
   } catch {
     // Audio is an enhancement; the game remains playable if the device blocks it.
   }
+}
+
+// Any tap wakes the sound up again, also after a phone call or switching apps.
+if (typeof window !== 'undefined') {
+  for (const type of ['touchend', 'click', 'keydown']) window.addEventListener(type, () => unlockAudio(), true);
 }
 
 export const setSound = (on: boolean) => {
@@ -83,11 +95,10 @@ function playTune(name: keyof typeof tunes) {
   // Scheduling against a suspended context can leave every tone in the past and silent.
   const audioContext = ctx;
   if (audioContext.state !== 'running') {
-    if (!resumePending) {
-      resumePending = audioContext.resume().then(() => {}).catch(() => {}).finally(() => { resumePending = undefined; });
-    }
-    void resumePending.then(() => {
-      if (enabled && ctx === audioContext && audioContext.state === 'running') playTune(name);
+    const asked = Date.now();
+    void resumePending?.then(() => {
+      // A sound that is late by more than a moment is dropped, not piled up with the others.
+      if (enabled && Date.now() - asked < 600 && audioContext.state === 'running') playTune(name);
     });
     return;
   }
@@ -116,7 +127,7 @@ function playTune(name: keyof typeof tunes) {
       osc.type = 'triangle';
       osc.frequency.value = freq;
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.12, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.2, t + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
       osc.connect(gain).connect(audioContext.destination);
       osc.start(t);
@@ -454,7 +465,7 @@ export function startAppAmbientMusic() {
     lead.type = track.lead;
     lead.frequency.setValueAtTime(note, now);
     leadGain.gain.setValueAtTime(0.0001, now);
-    leadGain.gain.linearRampToValueAtTime(0.022, now + 0.025);
+    leadGain.gain.linearRampToValueAtTime(0.05, now + 0.025);
     leadGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.29);
     lead.connect(leadGain).connect(audioContext.destination);
     lead.start(now); lead.stop(now + 0.31);
@@ -465,7 +476,7 @@ export function startAppAmbientMusic() {
       bass.type = 'triangle';
       bass.frequency.setValueAtTime(bassFreq, now);
       bassGain.gain.setValueAtTime(0.0001, now);
-      bassGain.gain.linearRampToValueAtTime(0.025, now + 0.035);
+      bassGain.gain.linearRampToValueAtTime(0.055, now + 0.035);
       bassGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
       bass.connect(bassGain).connect(audioContext.destination);
       bass.start(now); bass.stop(now + 0.42);
@@ -477,7 +488,7 @@ export function startAppAmbientMusic() {
       sparkle.type = 'sine';
       sparkle.frequency.setValueAtTime(note * 2, now + 0.035);
       sparkleGain.gain.setValueAtTime(0.0001, now + 0.035);
-      sparkleGain.gain.linearRampToValueAtTime(0.008, now + 0.065);
+      sparkleGain.gain.linearRampToValueAtTime(0.018, now + 0.065);
       sparkleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.23);
       sparkle.connect(sparkleGain).connect(audioContext.destination);
       sparkle.start(now + 0.035); sparkle.stop(now + 0.24);
