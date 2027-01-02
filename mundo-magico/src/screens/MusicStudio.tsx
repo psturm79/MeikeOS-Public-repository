@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Pipo } from '../art/Pipo.tsx';
 
 type Mode='piano'|'ritmo'|'eco'|'notas'|'compositor'|'instrumentos';
@@ -55,7 +55,7 @@ export function MusicStudio(){
  return <main className="music-page">
   <div className="music-top"><a className="btn small" href="#/">← Volver a Mundo Mágico</a><span className="music-studio-pill">✦ ESTUDIO DE PIPO ✦</span></div>
   <section className="music-hero"><div className="music-hero-copy"><span>BIENVENIDA A TU UNIVERSO SONORO</span><h1>¡Música mágica!</h1><h2>Juega, inventa y haz que las letras suenen.</h2><p>Seis aventuras musicales para descubrir ritmos, notas, instrumentos y crear tus propias canciones.</p><div className="music-hero-tags"><b>🎹 Piano interactivo</b><b>🎧 Efectos de sonido</b><b>🌟 Canciones originales</b></div></div><div className="music-hero-pipo"><Pipo size={190} mood="cheer"/></div><span className="music-note-float">♫</span><span className="music-note-float two">♪</span></section>
-  <section className="music-mode-grid" aria-label="Seis juegos musicales">{MODES.map(m=><button type="button" key={m.id} className={mode===m.id?'music-mode active':'music-mode'} style={{'--mode-color':m.color} as React.CSSProperties} onClick={()=>{setMode(m.id);setMessage('¡Vamos a jugar a '+m.name+'!');}}><span className="music-mode-icon">{m.icon}</span><span className="music-mode-tag">{m.tag}</span><strong>{m.name}</strong><small>{m.desc}</small><span className="music-mode-go">¡JUGAR! →</span></button>)}</section>
+  <section className="music-mode-grid" aria-label="Seis juegos musicales">{MODES.map(m=><button type="button" key={m.id} className={mode===m.id?'music-mode active':'music-mode'} style={{'--mode-color':m.color} as CSSProperties} onClick={()=>{setMode(m.id);setMessage('¡Vamos a jugar a '+m.name+'!');}}><span className="music-mode-icon">{m.icon}</span><span className="music-mode-tag">{m.tag}</span><strong>{m.name}</strong><small>{m.desc}</small><span className="music-mode-go">¡JUGAR! →</span></button>)}</section>
   <section className="music-console">
    <div className="music-console-head"><div><span className="music-console-kicker">{selected.tag}</span><h2>{selected.icon} {selected.name}</h2></div><span className="music-score">⭐ {score}</span></div>
    <div className="music-message" role="status">💗 {message}</div>
