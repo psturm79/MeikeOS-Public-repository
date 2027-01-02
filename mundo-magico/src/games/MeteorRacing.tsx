@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Pipo } from '../art/Pipo.tsx';
-import { Coach, Dots, useNote, type GameProps } from '../components/ui.tsx';
+import { Coach, useNote, type GameProps } from '../components/ui.tsx';
 import { say, sfx } from '../lib/audio.ts';
 import { starsFor } from '../lib/logic.ts';
 
