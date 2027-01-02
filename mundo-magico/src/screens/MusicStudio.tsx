@@ -16,7 +16,7 @@ const MODES:{id:Mode;icon:string;name:string;tag:string;desc:string;color:string
 const noteName=(n:number)=>['DO','DO♯','RE','RE♯','MI','FA','FA♯','SOL','SOL♯','LA','LA♯','SI'][n%12]!;
 const WORDS=['PIPO','MEIKE','GATO','LUNA','SOL','AMOR','MUSICA','FLOR'];
 export function MusicStudio(){
- const [mode,setMode]=useState<Mode>('piano');
+ const [mode,setMode]=useState<Mode|null>(null);
  const [tone,setTone]=useState<Tone>('triangle');
  const [effect,setEffect]=useState('eco');
  const [word,setWord]=useState('');
@@ -50,15 +50,15 @@ export function MusicStudio(){
  const instrumentNames=['Piano','Campanita','Bajo','Robot'];
  const instrumentWaves:Tone[]=['triangle','sine','square','sawtooth'];
  const playInstrument=(n:number)=>{setInstrument(n);play(4,instrumentWaves[n],.65);};
- const selected=MODES.find(m=>m.id===mode)!;
+ const selected=MODES.find(m=>m.id===mode);
  const pianoKeys=useMemo(()=>LETTERS.map((l,i)=>({l,i,black:[1,3,6,8,10].includes(i%12)})),[]);
  return <main className="music-page">
   <div className="music-top"><a className="btn small" href="#/">← Volver a Mundo Mágico</a><span className="music-studio-pill">✦ ESTUDIO DE PIPO ✦</span></div>
   <section className="music-hero"><div className="music-hero-copy"><span>BIENVENIDA A TU UNIVERSO SONORO</span><h1>¡Música mágica!</h1><h2>Juega, inventa y haz que las letras suenen.</h2><p>Seis aventuras musicales para descubrir ritmos, notas, instrumentos y crear tus propias canciones.</p><div className="music-hero-tags"><b>🎹 Piano interactivo</b><b>🎧 Efectos de sonido</b><b>🌟 Canciones originales</b></div></div><div className="music-hero-pipo"><Pipo size={190} mood="cheer"/></div><span className="music-note-float">♫</span><span className="music-note-float two">♪</span></section>
   <section className="music-arcade-heading"><div><span>ELIGE TU AVENTURA</span><h2>Seis mundos. Mil maneras de sonar.</h2><p>Cada portal abre un juego distinto. ¡Toca, escucha y descubre!</p></div><div className="music-arcade-stamp">★<b>PLAY</b><small>ALL DAY</small></div></section>
-  <section className="music-mode-grid" aria-label="Seis juegos musicales">{MODES.map((m,i)=><button type="button" key={m.id} className={mode===m.id?'music-mode active':'music-mode'} style={{'--mode-color':m.color,'--mode-index':i} as CSSProperties} onClick={()=>{setMode(m.id);setMessage('¡Vamos a jugar a '+m.name+'!');}}><span className="music-mode-orbit" aria-hidden="true"/><span className="music-mode-number">AVENTURA 0{i+1}</span><span className="music-mode-icon">{m.icon}</span><span className="music-mode-tag">{m.tag}</span><strong>{m.name}</strong><small>{m.desc}</small><span className="music-mode-go">{mode===m.id?'★ ESTÁS JUGANDO':'ENTRAR AL JUEGO'} <b>↗</b></span></button>)}</section>
-  <section className="music-console" key={mode}>
-   <div className="music-console-head"><div><span className="music-console-kicker">{selected.tag}</span><h2>{selected.icon} {selected.name}</h2></div><span className="music-score">⭐ {score}</span></div>
+  <section className="music-mode-grid" aria-label="Seis juegos musicales">{MODES.map((m,i)=><button type="button" key={m.id} className={mode===m.id?'music-mode active':'music-mode'} style={{'--mode-color':m.color,'--mode-index':i} as CSSProperties} onClick={()=>{setMode(m.id);setMessage('¡Vamos a jugar a '+m.name+'!');window.scrollTo({top:0,behavior:'smooth'});}}><span className="music-mode-orbit" aria-hidden="true"/><span className="music-mode-number">AVENTURA 0{i+1}</span><span className="music-mode-icon">{m.icon}</span><span className="music-mode-tag">{m.tag}</span><strong>{m.name}</strong><small>{m.desc}</small><span className="music-mode-go">{mode===m.id?'★ ESTÁS JUGANDO':'ENTRAR AL JUEGO'} <b>↗</b></span></button>)}</section>
+  {mode&&selected&&<section className="music-console music-game-stage" key={mode}>
+   <div className="music-console-head"><div><span className="music-console-kicker">PORTAL DE JUEGO · {selected.tag}</span><h2>{selected.icon} {selected.name}</h2></div><div className="music-stage-tools"><span className="music-score">⭐ {score}</span><button type="button" className="music-back" onClick={()=>setMode(null)}>← VOLVER A LOS SEIS JUEGOS</button></div></div>
    <div className="music-message" role="status">💗 {message}</div>
    {mode==='piano'&&<div className="music-game piano-game">
     <div className="music-controls"><label>Sonido <select value={tone} onChange={e=>setTone(e.target.value as Tone)}><option value="sine">Cristal suave</option><option value="triangle">Piano redondo</option><option value="square">8 bits retro</option><option value="sawtooth">Sintetizador espacial</option></select></label><label>Efecto <select value={effect} onChange={e=>setEffect(e.target.value)}><option value="eco">Eco mágico</option><option value="brillo">Brillante</option><option value="suave">Suave y cálido</option><option value="seco">Sin efecto</option></select></label></div>
