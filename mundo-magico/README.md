@@ -161,3 +161,9 @@ Antes de dar por terminada una entrega, comprobar lint, TypeScript, tests unitar
 ## Licencia
 
 El código y los recursos originales del proyecto se distribuyen bajo la licencia MIT del repositorio. Los servicios, podcasts, vídeos, bibliotecas y otros contenidos externos conservan sus propias condiciones y licencias.
+
+
+## Nuevo estudio creativo
+
+- **Estudio musical de Pipo:** seis instrumentos interactivos —piano, sintetizador, batería electrónica/secuenciador, guitarra, bajo y violín— generados con Web Audio.
+- **Galaxia de Pintura:** ocho estudios creativos interactivos —lienzo libre, aerosol, acuarela, neón, pixel art, mandalas simétricos, plantillas para colorear y escultor de formas— con paleta amplia, control de tamaño, sellos, deshacer y exportación PNG.
