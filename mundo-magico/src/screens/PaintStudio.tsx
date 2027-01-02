@@ -41,7 +41,6 @@ export function PaintStudio() {
   const [template, setTemplate] = useState('mariposa');
   const [symmetry, setSymmetry] = useState(8);
   const [message, setMessage] = useState('¡Tu imaginación no tiene límites!');
-  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
     const el = canvas.current;
@@ -107,7 +106,7 @@ export function PaintStudio() {
   const undo = () => {
     const el = canvas.current, src = history.current.pop();
     if (!el || !src) { setMessage('¡No hay más pasos para deshacer!'); return; }
-    const img = new Image(); img.onload = () => { const ctx=el.getContext('2d'); ctx?.clearRect(0,0,el.width,el.height); ctx?.drawImage(img,0,0); setRevision(v=>v+1); }; img.src=src;
+    const img = new Image(); img.onload = () => { const ctx=el.getContext('2d'); ctx?.clearRect(0,0,el.width,el.height); ctx?.drawImage(img,0,0); }; img.src=src;
   };
   const clear = () => { const el=canvas.current,ctx=el?.getContext('2d'); if (!el||!ctx) return; saveHistory(); ctx.fillStyle='#fff';ctx.fillRect(0,0,el.width,el.height);setMessage('Lienzo nuevo. ¡A crear!'); };
   const download = () => { const el=canvas.current;if(!el)return;const a=document.createElement('a');a.download='obra-de-meike.png';a.href=el.toDataURL('image/png');a.click();setMessage('¡Tu obra está lista para guardar!'); };
