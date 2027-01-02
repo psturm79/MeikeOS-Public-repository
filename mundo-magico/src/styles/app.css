@@ -1313,3 +1313,184 @@ footer .friend{width:clamp(155px,24vw,220px)!important;max-width:none!important;
   .welcome-intro>.welcome-start {margin-top:7px!important}
   .welcome-intro>.welcome-subtitle {display:none!important}
 }
+
+
+/* Structural mobile layout for the welcome: two real, non-overlapping regions. */
+@media screen and (max-width: 650px) {
+  .welcome-intro {
+    box-sizing:border-box!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:0!important;
+    width:100vw!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:100vh!important;
+    min-height:100dvh!important;
+    max-height:100vh!important;
+    max-height:100dvh!important;
+    padding:calc(env(safe-area-inset-top) + 8px) 12px calc(env(safe-area-inset-bottom) + 8px)!important;
+    overflow:hidden!important;
+  }
+  .welcome-intro .welcome-stage {
+    position:relative!important;
+    z-index:2!important;
+    display:flex!important;
+    flex:0 0 42%!important;
+    width:100%!important;
+    min-height:0!important;
+    max-height:42%!important;
+    align-items:center!important;
+    justify-content:center!important;
+    overflow:visible!important;
+  }
+  .welcome-intro .welcome-stage .friends-cinema-welcome {
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:visible!important;
+  }
+  .welcome-intro .welcome-stage .cinema-pipo-stage {
+    display:flex!important;
+    flex:0 0 64%!important;
+    width:100%!important;
+    height:64%!important;
+    min-height:0!important;
+    max-height:64%!important;
+    margin:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .welcome-intro .welcome-stage .cinema-pipo-stage .cinema-pipo {
+    display:flex!important;
+    flex:0 0 auto!important;
+    width:min(48vw,190px)!important;
+    max-width:190px!important;
+    height:100%!important;
+    margin:0!important;
+    align-items:center!important;
+    justify-content:center!important;
+  }
+  .welcome-intro .welcome-stage .cinema-pipo .character-art {
+    display:grid!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    place-items:center!important;
+  }
+  .welcome-intro .welcome-stage .cinema-pipo .character-art>.pipo {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:190px!important;
+    object-fit:contain!important;
+  }
+  .welcome-intro .welcome-stage .cinema-animal-row {
+    display:grid!important;
+    flex:0 0 36%!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    width:100%!important;
+    height:36%!important;
+    min-height:0!important;
+    margin:0!important;
+    align-items:end!important;
+    justify-items:center!important;
+    gap:0!important;
+  }
+  .welcome-intro .welcome-stage .cinema-animal-row .cinema-character {
+    display:flex!important;
+    width:100%!important;
+    height:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    align-items:flex-end!important;
+    justify-content:flex-end!important;
+    animation:none!important;
+  }
+  .welcome-intro .welcome-stage .cinema-animal-row .character-art {
+    display:grid!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    place-items:end center!important;
+  }
+  .welcome-intro .welcome-stage .cinema-animal-row .character-art>.art {
+    width:100%!important;
+    height:100%!important;
+    max-width:76px!important;
+    object-fit:contain!important;
+  }
+  .welcome-intro .welcome-stage .cinema-character b,
+  .welcome-intro .welcome-stage .friend-vowel-badge,
+  .welcome-intro .welcome-stage .cinema-rainbow,
+  .welcome-intro .welcome-stage .cinema-moon,
+  .welcome-intro .welcome-stage .cinema-space-decor,
+  .welcome-intro .welcome-stage .cinema-sky {display:none!important}
+  .welcome-intro .welcome-copy {
+    position:relative!important;
+    z-index:3!important;
+    display:flex!important;
+    flex:1 1 58%!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    gap:clamp(5px,1.1vh,10px)!important;
+    width:100%!important;
+    min-height:0!important;
+    max-height:58%!important;
+    margin:0!important;
+    padding:0 2px!important;
+    text-align:center!important;
+  }
+  .welcome-intro .welcome-copy h1 {
+    flex:0 0 auto!important;
+    margin:0!important;
+    font-size:clamp(29px,8vw,38px)!important;
+    line-height:1.05!important;
+  }
+  .welcome-intro .welcome-copy>p {
+    flex:0 0 auto!important;
+    margin:0!important;
+    font-size:clamp(17px,4.7vw,22px)!important;
+    line-height:1.12!important;
+  }
+  .welcome-intro .welcome-copy .welcome-new-year {
+    flex:0 0 auto!important;
+    margin:2px 0!important;
+    font-size:clamp(24px,6.6vw,32px)!important;
+    line-height:1.08!important;
+    animation:none!important;
+  }
+  .welcome-intro .welcome-copy .welcome-fireworks-launch {
+    flex:0 0 auto!important;
+    margin:2px 0!important;
+    padding:9px 14px!important;
+    font-size:13px!important;
+  }
+  .welcome-intro .welcome-copy .welcome-start {
+    flex:0 0 auto!important;
+    min-height:52px!important;
+    margin:2px 0!important;
+    padding:10px 18px!important;
+    font-size:clamp(17px,4.8vw,20px)!important;
+  }
+  .welcome-intro .welcome-copy .welcome-subtitle {
+    flex:0 0 auto!important;
+    margin:2px 0 0!important;
+    font-size:12px!important;
+  }
+}
+@media screen and (max-height: 740px) and (max-width: 650px) {
+  .welcome-intro .welcome-stage {flex-basis:37%!important;max-height:37%!important}
+  .welcome-intro .welcome-copy {flex-basis:63%!important;max-height:63%!important;gap:4px!important}
+  .welcome-intro .welcome-copy .welcome-subtitle {display:none!important}
+}
